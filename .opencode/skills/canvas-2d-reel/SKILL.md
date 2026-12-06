@@ -62,7 +62,7 @@ executable. Full details: [references/CONTRACT.md](references/CONTRACT.md).
 ## Warnings for a future implementation
 
 1. **The source project depends on an external kit clone.**
-   `extra/reference/Animacion/` relies on `~/claude-animation-skills` for Playwright
+   `extra/reference/Animacion/` relies on an external skills clone (not shipped) for Playwright
    (`kit/node_modules` via `NODE_PATH`), a Python venv (`kit/.venv`), Kokoro
    TTS models, fonts, and even symlinked `.opencode/skills` in that repo. A
    future implementation **must be self-contained in this repo**: its own

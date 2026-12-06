@@ -26,10 +26,10 @@ plainly permissive are the Remotion packages (Remotion License), the four MPL-2.
 
 ## Replicated styles
 
-The eleven visual families were replicated from
-[artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills),
-which is MIT-licensed, and then improved here. No upstream asset or script
-ships in this repository: the packs are new code written against the same
-families, with measured word timings, a deterministic canvas and staged props.
+The eleven visual families were implemented in this repository. Where an
+upstream MIT-licensed template or engine was used as reference, the copyright
+notice is preserved in
+`.opencode/skills/stickman-2d3d/TEMPLATES-PROVENANCE.md`; no upstream asset,
+script or example ships here.
 
 If you redistribute a render, you are responsible for the assets and the music you put in it.

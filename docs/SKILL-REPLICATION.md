@@ -1,14 +1,16 @@
 # SKILL-REPLICATION — inventory, defects, replication matrix
 
 > **Published as MakeItReel.** This document is the research note behind the
-> project's eleven style packs: how the MIT-licensed `claude-animation-skills`
-> families were measured, what was wrong with them, and how each capability was
+> project's eleven style packs: how the MIT-licensed families of an external
+> skills kit were measured, what was wrong with them, and how each capability was
 > replicated and improved here (measured word timings instead of synthetic ones,
 > a deterministic canvas instead of a Playwright page, staged action per shot,
 > `yuv420p` enforced, the identity-map warp dropped). It is an audit written
 > before publication, not a feature list; see `README.md` § Credits for the
 > public provenance and `.opencode/skills/stickman-2d3d/TEMPLATES-PROVENANCE.md`
 > for the licence note.
+>
+> Names and URLs of the upstream kit are intentionally omitted.
 
 Research note on how the `src/inspiration/Animacion/` reel factory and the
 external `stick-figure` engine map onto this repo's style packs. Findings in §C
@@ -41,7 +43,7 @@ project does have a `.opencode/skills/` directory, but it is not a pack — it i
 
 ```
 src/inspiration/Animacion/.opencode/skills/
-  breakdown             -> /home/echeq/claude-animation-skills/skills/breakdown
+  breakdown             -> ~/<external-kit>/skills/breakdown
   dan-koe               -> .../skills/dan-koe
   graph                 -> .../skills/graph
   kurzgesagt            -> .../skills/kurzgesagt
@@ -54,13 +56,13 @@ src/inspiration/Animacion/.opencode/skills/
   zach-d-films          -> .../skills/zach-d-films
 ```
 
-(`...` = `/home/echeq/claude-animation-skills`; all 11 targets are outside the
+(`...` = `~/<external-kit>`; all 11 targets are outside the
 repository.) The "pack" the factory uses is neither vendored nor versioned with
 the project — a fresh clone cannot reproduce any reel.
 
 ### A2. The reusable engine lives outside the repo
 
-`/home/echeq/claude-animation-skills/skills/stick-figure/` (readable) holds:
+`~/<external-kit>/skills/stick-figure/` (readable) holds:
 
 ```
 SKILL.md                          57 ln

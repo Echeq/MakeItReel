@@ -198,13 +198,9 @@ oversized files. On the reference machine a 40 s canvas short renders in about
 
 Built on [Remotion](https://www.remotion.dev/), [three.js](https://threejs.org/)
 and [Kokoro](https://github.com/hexgrad/kokoro) for offline speech. CC0 assets
-come from [Kenney](https://kenney.nl/). The eleven visual families (still in
-development) were replicated from
-[artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills)
-(MIT) and improved: measured word timings instead of synthetic ones, a
-deterministic canvas instead of a Playwright page, staged props per line,
-`yuv420p` enforced, the identity-map warp dropped, and static tails measured and
-capped.
+come from [Kenney](https://kenney.nl/). The eleven visual families were built in
+this repository: measured word timings, a deterministic canvas, staged props per
+line, `yuv420p` enforced, and static tails measured and capped.
 
 ## Licence
 

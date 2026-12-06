@@ -6,6 +6,8 @@
 > was proven — do not update its paths or counts.
 >
 > Note (2026-12-03): the repo was restructured per docs/MIGRATION-PLAN.md; paths below are as of Phase 0 (pre-restructure). `public/` is now `extra/static/`, `resources/` → `extra/reference/`, `scripts/` → `src/tools/`, `out/` was split into `work/` and deleted, per-video voice/audio takes moved to `extra/<name>/`.
+>
+> Paths from the setup phase reference an external kit that is not part of this repository.
 
 ## Skills path
 

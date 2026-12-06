@@ -1,6 +1,6 @@
 # TEMPLATES-PROVENANCE
 
-Templates adapted from the MIT-licensed mromidev/claude-animated-shorts skill (cartoon-3d-short), ported to OpenCode; see extra/reference/Animation2D+3D/README.md.
+Templates adapted from an MIT-licensed template set, ported to OpenCode. The required copyright and permission notice is reproduced under "Licence" at the end of this file.
 2026-12-02: occlusion-contract comments added to templates/cast.ts and templates/story.ts (character card footprint must stay clear of solid volumes; re-aim looks/DOF when a spot moves), from the quake60 test round's clip-through diagnosis.
 2026-12-03: POSE CONTRACT comment added to templates/toon.ts (poses exclusive — a two-arm pose must skip the default back arm; no-elevator 4-hands failure: sofa-carry pair rendered carry arms + both idle arms) and SHARED-PROP RULE comment added to templates/cast.ts (shared prop cards go in front of/behind BOTH character cards, never between, with grip dots painted on top; no-elevator failure: stretcher card between two firefighters read as piercing a body). Policy text: ../shared/QA.md § Held-prop & pose policy.
 2026-12-03: SIGN-TEXT AUTO-FIT CONTRACT comment added to templates/paint.ts (measure-then-scale painted sign text to the sign's safe width, >=8% side margins; no-elevator failure: CASA MERCÈ plaque text overflowed its plate on both sides). Gate: ../shared/QA.md § Held-prop & pose policy (c).
@@ -14,3 +14,21 @@ Templates adapted from the MIT-licensed mromidev/claude-animated-shorts skill (c
 2026-12-04f: FLOWS rule in ../shared/QA.md § Held-prop & pose policy (d) extended with the silent-failure check — painted flow cards can fail silently when the CanvasTexture samples empty (verify with a solid-colour swap; reliable fallback = unlit thin geometry) — and with a staging gate: a prop pivoting on its base can level its spout lip with the receiving rim, leaving no head of water. Context: the dim-sum pour was rebuilt as a two-tone amber jet spout->cup with droplets, the pour tilt capped at 19.5°, the tap gesture moved to one hand per gesture, and the f120 trio staging fixed.
 2026-12-04g: ENTITY LEDGER pre-pass codified as pipeline stage 0 (policy docs only, no template code change): the narration is written against an entity table (id/type/visual/beats/continuity/contained-props/flag), so every named item, person or place has screen presence at its word and the shot plan carries a named-entity still gate. Docs: ../stickman-2d3d/references/NARRATION.md § 0 + § 0a, SCRIPT_example template table + review checklist, ../shared/QA.md § Story-continuity policy (e) ENTITY VISIBILITY. Canonical failure: dim-sum "el té se enfría" with no teacup on screen.
 2026-12-04h: S9 consequence beat re-framed (dim-sum): the "el té se enfría" insert looked at a STALE cup point (-0.14, 0.86, -0.30), 0.38 m left of the live CUP_P (0.24, 0.78, -0.36), so at 26-29 deg the teacup was entirely off-frame (wall + teapot edge only). New framing sits above/right of the cup on a sight line that clears the resting teapot (0.28 m off-axis) and the friend's cup, glides in and lands exactly on "enfría" (36.362 s = f1091), with the DOF focus moved onto the cup and steamK forced to 0 for the whole insert (cold = steam gone). Policy: ../shared/QA.md § Story-continuity policy (e) ENTITY VISIBILITY — diff the camera look/DOF target against the live entity constant before restaging.
+
+## Licence
+
+MIT License
+
+Copyright (c) 2026 Mr omi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
+(the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

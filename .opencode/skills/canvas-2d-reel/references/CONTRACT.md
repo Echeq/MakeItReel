@@ -167,7 +167,7 @@ voice audio; if a future implementation adopts warping, regenerate both
 2. Write the renderer (Node + Playwright, three modes `stills | segments |
    video`, ffmpeg image2pipe, `CHROME` override) with its dependencies
    declared in this repo — self-contained, no external kit clone, no
-   `NODE_PATH` into `~/claude-animation-skills`.
+   `NODE_PATH` into an external skills clone (not shipped).
 3. Build the reel scaffold: `web/index.html` (1080x1920 canvas, font
    preloading) plus scene modules exposing `renderFrame`, `TOTAL_FRAMES`,
    `grab`, `SHOTS`/`SHOT_SPANS` per the signatures above.

@@ -4,6 +4,8 @@
 > repo is now published as **MakeItReel** and `CheapAnimation` appears below only
 > as the historical project/checkout name. Read §1 etc. as the pre-migration
 > state, not as current layout — the current tree is described in `AGENTS.md`.
+>
+> Paths from the setup phase reference an external kit that is not part of this repository.
 
 Status: PLAN ONLY (nothing moved yet). Written 2026-12-03.
 Scope: restructure the repo root into the user-approved 5 visible folders —
