@@ -53,17 +53,83 @@ shipped feature — are in [docs/DEMOS.md](docs/DEMOS.md).
 
 ## Install
 
-```bash
-git clone <your-fork-url> MakeItReel && cd MakeItReel && ./install.sh
+Two paths to the same result: five steps by hand, or one paste handed to your
+agent. Linux/macOS below; on Windows run the same commands inside WSL2.
+
+### Manual
+
+1. Check ffmpeg, Node 18+ and Python 3.11+ (3.12 for the voice venv):
+
+   ```bash
+   ffmpeg -version | head -1 && node -v && npm -v && python3 --version
+   ```
+
+2. Clone and install the Node deps from the lockfile (never `npm install`):
+
+   ```bash
+   git clone https://github.com/Echeq/MakeItReel.git && cd MakeItReel && npm ci
+   ```
+
+3. Python has no `requirements.txt`: the scripts import four packages, and the
+   offline voice needs its own 3.12 interpreter plus the Kokoro models:
+
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install edge-tts numpy scipy pillow
+   python3.12 -m venv .venv-kokoro && .venv-kokoro/bin/pip install kokoro-onnx==0.6.1
+   mkdir -p extra/kokoro
+   base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+   curl -L -o extra/kokoro/kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+   curl -L -o extra/kokoro/voices-v1.0.bin "$base/voices-v1.0.bin"
+   ```
+
+4. Link the packs; `--dry-run` first, then auto mode into
+   `~/.claude/skills` and/or `~/.config/opencode/skills` (create a missing
+   target or force one with `--claude` / `--opencode`):
+
+   ```bash
+   ./install.sh --dry-run && ./install.sh
+   ```
+
+5. Verify: typecheck must exit 0, then render one frame of the 3D engine:
+
+   ```bash
+   export TEMP="$PWD/work/remotion-tmp" TMP="$PWD/work/remotion-tmp" REMOTION_TMP="$PWD/work/remotion-tmp"
+   mkdir -p "$REMOTION_TMP" && npx tsc --noEmit
+   npx remotion still src/index.ts Rome work/smoke.png --frame 30 --gl=angle-egl
+   ```
+
+   Open `work/smoke.png` (`xdg-open` on Linux, `open` on macOS). Captions stay
+   empty until a voice run writes `rome/words.json`; the frame is the proof.
+
+### One paste (let your AI do it)
+
+Copy the block below into Claude Code, OpenCode or Cursor and send it as-is.
+
+```text
+Set up MakeItReel on this machine and verify it renders. Work in ~/Projects/MakeItReel.
+Repository: https://github.com/Echeq/MakeItReel.git (clone it there if it is absent).
+Install the Node dependencies with npm ci from the lockfile; never run npm install.
+Create .venv and install edge-tts, numpy, scipy and pillow into it.
+Create .venv-kokoro with Python 3.12 and install kokoro-onnx==0.6.1 into it.
+Download kokoro-v1.0.onnx and voices-v1.0.bin from the model-files-v1.0 release of thewh1teagle/kokoro-onnx into extra/kokoro/.
+Run ./install.sh --dry-run first, then ./install.sh.
+Run npx tsc --noEmit and confirm the exit code is 0.
+Set TEMP, TMP and REMOTION_TMP to work/remotion-tmp, then render a smoke frame:
+npx remotion still src/index.ts Rome work/smoke.png --frame 30 --gl=angle-egl
+If a step fails, stop and tell me the error — do not skip steps or invent fixes.
+Then tell me which packs are linked and give me one example prompt to try.
 ```
 
-Prerequisites: **ffmpeg**, **Node 18+**, **Python 3.11+**. Node and Python
-dependencies are pinned, so the same input produces the same frames on rebuild.
-Rendering needs a Chrome/Chromium that Remotion can launch; on the reference
-ThinkPad T480 the working flag is `--gl=angle-egl`.
+### Requirements
 
-The packs are plain `SKILL.md` files with no vendor lock-in: if you use another
-agent, point it at `.opencode/skills/` and it can read every pack as-is.
+**ffmpeg**, **Node 18+**, **Python 3.11+** (3.12 for the Kokoro venv), and a
+Chrome/Chromium that Remotion can launch — on the reference ThinkPad T480 the
+working flag is `--gl=angle-egl`. Setup downloads the offline Kokoro models
+(about 340 MB into `extra/kokoro/`); CC0 Kenney packs are fetched later, only
+when a short needs them. Nothing else: no API keys, no accounts, no cloud —
+rendering and speech run on your machine. The packs are plain `SKILL.md` files
+with no vendor lock-in: if you use another agent, point it at
+`.opencode/skills/` and it can read every pack as-is.
 
 ## Use
 
