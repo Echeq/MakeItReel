@@ -1,0 +1,30 @@
+{
+  "name": "low-poly",
+  "renderer": "facets",
+  "palette": {
+    "ground": "#0E1420",
+    "paper": "#F2C14E",
+    "accent": "#E4572E",
+    "far": "#17233A",
+    "mid": "#101A2C",
+    "ink": "#0E1420"
+  },
+  "bands": [
+    { "id": "sky", "mult": 0.08, "value": 0.18 },
+    { "id": "far", "mult": 0.30, "value": 0.12 },
+    { "id": "mid", "mult": 0.65, "value": 0.06 },
+    { "id": "ground", "mult": 1.0, "value": 0.0 }
+  ],
+  "figure": {
+    "headRadius": 0.09,
+    "neck": 0.80,
+    "shoulder": 0.76,
+    "pelvis": 0.46,
+    "shoulderHalfWidth": 0.13,
+    "upperArm": 0.20,
+    "lowerArm": 0.20,
+    "upperLeg": 0.25,
+    "lowerLeg": 0.22
+  },
+  "props": ["none", "door", "fountain", "machine", "bus", "gate", "bench", "bottle", "label", "light"]
+}

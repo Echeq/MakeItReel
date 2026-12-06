@@ -1,0 +1,30 @@
+{
+  "name": "kurzgesagt",
+  "renderer": "diagram",
+  "palette": {
+    "ground": "#1B1B2F",
+    "paper": "#FFF3E0",
+    "accent": "#FF9F1C",
+    "far": "#23233F",
+    "mid": "#2A2A4A",
+    "ink": "#1B1B2F"
+  },
+  "bands": [
+    { "id": "sky", "mult": 0.12, "value": 0.16 },
+    { "id": "far", "mult": 0.4, "value": 0.1 },
+    { "id": "mid", "mult": 0.7, "value": 0.05 },
+    { "id": "ground", "mult": 1.0, "value": 0.0 }
+  ],
+  "figure": {
+    "headRadius": 0.085,
+    "neck": 0.78,
+    "shoulder": 0.72,
+    "pelvis": 0.42,
+    "shoulderHalfWidth": 0.18,
+    "upperArm": 0.22,
+    "lowerArm": 0.2,
+    "upperLeg": 0.21,
+    "lowerLeg": 0.21
+  },
+  "props": ["none", "light", "label", "machine", "fountain"]
+}

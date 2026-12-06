@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible defect in a renderer, a pack, the gate or the install script.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not attach a video, private audio, a token or any secret to this issue. Security problems go through the private advisory flow in SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what did the render or script do instead?
+      placeholder: The gate failed on check 3 with -9.1 LUFS, but the mix file looked normal.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command or prompt
+      description: The exact command, or the one-line idea and pack you used.
+      placeholder: /make-reel graph "my savings from 0 to 100K"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, ffmpeg version, commit or version.
+      placeholder: Ubuntu 24.04, Node 22, ffmpeg 6.1, commit abc1234
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log tail
+      description: Paste the last lines only, with paths and usernames redacted.
+      render: shell
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I attached no video, private audio or secret.
+          required: true

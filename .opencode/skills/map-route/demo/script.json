@@ -1,0 +1,73 @@
+{
+  "name": "route-nine-minutes",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#E0E1DD" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "The pin is nine minutes away.",
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "none",
+      "text": "The route leaves by the canal.",
+      "shot": "medium",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b2",
+      "kind": "beat",
+      "prop": "gate",
+      "text": "Two corners, then the long street.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b3",
+      "kind": "beat",
+      "prop": "none",
+      "text": "The card counts the minutes down.",
+      "shot": "insert",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "door",
+      "text": "The pin drops and says arrived.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "none",
+      "text": "Same door. Eight minutes less.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    }
+  ]
+}

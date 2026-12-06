@@ -1,0 +1,73 @@
+{
+  "name": "one-block-one-take",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#F5F7FA" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "One block. One take. No cuts.",
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "none",
+      "text": "He steps off the wet curb.",
+      "shot": "medium",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b2",
+      "kind": "beat",
+      "prop": "gate",
+      "text": "A gate rolls shut behind him.",
+      "shot": "wide",
+      "action": "run",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b3",
+      "kind": "beat",
+      "prop": "bus",
+      "text": "The bus pulls out, brakes hissing.",
+      "shot": "medium",
+      "action": "run",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "light",
+      "text": "One shop light stays on.",
+      "shot": "close",
+      "action": "point",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "bench",
+      "text": "The corner bench, still warm.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    }
+  ]
+}

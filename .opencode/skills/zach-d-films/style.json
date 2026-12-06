@@ -1,0 +1,53 @@
+{
+  "name": "zach-d-films",
+  "renderer": "perspective",
+  "palette": {
+    "ground": "#0B1017",
+    "paper": "#F5F7FA",
+    "accent": "#D7263D",
+    "far": "#1B3D5C",
+    "mid": "#3A7CA5",
+    "ink": "#0B1017"
+  },
+  "bands": [
+    {
+      "id": "sky",
+      "mult": 0.04,
+      "value": 0.18
+    },
+    {
+      "id": "far",
+      "mult": 0.18,
+      "value": 0.12
+    },
+    {
+      "id": "mid",
+      "mult": 0.45,
+      "value": 0.06
+    },
+    {
+      "id": "ground",
+      "mult": 1.0,
+      "value": 0.0
+    }
+  ],
+  "figure": {
+    "headRadius": 0.085,
+    "neck": 0.8,
+    "shoulder": 0.76,
+    "pelvis": 0.46,
+    "shoulderHalfWidth": 0.12,
+    "upperArm": 0.2,
+    "lowerArm": 0.21,
+    "upperLeg": 0.24,
+    "lowerLeg": 0.24
+  },
+  "props": [
+    "none",
+    "door",
+    "bench",
+    "light",
+    "gate",
+    "bus"
+  ]
+}

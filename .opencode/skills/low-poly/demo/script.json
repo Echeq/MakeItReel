@@ -1,0 +1,73 @@
+{
+  "name": "pass-at-dusk",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#F2C14E" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "The pass closes before dark.",
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "none",
+      "text": "He starts up at dusk.",
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b2",
+      "kind": "beat",
+      "prop": "light",
+      "text": "One lamp marks the ridge.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b3",
+      "kind": "beat",
+      "prop": "gate",
+      "text": "The gate is frozen shut.",
+      "shot": "medium",
+      "action": "swing",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "bench",
+      "text": "He rests on cold stone.",
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "door",
+      "text": "Below, one cabin door glows.",
+      "shot": "wide",
+      "action": "walk",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    }
+  ]
+}

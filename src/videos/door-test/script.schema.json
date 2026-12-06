@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cheapanimation.local/choice-cut/script.schema.json",
+  "title": "choice-cut script.json",
+  "description": "Authoring schema for work/<name>/script.json. scripts/voice.py consumes exactly these beats and writes words.json + shotManifest.json in the same run.",
+  "type": "object",
+  "required": ["name", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "voice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 2
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 6,
+      "items": { "$ref": "#/$defs/beat" }
+    }
+  },
+  "$defs": {
+    "beat": {
+      "type": "object",
+      "required": ["id", "kind", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": ["hook", "question", "window", "outcome", "bridge", "scorecard", "endcard"]
+        },
+        "text": { "type": "string", "minLength": 1 },
+        "winner": { "enum": ["left", "right"] }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["question", "window", "outcome"] } },
+            "required": ["kind"]
+          },
+          "then": { "required": ["winner"] }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "description": "4-7 question beats",
+      "contains": {
+        "type": "object",
+        "properties": { "kind": { "const": "question" } },
+        "required": ["kind"]
+      },
+      "minContains": 4,
+      "maxContains": 7
+    },
+    {
+      "description": "exactly one hook",
+      "contains": {
+        "type": "object",
+        "properties": { "kind": { "const": "hook" } },
+        "required": ["kind"]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    {
+      "description": "exactly one endcard",
+      "contains": {
+        "type": "object",
+        "properties": { "kind": { "const": "endcard" } },
+        "required": ["kind"]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    {
+      "description": "at most one scorecard",
+      "contains": {
+        "type": "object",
+        "properties": { "kind": { "const": "scorecard" } },
+        "required": ["kind"]
+      },
+      "minContains": 0,
+      "maxContains": 1
+    }
+  ]
+}

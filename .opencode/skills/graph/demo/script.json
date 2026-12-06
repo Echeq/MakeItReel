@@ -1,0 +1,73 @@
+{
+  "name": "graph-one-year",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#E8F1F8" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "One line. Twelve quiet months.",
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "label",
+      "text": "The first sale barely lifts the tip.",
+      "shot": "medium",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b2",
+      "kind": "beat",
+      "prop": "none",
+      "text": "Then the curve bends upward.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b3",
+      "kind": "beat",
+      "prop": "label",
+      "text": "The number runs under the tip.",
+      "shot": "insert",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "none",
+      "text": "It lands where nobody guessed.",
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "none",
+      "text": "Same line. Twelve months later.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "void"
+    }
+  ]
+}

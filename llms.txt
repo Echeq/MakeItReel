@@ -1,0 +1,44 @@
+# MakeItReel
+
+> Code-driven vertical shorts at 1080x1920 @ 30 fps: one shared pipeline, eleven style packs, deterministic renderers and an executable QA gate.
+
+MakeItReel turns a one-line idea into a vertical short. Every frame is drawn by
+a deterministic renderer in Remotion, so a short is script → data → render, not
+a timeline edit. Each pack owns its look and its gate; the shared layer owns
+voice, assets, QA and ffmpeg.
+
+## Entry point
+
+- `.opencode/skills/makeitreel/SKILL.md` — generic router: pick a pack, follow the pipeline.
+
+## Style packs (11)
+
+- `.opencode/skills/stickman-2d/SKILL.md` — flat side-scroller stickman story.
+- `.opencode/skills/minimalistic-graphics/SKILL.md` — near-monochrome hairline line art, one accent.
+- `.opencode/skills/graph/SKILL.md` — one statistic plots itself while a number counts up.
+- `.opencode/skills/map-route/SKILL.md` — map plate, self-drawing route, pin drop, ETA countdown.
+- `.opencode/skills/kurzgesagt/SKILL.md` — warm flat-vector science explainer with pill labels.
+- `.opencode/skills/breakdown/SKILL.md` — dark diagnostic teardown with numbered callouts.
+- `.opencode/skills/dan-koe/SKILL.md` — hand-drawn ink wash on a warm page.
+- `.opencode/skills/low-poly/SKILL.md` — faceted PS1-style flat-shaded polygons.
+- `.opencode/skills/minecraft/SKILL.md` — voxel cubes assembling block by block.
+- `.opencode/skills/zach-d-films/SKILL.md` — 3D-looking "what if" explainer with a force ripple.
+- `.opencode/skills/zach-3d-films/SKILL.md` — same engine as zach-d-films, under the reel name.
+
+## Engine and other skills
+
+- `.opencode/skills/stickman-2d3d/SKILL.md` — three.js engine: flat stickmen inside a 3D world.
+- `.opencode/skills/choice-cut/SKILL.md` — scripted binary-choice loop ("this or that").
+- `.opencode/skills/shared/SKILL.md` — shared voice, assets, QA, ffmpeg and manifest reference.
+
+## Commands
+
+- Install: `./install.sh` (adds skills to `~/.claude/skills` and/or `~/.config/opencode/skills`)
+- Typecheck: `npx tsc --noEmit`
+- Gate: each pack's `SKILL.md` names its gate, e.g. `.venv/bin/python .opencode/skills/stickman-2d/scripts/qa.py work/<name>/final.mp4 --manifest extra/<name>/shotManifest.json --words extra/<name>/voice/words.json`
+- Render: `npx remotion render src/index.ts <Comp> work/<name>/video.mp4 --gl=angle-egl --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac`
+- Assets audit: `python3 .opencode/skills/stickman-2d3d/scripts/need_assets.py --audit`
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 MakeItReel contributors.

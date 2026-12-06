@@ -1,0 +1,73 @@
+{
+  "name": "sky-is-blue",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#FFF3E0" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "Why is the sky blue?",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "rooftop"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "light",
+      "text": "Sunlight carries every colour at once.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "l",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b2",
+      "kind": "scene",
+      "prop": "machine",
+      "text": "Air scatters the short waves hardest.",
+      "shot": "insert",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b3",
+      "kind": "scene",
+      "prop": "none",
+      "text": "Blue bounces across the whole sky.",
+      "shot": "wide",
+      "action": "run",
+      "dir": "r",
+      "subject": "you",
+      "bg": "rooftop"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "label",
+      "text": "Red passes almost straight through.",
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "none",
+      "text": "That is why evenings turn orange.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "rooftop"
+    }
+  ]
+}

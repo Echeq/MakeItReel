@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cheapanimation.local/stickman-2d/script.schema.json",
+  "title": "stickman-2d script.json",
+  "description": "Authoring schema for work/<name>/script.json. scripts/voice.py validates exactly these fields (unknown fields rejected) and writes voice.wav, words.json and shotManifest.json in the same run. The grammar is closed: a stickman-2d short has no decisions, so there is no winner/vote field. Beat order is the cut order; the voice stage derives each beat's s/e span from its own speech and adds `i`, `s`, `e` and `words` to the manifest.",
+  "type": "object",
+  "required": ["name", "fps", "cast", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Short slug; also the default extra/<name>/ output directory."
+    },
+    "fps": {
+      "const": 30,
+      "description": "Fixed at 30 fps: every timing policy in the pack assumes it."
+    },
+    "cast": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/castMember" },
+      "description": "Figures that can be referenced by a beat's `subject`."
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/beat" },
+      "description": "Beats in cut order. At most one `endcard` beat, and it must be the last beat."
+    },
+    "voice": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional Kokoro voice id (e.g. am_michael). Overridable with --voice."
+    },
+    "speed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 2,
+      "description": "Optional Kokoro speaking-speed multiplier. Overridable with --speed."
+    }
+  },
+  "$defs": {
+    "castMember": {
+      "type": "object",
+      "required": ["id", "color"],
+      "additionalProperties": false,
+      "description": "One stick figure: a cast id and the flat ink colour its rig is drawn in.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Cast id referenced by beat.subject."
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Flat hex colour for the rig line, e.g. #F4F1EA."
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "kind", "text", "shot", "action", "dir", "subject", "bg"],
+      "additionalProperties": false,
+      "description": "One narrated beat: its spoken line plus the shot, action, facing and background the renderer uses for that line.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Unique beat id inside the script."
+        },
+        "kind": {
+          "enum": ["hook", "scene", "beat", "endcard"],
+          "description": "Narrative role of the line; drives the gap policy around it."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Spoken line. Normalized (numbers spelled out) before synthesis."
+        },
+        "shot": {
+          "enum": ["wide", "medium", "close", "insert"],
+          "description": "Shot size: flat rig scale plus a contact line. `insert` draws a prop instead of a figure."
+        },
+        "action": {
+          "enum": ["idle", "walk", "run", "jump", "fall", "point", "swing"],
+          "description": "Rig pose family animated over the beat-local time."
+        },
+        "dir": {
+          "enum": ["l", "r"],
+          "description": "Facing direction of the rig."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Cast id of the figure this beat follows."
+        },
+        "prop": {
+          "enum": ["none", "door", "fountain", "machine", "bus", "gate", "bench", "bottle", "label", "light"],
+          "default": "none",
+          "description": "Optional mid-ground silhouette beside the figure; `none` draws nothing. An insert shot draws this prop alone at 1.8x."
+        },
+        "bg": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Background vocabulary: street | room | void | rooftop."
+        }
+      }
+    }
+  }
+}

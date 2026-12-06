@@ -1,0 +1,143 @@
+# MakeItReel
+
+**Turn one sentence into a finished 9:16 vertical video — free, offline, and reproducible.**
+
+**No timeline. No subscriptions. No API keys.**
+
+MakeItReel is a code-driven studio for vertical video: reels and shorts at 9:16
+(1080x1920, 30 fps), rendered entirely on your own machine. It composes frames
+in Remotion with a deterministic canvas 2D engine and a three.js engine, narrates
+with offline Kokoro voices, and times every caption from real word boundaries.
+There is no cloud render and no per-clip bill — a 40-second short is one local
+command — and before any short is published it must pass an executable 13-check
+gate.
+
+## The packs
+
+The canvas-2D style packs and the separate three.js engine share one manifest
+grammar. Each pack ships a `SKILL.md`, a `style.json`, references, a demo and
+generated templates.
+
+### What works today
+
+- **Production-ready: `/stickman2D3D`** — the three.js engine: full pipeline,
+  gate, a delivered short, valid for real use.
+- **In development: everything else** — every canvas-2D pack (including
+  `zach-d-films`) and the two engines' shared tooling. They render and are tested
+  with stills or examples, but their look, their pipeline and their gate are
+  still moving; expect changes and no support.
+
+Do not read a row below as a finished feature: only `/stickman2D3D` is supported
+today.
+
+| Pack | Status | What it makes | Try it with |
+| --- | --- | --- | --- |
+| `stickman-2d3d` | ready | Three.js engine: flat stickman billboards in a real 3D world, narrated 9:16 short | `make a 3D stickman short about a courier crossing a flooded street` |
+| `stickman-2d` | in development | Chibi cartoon world, flat side-scroller with four parallax bands | `make a chibi cartoon short about a kid who misses the bus` |
+| `choice-cut` | in development | This-or-that loop that punishes the loser every 6.4 s | `make a this-or-that short: coffee or tea, and show what each choice costs` |
+| `minimalistic-graphics` | in development | Near-monochrome line art with one accent per beat | `make a minimal line-art short about a plant growing on a windowsill` |
+| `graph` | in development | One line draws itself; one number counts to its tip | `make a graph short about my savings going from 0 to 100K` |
+| `map-route` | in development | A route draws from A to B, a pin drops, an ETA counts down | `make a map-route short from my flat to the office in 22 minutes` |
+| `kurzgesagt` | in development | Warm flat-vector science explainer with pill labels | `make a kurzgesagt-style short explaining why the sky is blue` |
+| `breakdown` | in development | Dark annotated post-mortem with numbered red callouts | `make a breakdown short about the day the deploy broke production` |
+| `dan-koe` | in development | Ink-wash page, hand-drawn strokes, one earthy accent | `make a dan-koe short about a fisherman who waits for the tide` |
+| `low-poly` | in development | Faceted flat polygons, one fixed light, three tones | `make a low-poly short about a dog waiting for a train` |
+| `minecraft` | in development | Isometric voxel blocks, scrolls in whole-block steps | `make a Minecraft-style short about building a shelter before night` |
+| `zach-d-films` | in development | 3D cartoon what-if with slow-motion impacts and a force ripple | `make a 3D cartoon short asking if a paper wall could stop a car` |
+
+## Watch the demos
+
+Renders are heavy, so no video file lives in the repository; the demo URLs —
+including the five-look `bottle-pe` set kept as a development proof, not a
+shipped feature — are in [docs/DEMOS.md](docs/DEMOS.md).
+
+## Install
+
+```bash
+git clone <your-fork-url> MakeItReel && cd MakeItReel && ./install.sh
+```
+
+Prerequisites: **ffmpeg**, **Node 18+**, **Python 3.11+**. Node and Python
+dependencies are pinned, so the same input produces the same frames on rebuild.
+Rendering needs a Chrome/Chromium that Remotion can launch; on the reference
+ThinkPad T480 the working flag is `--gl=angle-egl`.
+
+The packs are plain `SKILL.md` files with no vendor lock-in: if you use another
+agent, point it at `.opencode/skills/` and it can read every pack as-is.
+
+## Use
+
+Slash-command style, if your agent exposes commands:
+
+```text
+/make-reel low-poly "a dog waiting for a train"
+/make-reel graph "my savings from 0 to 100K"
+```
+
+Plain language works the same way:
+
+```text
+make a minecraft short about building a shelter before night
+make a this-or-that short about coffee or tea
+```
+
+The agent writes the script, generates the voice and word timings, builds the
+scene, renders, runs the gate, and only then publishes the result outside the
+repo. A render that fails stays in `work/<name>/` next to the QA report that
+says why.
+
+## The gate
+
+This is the part that makes the output trustworthy. Every pack runs the same
+executable QA gate on the final file — thirteen checks, no eyeballing:
+
+1. Container and pixel format — 1080x1920, 30 fps, h264 `yuv420p` (`yuvj420p` is rejected)
+2. `faststart` atom order
+3. Loudness — −14 ±0.5 LUFS integrated, true peak ≤ −1.5 dBTP
+4. Word pacing against real word timings
+5. Silence share
+6. Caption line length
+7. Caption chunking
+8. Shot length
+9. Manifest sanity
+10. Safe-area bounding box — content inside y 220–1500
+11. Captions vs HUD collisions
+12. Determinism — two renders, compared by sha256
+13. Static-frame run ≤ 2 s
+
+*a frame that fails the gate is never published.*
+
+## How it is built
+
+```text
+src/                  Remotion source: compositions, six canvas painters, three.js engine
+.opencode/skills/      eleven style packs: SKILL.md, style.json, references, demo, templates
+work/                  per-short workspace: scripts, stills, QA reports, contact sheets
+extra/                 assets: fonts, voice takes, audio mixes, shot manifests, reference (read-only)
+videos/                local staging only — published copies live outside the repo
+```
+
+One canonical engine; each pack's `style.ts` is generated from its `style.json`
+and checked for drift with `sync_templates.py --check` (it has already caught
+two real drifts). The voice is offline Kokoro (or edge-tts), with sample-accurate
+word timings, so captions are karaoke-timed from real boundaries. Assets follow a
+strict policy: local catalogue first, then browser fetch of CC0 Kenney packs,
+otherwise stop and ask; `need_assets.py --audit` reports orphans, duplicates and
+oversized files. On the reference machine a 40 s canvas short renders in about
+60 s, a 41 s three.js short in about 200 s, with peak RSS around 2 GB.
+
+## Credits
+
+Built on [Remotion](https://www.remotion.dev/), [three.js](https://threejs.org/)
+and [Kokoro](https://github.com/hexgrad/kokoro) for offline speech. CC0 assets
+come from [Kenney](https://kenney.nl/). The eleven visual families (still in
+development) were replicated from
+[artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills)
+(MIT) and improved: measured word timings instead of synthetic ones, a
+deterministic canvas instead of a Playwright page, staged props per line,
+`yuv420p` enforced, the identity-map warp dropped, and static tails measured and
+capped.
+
+## Licence
+
+MIT.

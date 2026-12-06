@@ -1,0 +1,39 @@
+{
+  "name": "makeitreel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cartoon 3D short pipeline — three.js inside Remotion (scaffolded from resources/Animation2D+3D)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Echeq/MakeItReel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Echeq/MakeItReel/issues"
+  },
+  "homepage": "https://github.com/Echeq/MakeItReel#readme",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BridgeShort --gl=angle-egl",
+    "stills": "node src/tools/bridge-stills.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "@remotion/three": "4.0.544",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.544",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

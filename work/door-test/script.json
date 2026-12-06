@@ -1,0 +1,37 @@
+{
+  "name": "door-test",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "beats": [
+    { "id": "hook", "kind": "hook", "text": "Six doors. One exit." },
+
+    { "id": "d1q", "kind": "question", "text": "Steam vents or frost?", "winner": "left" },
+    { "id": "d1w", "kind": "window", "text": "Choose fast.", "winner": "left" },
+    { "id": "d1o", "kind": "outcome", "text": "Steam scalds your wrist.", "winner": "left" },
+    { "id": "d1b", "kind": "bridge", "text": "The cold door seals." },
+
+    { "id": "d2q", "kind": "question", "text": "Wade through or crawl under?", "winner": "right" },
+    { "id": "d2o", "kind": "outcome", "text": "Sharp rust tears your sleeve.", "winner": "right" },
+    { "id": "d2b", "kind": "bridge", "text": "Water rises behind you." },
+
+    { "id": "d3q", "kind": "question", "text": "Ladder up or duct?", "winner": "left" },
+    { "id": "d3w", "kind": "window", "text": "Go up.", "winner": "left" },
+    { "id": "d3o", "kind": "outcome", "text": "The ladder groans loudly.", "winner": "left" },
+    { "id": "d3b", "kind": "bridge", "text": "Footsteps answer below." },
+
+    { "id": "d4q", "kind": "question", "text": "Hide or sprint past them?", "winner": "right" },
+    { "id": "d4o", "kind": "outcome", "text": "The alarm starts screaming.", "winner": "right" },
+    { "id": "d4b", "kind": "bridge", "text": "One last corridor left." },
+
+    { "id": "d5q", "kind": "question", "text": "Elevator shaft or stairs?", "winner": "right" },
+    { "id": "d5w", "kind": "window", "text": "Pick one.", "winner": "right" },
+    { "id": "d5o", "kind": "outcome", "text": "The stairs start collapsing.", "winner": "right" },
+    { "id": "d5b", "kind": "bridge", "text": "Exit sign flickers." },
+
+    { "id": "d6q", "kind": "question", "text": "Push inward or pull out?", "winner": "left" },
+    { "id": "d6o", "kind": "outcome", "text": "The whole frame cracks inward.", "winner": "left" },
+    { "id": "d6b", "kind": "bridge", "text": "Daylight floods the stairwell." },
+
+    { "id": "end", "kind": "endcard", "text": "Follow and catch the next test." }
+  ]
+}

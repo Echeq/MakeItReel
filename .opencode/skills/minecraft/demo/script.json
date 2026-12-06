@@ -1,0 +1,73 @@
+{
+  "name": "shelter-before-night",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#B8D8A8" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "Night comes in twenty seconds.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "none",
+      "text": "He drops the first block.",
+      "shot": "medium",
+      "action": "swing",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b2",
+      "kind": "beat",
+      "prop": "none",
+      "text": "Walls rise, two blocks high.",
+      "shot": "wide",
+      "action": "swing",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b3",
+      "kind": "beat",
+      "prop": "door",
+      "text": "The door lands last.",
+      "shot": "medium",
+      "action": "jump",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "light",
+      "text": "One torch lights the roof.",
+      "shot": "close",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "void"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "none",
+      "text": "Shelter done. The dark stays out.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "void"
+    }
+  ]
+}

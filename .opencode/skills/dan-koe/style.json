@@ -1,0 +1,30 @@
+{
+  "name": "dan-koe",
+  "renderer": "ink",
+  "palette": {
+    "ground": "#F2EDE4",
+    "paper": "#2B2B2B",
+    "accent": "#C8553D",
+    "far": "#E4DCCF",
+    "mid": "#D8CFBE",
+    "ink": "#2B2B2B"
+  },
+  "bands": [
+    { "id": "sky", "mult": 0.1, "value": 0.0 },
+    { "id": "far", "mult": 0.38, "value": 0.1 },
+    { "id": "mid", "mult": 0.62, "value": 0.18 },
+    { "id": "ground", "mult": 1.0, "value": 0.24 }
+  ],
+  "figure": {
+    "headRadius": 0.07,
+    "neck": 0.8,
+    "shoulder": 0.75,
+    "pelvis": 0.46,
+    "shoulderHalfWidth": 0.11,
+    "upperArm": 0.21,
+    "lowerArm": 0.2,
+    "upperLeg": 0.23,
+    "lowerLeg": 0.23
+  },
+  "props": ["none", "bottle", "bench", "door", "gate", "light"]
+}

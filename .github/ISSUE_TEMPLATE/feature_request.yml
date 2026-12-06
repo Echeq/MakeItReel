@@ -1,0 +1,45 @@
+name: Feature request
+description: Propose a new pack, a renderer improvement, a gate check or a workflow change.
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first, then the smallest change that solves it. A new style pack must fit the shared engine; a fork of the engine will not be merged.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can a creator not do today, and why does it matter?
+      placeholder: A map pack cannot show a multi-stop route, so travel shorts need manual shots.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should change, and which files or pack would own it?
+      placeholder: Extend style.json with a waypoints list and draw it in map.ts.
+    validations:
+      required: true
+  - type: input
+    id: pack
+    attributes:
+      label: Affected pack or layer
+      description: Pack name, shared layer, gate, voice, assets or docs.
+      placeholder: map-route
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional. Existing packs, workarounds or upstream tools.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: This is not a security report.
+          required: true
+        - label: I included no secret, private asset or video.
+          required: true

@@ -1,0 +1,73 @@
+{
+  "name": "paper-boat",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#2B2B2B" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "gate",
+      "text": "A paper boat leaves the gutter.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "none",
+      "text": "Rain does not ask permission.",
+      "shot": "medium",
+      "action": "walk",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b2",
+      "kind": "scene",
+      "prop": "light",
+      "text": "It slides under the lamp.",
+      "shot": "close",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b3",
+      "kind": "scene",
+      "prop": "bench",
+      "text": "A bench leg stops it dead.",
+      "shot": "wide",
+      "action": "point",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "bottle",
+      "text": "One fold keeps the water out.",
+      "shot": "insert",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "street"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "none",
+      "text": "Then it becomes the river.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "street"
+    }
+  ]
+}

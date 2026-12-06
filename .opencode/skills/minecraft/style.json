@@ -1,0 +1,30 @@
+{
+  "name": "minecraft",
+  "renderer": "voxel",
+  "palette": {
+    "ground": "#1A1A1A",
+    "paper": "#B8D8A8",
+    "accent": "#8B5A2B",
+    "far": "#2E2E2E",
+    "mid": "#242424",
+    "ink": "#1A1A1A"
+  },
+  "bands": [
+    { "id": "sky", "mult": 0.10, "value": 0.18 },
+    { "id": "far", "mult": 0.35, "value": 0.12 },
+    { "id": "mid", "mult": 0.60, "value": 0.06 },
+    { "id": "ground", "mult": 1.0, "value": 0.0 }
+  ],
+  "figure": {
+    "headRadius": 0.11,
+    "neck": 0.80,
+    "shoulder": 0.76,
+    "pelvis": 0.46,
+    "shoulderHalfWidth": 0.14,
+    "upperArm": 0.20,
+    "lowerArm": 0.20,
+    "upperLeg": 0.23,
+    "lowerLeg": 0.23
+  },
+  "props": ["none", "door", "fountain", "machine", "bus", "gate", "bench", "bottle", "label", "light"]
+}

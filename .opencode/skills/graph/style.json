@@ -1,0 +1,30 @@
+{
+  "name": "graph",
+  "renderer": "plot",
+  "palette": {
+    "ground": "#0B0F14",
+    "paper": "#E8F1F8",
+    "accent": "#35D07F",
+    "far": "#101820",
+    "mid": "#0E141B",
+    "ink": "#0B0F14"
+  },
+  "bands": [
+    { "id": "sky", "mult": 0.10, "value": 0.18 },
+    { "id": "far", "mult": 0.35, "value": 0.12 },
+    { "id": "mid", "mult": 0.60, "value": 0.06 },
+    { "id": "ground", "mult": 1.0, "value": 0.0 }
+  ],
+  "figure": {
+    "headRadius": 0.065,
+    "neck": 0.80,
+    "shoulder": 0.76,
+    "pelvis": 0.46,
+    "shoulderHalfWidth": 0.10,
+    "upperArm": 0.18,
+    "lowerArm": 0.20,
+    "upperLeg": 0.23,
+    "lowerLeg": 0.23
+  },
+  "props": ["none", "door", "fountain", "machine", "bus", "gate", "bench", "bottle", "label", "light"]
+}

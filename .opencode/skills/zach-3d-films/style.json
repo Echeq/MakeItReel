@@ -1,0 +1,53 @@
+{
+  "name": "zach-3d-films",
+  "renderer": "perspective",
+  "palette": {
+    "ground": "#0A1016",
+    "paper": "#F2F6FA",
+    "accent": "#E03A3E",
+    "far": "#173A57",
+    "mid": "#2E6F9E",
+    "ink": "#0A1016"
+  },
+  "bands": [
+    {
+      "id": "sky",
+      "mult": 0.05,
+      "value": 0.18
+    },
+    {
+      "id": "far",
+      "mult": 0.2,
+      "value": 0.12
+    },
+    {
+      "id": "mid",
+      "mult": 0.5,
+      "value": 0.06
+    },
+    {
+      "id": "ground",
+      "mult": 1.0,
+      "value": 0.0
+    }
+  ],
+  "figure": {
+    "headRadius": 0.085,
+    "neck": 0.8,
+    "shoulder": 0.76,
+    "pelvis": 0.46,
+    "shoulderHalfWidth": 0.12,
+    "upperArm": 0.21,
+    "lowerArm": 0.21,
+    "upperLeg": 0.24,
+    "lowerLeg": 0.24
+  },
+  "props": [
+    "none",
+    "light",
+    "machine",
+    "bench",
+    "gate",
+    "door"
+  ]
+}

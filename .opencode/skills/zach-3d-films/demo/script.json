@@ -1,0 +1,73 @@
+{
+  "name": "studio-reveal",
+  "fps": 30,
+  "cast": [{ "id": "you", "color": "#F2F6FA" }],
+  "beats": [
+    {
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "text": "One box. No logo. No light.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "room"
+    },
+    {
+      "id": "b1",
+      "kind": "scene",
+      "prop": "light",
+      "text": "The studio goes dark and quiet.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "room"
+    },
+    {
+      "id": "b2",
+      "kind": "beat",
+      "prop": "light",
+      "text": "A rim light finds the edge.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "room"
+    },
+    {
+      "id": "b3",
+      "kind": "beat",
+      "prop": "machine",
+      "text": "The lid lifts on a slow hinge.",
+      "shot": "insert",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "room"
+    },
+    {
+      "id": "b4",
+      "kind": "beat",
+      "prop": "bench",
+      "text": "The product turns under the beam.",
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "room"
+    },
+    {
+      "id": "b5",
+      "kind": "endcard",
+      "prop": "none",
+      "text": "One object. The whole frame.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "room"
+    }
+  ]
+}

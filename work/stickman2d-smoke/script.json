@@ -1,0 +1,52 @@
+{
+  "name": "stickman2d-smoke",
+  "fps": 30,
+  "cast": [
+    {"id": "kai", "color": "#f5d90a"},
+    {"id": "rae", "color": "#5ad1f5"}
+  ],
+  "voice": "am_michael",
+  "speed": 1.0,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "text": "Two ladders.",
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "kai",
+      "bg": "alley"
+    },
+    {
+      "id": "scene",
+      "kind": "scene",
+      "text": "Pick one.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "r",
+      "subject": "rae",
+      "bg": "alley"
+    },
+    {
+      "id": "beat",
+      "kind": "beat",
+      "text": "Shortcut.",
+      "shot": "close",
+      "action": "run",
+      "dir": "l",
+      "subject": "kai",
+      "bg": "alley"
+    },
+    {
+      "id": "end",
+      "kind": "endcard",
+      "text": "Follow.",
+      "shot": "medium",
+      "action": "point",
+      "dir": "r",
+      "subject": "rae",
+      "bg": "alley"
+    }
+  ]
+}
