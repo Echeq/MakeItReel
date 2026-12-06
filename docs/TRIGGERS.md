@@ -14,7 +14,7 @@ that table. Every pack's phrases are also mirrored in the hub description.
 | `/short` | `cheap-animation/SKILL.md`, then the chosen pack | Route a vertical-short idea to the right CheapAnimation style pack |
 | `/choice-cut` | `choice-cut/SKILL.md` | Choice-cut short — flat canvas 2D scripted prediction loop with 6.4 s cycles |
 | `/stickman2D3D` | `stickman-2d3d/SKILL.md` | Stickman 2D+3D short — flat 2D stickmen inside a cinematic 3D world |
-| `/stickman2D` | `stickman-2d/SKILL.md` | Pure flat 2D stickman short — no 3D world, no 3D assets |
+| `/stickman2D` | `src/inspiration/Animacion/.opencode/skills/stick-figure/SKILL.md` (external, local only) | Pure flat 2D stickman short — no 3D world, no 3D assets |
 | `/canvas2D` | `choice-cut/SKILL.md` (the `canvas-2d-reel` stub is deprecated) | Deprecated canvas 2D entry — routes to choice-cut, the canvas 2D style |
 
 ## Table 2 — the style packs
