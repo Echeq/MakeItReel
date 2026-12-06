@@ -20,30 +20,32 @@ generated templates.
 
 ### What works today
 
-- **Production-ready: `/stickman2D3D`** — the three.js engine: full pipeline,
+- **Supported today: [`/stickman2D3D`](docs/packs/stickman-2d3d.md)** — the three.js engine: full pipeline,
   gate, a delivered short, valid for real use.
 - **In development: everything else** — every canvas-2D pack (including
   `zach-d-films`) and the two engines' shared tooling. They render and are tested
   with stills or examples, but their look, their pipeline and their gate are
   still moving; expect changes and no support.
 
-Do not read a row below as a finished feature: only `/stickman2D3D` is supported
+Do not read a row below as a finished feature: only [`/stickman2D3D`](docs/packs/stickman-2d3d.md) is supported
 today.
 
-| Pack | Status | What it makes | Try it with |
-| --- | --- | --- | --- |
-| `stickman-2d3d` | ready | Three.js engine: flat stickman billboards in a real 3D world, narrated 9:16 short | `make a 3D stickman short about a courier crossing a flooded street` |
-| `stickman-2d` | in development | Chibi cartoon world, flat side-scroller with four parallax bands | `make a chibi cartoon short about a kid who misses the bus` |
-| `choice-cut` | in development | This-or-that loop that punishes the loser every 6.4 s | `make a this-or-that short: coffee or tea, and show what each choice costs` |
-| `minimalistic-graphics` | in development | Near-monochrome line art with one accent per beat | `make a minimal line-art short about a plant growing on a windowsill` |
-| `graph` | in development | One line draws itself; one number counts to its tip | `make a graph short about my savings going from 0 to 100K` |
-| `map-route` | in development | A route draws from A to B, a pin drops, an ETA counts down | `make a map-route short from my flat to the office in 22 minutes` |
-| `kurzgesagt` | in development | Warm flat-vector science explainer with pill labels | `make a kurzgesagt-style short explaining why the sky is blue` |
-| `breakdown` | in development | Dark annotated post-mortem with numbered red callouts | `make a breakdown short about the day the deploy broke production` |
-| `dan-koe` | in development | Ink-wash page, hand-drawn strokes, one earthy accent | `make a dan-koe short about a fisherman who waits for the tide` |
-| `low-poly` | in development | Faceted flat polygons, one fixed light, three tones | `make a low-poly short about a dog waiting for a train` |
-| `minecraft` | in development | Isometric voxel blocks, scrolls in whole-block steps | `make a Minecraft-style short about building a shelter before night` |
-| `zach-d-films` | in development | 3D cartoon what-if with slow-motion impacts and a force ripple | `make a 3D cartoon short asking if a paper wall could stop a car` |
+Slash commands are shortcuts; without one, say the trigger words and the agent loads that pack. Full list: [docs/TRIGGERS.md](docs/TRIGGERS.md).
+
+| Pack | Status | What it makes | Trigger | Try it with |
+| --- | --- | --- | --- | --- |
+| `/stickman2D3D` — [`stickman-2d3d`](docs/packs/stickman-2d3d.md) | ready | Three.js engine: flat stickman billboards in a real 3D world, narrated 9:16 short | "stickman short", "2D+3D animation", "in the stickman style" | `make a 3D stickman short about a courier crossing a flooded street` |
+| `/stickman2D` — `stickman-2d` | in development | Chibi cartoon world, flat side-scroller with four parallax bands | "stickman 2D", "side-scroller", "parallax stickman" | `make a chibi cartoon short about a kid who misses the bus` |
+| `/choice-cut` | in development | This-or-that loop that punishes the loser every 6.4 s | "this or that", "choose", "decision reel" | `make a this-or-that short: coffee or tea, and show what each choice costs` |
+| `minimalistic-graphics` | in development | Near-monochrome line art with one accent per beat | "minimalistic graphics", "minimal line art", "quiet progress reel" | `make a minimal line-art short about a plant growing on a windowsill` |
+| `graph` | in development | One line draws itself; one number counts to its tip | "graph", "chart reel", "count-up number", "animated stat" | `make a graph short about my savings going from 0 to 100K` |
+| `map-route` | in development | A route draws from A to B, a pin drops, an ETA counts down | "map route", "animated map", "from A to B", "ETA reel" | `make a map-route short from my flat to the office in 22 minutes` |
+| `kurzgesagt` | in development | Warm flat-vector science explainer with pill labels | "kurzgesagt", "science explainer", "why is the sky blue" | `make a kurzgesagt-style short explaining why the sky is blue` |
+| `breakdown` | in development | Dark annotated post-mortem with numbered red callouts | "breakdown", "post-mortem", "teardown", "what went wrong" | `make a breakdown short about the day the deploy broke production` |
+| `dan-koe` | in development | Ink-wash page, hand-drawn strokes, one earthy accent | "dan-koe", "ink wash", "hand drawn", "soft line art" | `make a dan-koe short about a fisherman who waits for the tide` |
+| `low-poly` | in development | Faceted flat polygons, one fixed light, three tones | "low-poly", "low poly shorts", "faceted", "flat-shaded polygons" | `make a low-poly short about a dog waiting for a train` |
+| `minecraft` | in development | Isometric voxel blocks, scrolls in whole-block steps | "Minecraft-style", "voxel", "blocky animation", "build it block by block" | `make a Minecraft-style short about building a shelter before night` |
+| `zach-d-films` | in development | 3D cartoon what-if with slow-motion impacts and a force ripple | "zach d films", "3D cartoon explainer", "what if", "could X stop Y" | `make a 3D cartoon short asking if a paper wall could stop a car` |
 
 ## Watch the demos
 

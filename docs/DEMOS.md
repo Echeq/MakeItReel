@@ -1,5 +1,7 @@
 # DEMOS — the published renders
 
+Engine page with example stills: [stickman-2d3d](packs/stickman-2d3d.md).
+
 > The renders are not in the repository. Upload each to a release/YouTube/site
 > and paste the URL here; `README.md` links to this file.
 
