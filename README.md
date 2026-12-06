@@ -34,9 +34,9 @@ Slash commands are shortcuts; without one, say the trigger words and the agent l
 
 | Pack | Status | What it makes | Trigger | Try it with |
 | --- | --- | --- | --- | --- |
-| `/stickman2D3D` — [`stickman-2d3d`](docs/packs/stickman-2d3d.md) | ready | Three.js engine: flat stickman billboards in a real 3D world, narrated 9:16 short | "stickman short", "2D+3D animation", "in the stickman style" | `make a 3D stickman short about a courier crossing a flooded street` |
-| `/stickman2D` — [`stickman-2d`](docs/packs/stickman-2d.md) | in development | Chibi cartoon world, flat side-scroller with four parallax bands | "stickman 2D", "side-scroller", "parallax stickman" | `make a chibi cartoon short about a kid who misses the bus` |
-| `/choice-cut` — [`choice-cut`](docs/packs/choice-cut.md) | in development | This-or-that loop that punishes the loser every 6.4 s | "this or that", "choose", "decision reel" | `make a this-or-that short: coffee or tea, and show what each choice costs` |
+| [`/stickman2D3D`](docs/packs/stickman-2d3d.md) | ready | Three.js engine: flat stickman billboards in a real 3D world, narrated 9:16 short | "stickman short", "2D+3D animation", "in the stickman style" | `make a 3D stickman short about a courier crossing a flooded street` |
+| [`/stickman2D`](docs/packs/stickman-2d.md) | in development | Chibi cartoon world, flat side-scroller with four parallax bands | "stickman 2D", "side-scroller", "parallax stickman" | `make a chibi cartoon short about a kid who misses the bus` |
+| [`/choice-cut`](docs/packs/choice-cut.md) | in development | This-or-that loop that punishes the loser every 6.4 s | "this or that", "choose", "decision reel" | `make a this-or-that short: coffee or tea, and show what each choice costs` |
 | [`minimalistic-graphics`](docs/packs/minimalistic-graphics.md) | in development | Near-monochrome line art with one accent per beat | "minimalistic graphics", "minimal line art", "quiet progress reel" | `make a minimal line-art short about a plant growing on a windowsill` |
 | [`graph`](docs/packs/graph.md) | in development | One line draws itself; one number counts to its tip | "graph", "chart reel", "count-up number", "animated stat" | `make a graph short about my savings going from 0 to 100K` |
 | [`map-route`](docs/packs/map-route.md) | in development | A route draws from A to B, a pin drops, an ETA counts down | "map route", "animated map", "from A to B", "ETA reel" | `make a map-route short from my flat to the office in 22 minutes` |
