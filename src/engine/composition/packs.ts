@@ -1,26 +1,35 @@
-// The pack registry: pack id → its CanvasStage component.
+// The pack registry: pack id → the one canonical stage plus its style.
 //
 // A composition names a pack in video.config.json; this file is the only place
-// that turns that name into code. Adding a pack is one import above and one row
-// below — no per-video copy of CanvasStage or lib/.
+// that turns that name into code. Every pack draws through the canonical
+// `CanvasStage` imported once below — a pack never ships its own copy. What
+// makes a pack look different is its `style.json`, normalized by ./style.
+// Adding a pack is one row below once its style.json exists.
 
 import type React from "react";
-import { CanvasStage as Stickman2dStage } from "../../../.opencode/skills/stickman-2d/templates/CanvasStage";
-import { CanvasStage as MinimalisticGraphicsStage } from "../../../.opencode/skills/minimalistic-graphics/templates/CanvasStage";
-import { CanvasStage as LowPolyStage } from "../../../.opencode/skills/low-poly/templates/CanvasStage";
-import { CanvasStage as MinecraftStage } from "../../../.opencode/skills/minecraft/templates/CanvasStage";
-import { CanvasStage as ZachDFilmsStage } from "../../../.opencode/skills/zach-d-films/templates/CanvasStage";
+import { CanvasStage } from "../../../.opencode/skills/stickman-2d/templates/CanvasStage";
 import type { Manifest, Word } from "../../../.opencode/skills/stickman-2d/templates/lib/manifest";
+import type { Style } from "../../../.opencode/skills/stickman-2d/templates/lib/style";
+import { loadStyle } from "./style";
 
 export interface PackStageProps {
   manifest: Manifest;
   words: Word[];
+  style?: Style;
 }
 
-export const PACKS: Record<string, React.FC<PackStageProps>> = {
-  "stickman-2d": Stickman2dStage,
-  "minimalistic-graphics": MinimalisticGraphicsStage,
-  "low-poly": LowPolyStage,
-  minecraft: MinecraftStage,
-  "zach-d-films": ZachDFilmsStage,
+export interface PackEntry {
+  Stage: React.FC<PackStageProps>;
+  style: Style;
+}
+
+export const PACKS: Record<string, PackEntry> = {
+  "stickman-2d": { Stage: CanvasStage, style: loadStyle("stickman-2d") },
+  "minimalistic-graphics": {
+    Stage: CanvasStage,
+    style: loadStyle("minimalistic-graphics"),
+  },
+  "low-poly": { Stage: CanvasStage, style: loadStyle("low-poly") },
+  minecraft: { Stage: CanvasStage, style: loadStyle("minecraft") },
+  "zach-d-films": { Stage: CanvasStage, style: loadStyle("zach-d-films") },
 };

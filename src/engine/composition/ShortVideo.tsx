@@ -28,12 +28,13 @@ export const durationInFrames = (manifest: Manifest): number => manifest.totalFr
 
 export const ShortVideo: React.FC<ShortVideoProps> = ({ pack, manifest, words }) => {
   const checked = useMemo(() => validateManifest(manifest), [manifest]);
-  const Stage = PACKS[pack];
-  if (!Stage) throw new Error(`ShortVideo: unknown pack "${pack}"`);
+  const entry = PACKS[pack];
+  if (!entry) throw new Error(`ShortVideo: unknown pack "${pack}"`);
+  const { Stage, style } = entry;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0E0E10" }}>
-      <Stage manifest={checked} words={words} />
+      <Stage manifest={checked} words={words} style={style} />
     </AbsoluteFill>
   );
 };
