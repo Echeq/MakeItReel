@@ -1,0 +1,559 @@
+{
+  "name": "cantante",
+  "fps": 30,
+  "duration": 30.881,
+  "totalFrames": 926,
+  "cast": [
+    {
+      "id": "singer",
+      "color": "#F4F1EA"
+    }
+  ],
+  "beats": [
+    {
+      "i": 0,
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "s": 0.079,
+      "e": 2.048,
+      "text": "En su cuarto canta para nadie.",
+      "words": [
+        [
+          0.079,
+          0.179
+        ],
+        [
+          0.229,
+          0.354
+        ],
+        [
+          0.404,
+          0.804
+        ],
+        [
+          0.879,
+          1.254
+        ],
+        [
+          1.304,
+          1.504
+        ],
+        [
+          1.554,
+          2.048
+        ]
+      ],
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "room"
+    },
+    {
+      "i": 1,
+      "id": "b1",
+      "kind": "hook",
+      "prop": "none",
+      "s": 2.277,
+      "e": 4.31,
+      "text": "Corre al centro antes del cierre.",
+      "words": [
+        [
+          2.277,
+          2.552
+        ],
+        [
+          2.602,
+          2.702
+        ],
+        [
+          2.802,
+          3.227
+        ],
+        [
+          3.302,
+          3.652
+        ],
+        [
+          3.677,
+          3.827
+        ],
+        [
+          3.902,
+          4.31
+        ]
+      ],
+      "shot": "wide",
+      "action": "run",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "street"
+    },
+    {
+      "i": 2,
+      "id": "b2",
+      "kind": "scene",
+      "prop": "fountain",
+      "s": 4.539,
+      "e": 6.913,
+      "text": "Canta junto a una fuente por monedas.",
+      "words": [
+        [
+          4.539,
+          4.889
+        ],
+        [
+          4.964,
+          5.414
+        ],
+        [
+          5.489,
+          5.514
+        ],
+        [
+          5.539,
+          5.714
+        ],
+        [
+          5.764,
+          6.114
+        ],
+        [
+          6.164,
+          6.314
+        ],
+        [
+          6.364,
+          6.913
+        ]
+      ],
+      "shot": "medium",
+      "action": "walk",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "street"
+    },
+    {
+      "i": 3,
+      "id": "b3",
+      "kind": "scene",
+      "prop": "door",
+      "s": 7.133,
+      "e": 9.293,
+      "text": "Un bar peque\u00f1o le abre la puerta.",
+      "words": [
+        [
+          7.133,
+          7.283
+        ],
+        [
+          7.333,
+          7.583
+        ],
+        [
+          7.658,
+          8.183
+        ],
+        [
+          8.233,
+          8.333
+        ],
+        [
+          8.383,
+          8.608
+        ],
+        [
+          8.633,
+          8.733
+        ],
+        [
+          8.783,
+          9.293
+        ]
+      ],
+      "shot": "medium",
+      "action": "walk",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "street"
+    },
+    {
+      "i": 4,
+      "id": "b4",
+      "kind": "beat",
+      "prop": "light",
+      "s": 9.523,
+      "e": 11.939,
+      "text": "Bajo una luz, tiembla la primera nota.",
+      "words": [
+        [
+          9.523,
+          9.798
+        ],
+        [
+          9.823,
+          9.998
+        ],
+        [
+          10.048,
+          10.448
+        ],
+        [
+          10.523,
+          10.898
+        ],
+        [
+          10.923,
+          11.023
+        ],
+        [
+          11.073,
+          11.498
+        ],
+        [
+          11.548,
+          11.939
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "room"
+    },
+    {
+      "i": 5,
+      "id": "b5",
+      "kind": "scene",
+      "prop": "bus",
+      "s": 12.168,
+      "e": 14.351,
+      "text": "El bus lo lleva lejos, sin volver.",
+      "words": [
+        [
+          12.168,
+          12.269
+        ],
+        [
+          12.319,
+          12.543
+        ],
+        [
+          12.594,
+          12.694
+        ],
+        [
+          12.744,
+          13.019
+        ],
+        [
+          13.069,
+          13.569
+        ],
+        [
+          13.619,
+          13.819
+        ],
+        [
+          13.869,
+          14.351
+        ]
+      ],
+      "shot": "wide",
+      "action": "walk",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "street"
+    },
+    {
+      "i": 6,
+      "id": "b6",
+      "kind": "beat",
+      "prop": "gate",
+      "s": 14.58,
+      "e": 16.89,
+      "text": "El estadio abre su port\u00f3n de hierro.",
+      "words": [
+        [
+          14.58,
+          14.655
+        ],
+        [
+          14.705,
+          15.28
+        ],
+        [
+          15.355,
+          15.705
+        ],
+        [
+          15.78,
+          15.88
+        ],
+        [
+          15.93,
+          16.305
+        ],
+        [
+          16.355,
+          16.455
+        ],
+        [
+          16.505,
+          16.89
+        ]
+      ],
+      "shot": "wide",
+      "action": "point",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "street"
+    },
+    {
+      "i": 7,
+      "id": "b7",
+      "kind": "beat",
+      "prop": "light",
+      "s": 17.098,
+      "e": 18.981,
+      "text": "Toda la sala lo llama \u00eddolo.",
+      "words": [
+        [
+          17.098,
+          17.348
+        ],
+        [
+          17.373,
+          17.473
+        ],
+        [
+          17.573,
+          17.898
+        ],
+        [
+          17.948,
+          18.048
+        ],
+        [
+          18.123,
+          18.423
+        ],
+        [
+          18.473,
+          18.981
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "r",
+      "subject": "singer",
+      "bg": "void"
+    },
+    {
+      "i": 8,
+      "id": "b8",
+      "kind": "beat",
+      "prop": "bottle",
+      "s": 19.2,
+      "e": 21.062,
+      "text": "La voz se le rompe de golpe.",
+      "words": [
+        [
+          19.2,
+          19.3
+        ],
+        [
+          19.35,
+          19.7
+        ],
+        [
+          19.775,
+          19.875
+        ],
+        [
+          19.925,
+          20.025
+        ],
+        [
+          20.075,
+          20.425
+        ],
+        [
+          20.45,
+          20.55
+        ],
+        [
+          20.6,
+          21.062
+        ]
+      ],
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "singer",
+      "bg": "void"
+    },
+    {
+      "i": 9,
+      "id": "b9",
+      "kind": "beat",
+      "prop": "bench",
+      "s": 21.292,
+      "e": 23.568,
+      "text": "En el camerino, el silencio pesa.",
+      "words": [
+        [
+          21.292,
+          21.367
+        ],
+        [
+          21.417,
+          21.517
+        ],
+        [
+          21.567,
+          22.242
+        ],
+        [
+          22.322,
+          22.422
+        ],
+        [
+          22.497,
+          23.047
+        ],
+        [
+          23.097,
+          23.568
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "l",
+      "subject": "singer",
+      "bg": "room"
+    },
+    {
+      "i": 10,
+      "id": "b10",
+      "kind": "scene",
+      "prop": "door",
+      "s": 23.787,
+      "e": 25.862,
+      "text": "Vuelve al bar donde empez\u00f3 todo.",
+      "words": [
+        [
+          23.787,
+          24.187
+        ],
+        [
+          24.237,
+          24.337
+        ],
+        [
+          24.387,
+          24.687
+        ],
+        [
+          24.737,
+          24.962
+        ],
+        [
+          24.987,
+          25.412
+        ],
+        [
+          25.462,
+          25.862
+        ]
+      ],
+      "shot": "medium",
+      "action": "walk",
+      "dir": "l",
+      "subject": "singer",
+      "bg": "street"
+    },
+    {
+      "i": 11,
+      "id": "b11",
+      "kind": "beat",
+      "prop": "light",
+      "s": 26.082,
+      "e": 28.4,
+      "text": "La misma canci\u00f3n, ahora sin miedo.",
+      "words": [
+        [
+          26.082,
+          26.157
+        ],
+        [
+          26.182,
+          26.482
+        ],
+        [
+          26.532,
+          27.282
+        ],
+        [
+          27.387,
+          27.712
+        ],
+        [
+          27.762,
+          27.962
+        ],
+        [
+          28.012,
+          28.4
+        ]
+      ],
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "singer",
+      "bg": "room"
+    },
+    {
+      "i": 12,
+      "id": "b12",
+      "kind": "endcard",
+      "prop": "none",
+      "s": 28.911,
+      "e": 30.581,
+      "text": "Y el bar entero la canta.",
+      "words": [
+        [
+          28.911,
+          28.961
+        ],
+        [
+          29.011,
+          29.111
+        ],
+        [
+          29.161,
+          29.386
+        ],
+        [
+          29.436,
+          29.861
+        ],
+        [
+          29.911,
+          30.011
+        ],
+        [
+          30.061,
+          30.581
+        ]
+      ],
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "singer",
+      "bg": "room"
+    }
+  ],
+  "decisions": []
+}

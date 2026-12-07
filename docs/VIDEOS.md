@@ -10,10 +10,10 @@ composition folder and its `work/` folder; **Script** — the authored script th
 render was built from; **Duration** — muxed length in seconds; **Notes** — pack
 or engine used, gate result and any look/continuity decisions worth knowing.
 
-Every file in `videos/` has one row and every row has one file: 12 delivered
+Every file in `videos/` has one row and every row has one file: 13 delivered
 shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 `door-test`, `bottle-pe`, `bottle-pe-min`, `bottle-pe-low`, `bottle-pe-mc`,
-`bottle-pe-zach`, `rome`, `arroz`, `billionaire`).
+`bottle-pe-zach`, `rome`, `arroz`, `billionaire`, `vida-de-un-cantante`).
 
 | Video | Human file (`videos/`) | Sources (local) | Script | Duration | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 | rome | `rome.mp4` | `src/videos/rome/`, `work/rome/` | `work/rome/SCRIPT.md` | 40.9 s | stickman-2d3d; The Roman Empire, 12 shots, three.js, gate PASS (`work/rome/qa_v2.log`, notes in `work/rome/QA.md`) |
 | arroz | `arroz.mp4` | `work/arroz/` (engine-built) | `work/arroz/SCRIPT.md` | 37.9 s | stick-figure; "¿Qué pasaría si dejamos de comer arroz?" — 11 shots, Spanish narration with exact word timings |
 | billionaire | `billionaire.mp4` | `src/videos/billionaire/`, `work/billionaire/` | `work/billionaire/VOICE.txt` | 39.7 s | stickman-2d3d; "Un día de un multimillonario en Estados Unidos" — 12 shots across six procedural sets on one X axis (bedroom, helipad, jet cabin, office, garage, pool terrace), Spanish edge-tts narration (101 words, exact word timings), custom cast plus a drawn dog, gate PASS (`work/billionaire/qa/report.md`, build notes in `work/billionaire/QA.md`) |
+| cantante | `vida-de-un-cantante.mp4` | `src/videos/cantante/`, `work/cantante/` | `work/cantante/script.json` | 31.0 s | stickman-2d (cartoon chibi); "La vida de un cantante" — 13 beats, Spanish Kokoro narration (`em_alex`, 84 words, exact word timings), props carry the places; gate 13/13 PASS (`work/cantante/qa/GATE.log`, notes in `work/cantante/QA.md`) |
 
 `work/<name>/` paths are local-only and not in the repository (see `work/README.md`).
 
