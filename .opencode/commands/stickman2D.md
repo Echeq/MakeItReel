@@ -1,5 +1,5 @@
 ---
-description: Build a flat stickman short with the in-repo stickman-2d pack — fixed side-scroller, four parallax bands, 1-2 word captions
+description: Build a flat stickman short with the in-repo stickman-2d pack — one drawn set per line, camera moves, whip cuts, 1-2 word captions
 agent: build
 ---
 
@@ -10,7 +10,9 @@ it is missing, say so in one sentence, point at `docs/packs/stickman-2d.md`, and
 stop. Never fall back silently and never invent a pipeline.
 
 Then load `.opencode/skills/stickman-2d/SKILL.md` and follow it end to end for
-`$ARGUMENTS`: script → voice → word alignment → shots → stills → sound → build.
+`$ARGUMENTS`: script → voice → word alignment → **one hand-drawn shot per line
+in `shots.ts`** → stills (look at every one) → sound → build. The pack is a shot
+renderer: a line staged as "the figure walks" is a bug, not a beat.
 
 Optional: if the user explicitly asks for the external stick-figure engine and
 `src/inspiration/Animacion/.opencode/skills/stick-figure/SKILL.md` happens to
