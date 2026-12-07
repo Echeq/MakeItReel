@@ -10,6 +10,7 @@ import React, { useMemo } from "react";
 import { AbsoluteFill } from "remotion";
 import { CanvasStage } from "./CanvasStage";
 import { validateManifest, type Manifest, type Word } from "./lib/manifest";
+import type { Style } from "./lib/style";
 
 export type { Action, Beat, BeatKind, CastMember, Dir, Manifest, Shot, Word } from "./lib/manifest";
 
@@ -20,16 +21,17 @@ export type { Action, Beat, BeatKind, CastMember, Dir, Manifest, Shot, Word } fr
 export type StickReelProps = {
   manifest: Manifest;
   words: Word[];
+  style?: Style;
 };
 
 /** Composition duration comes from the manifest, never from a hand-typed total. */
 export const durationInFrames = (manifest: Manifest): number => manifest.totalFrames;
 
-export const StickReel: React.FC<StickReelProps> = ({ manifest, words }) => {
+export const StickReel: React.FC<StickReelProps> = ({ manifest, words, style }) => {
   const checked = useMemo(() => validateManifest(manifest), [manifest]);
   return (
     <AbsoluteFill style={{ backgroundColor: "#0E0E10" }}>
-      <CanvasStage manifest={checked} words={words} />
+      <CanvasStage manifest={checked} words={words} style={style} />
     </AbsoluteFill>
   );
 };

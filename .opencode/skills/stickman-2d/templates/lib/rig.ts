@@ -20,7 +20,7 @@
 // x mirror of the whole figure; drawStickman therefore needs no direction.
 
 import type { Action, Dir } from "./manifest";
-import { STYLE } from "./style";
+import { STYLE, type Style } from "./style";
 
 export interface Pose {
   lean: number;
@@ -244,8 +244,9 @@ export function drawStickman(
   height: number,
   color: string,
   lineWidth: number,
+  figure: Style["figure"] = STYLE.figure,
 ): void {
-  const fig = STYLE.figure;
+  const fig = figure;
   const h = height;
   const r = fig.headRadius * h;
 

@@ -16,6 +16,7 @@
 // framing). No clock, no Math.random, no per-frame mutable state.
 
 import { PALETTE, type Layout } from "./layout";
+import { STYLE, type Style } from "./style";
 import type { Beat, Manifest, Prop, Word } from "./manifest";
 import type { Placement } from "./props";
 import { BANDS, cameraX, drawBand, mix, type BandId } from "./parallax";
@@ -224,7 +225,8 @@ export function drawInkStroke(
 
 /* --------------------------------------------------------------- registry -- */
 
-export const STYLE_HOOKS: Record<string, StyleHooks> = {
+/** Build the per-renderer hooks table. Pure: one fresh object per call. */
+const buildStyleHooks = (): Record<string, StyleHooks> => ({
   // Canonical four-band world; the bare stick rig inked with the subject's cast
   // colour and no contact-shadow exclusion.
   flat: {
@@ -469,4 +471,21 @@ export const STYLE_HOOKS: Record<string, StyleHooks> = {
       cute: true,
     }),
   },
-};
+});
+
+const DEFAULT_HOOKS: Record<string, StyleHooks> = buildStyleHooks();
+
+/**
+ * The hooks table for `style`. The trailing parameter defaults to the canonical
+ * `STYLE`, so an omitted argument returns the shared registry object and every
+ * existing call site keeps today's behaviour byte for byte. A pack-specific
+ * style is threaded through now; its painters are parameterised in a later
+ * phase.
+ */
+export function makeStyleHooks(style: Style = STYLE): Record<string, StyleHooks> {
+  void style;
+  return DEFAULT_HOOKS;
+}
+
+/** The canonical registry: exactly the object `makeStyleHooks(STYLE)` returns. */
+export const STYLE_HOOKS: Record<string, StyleHooks> = makeStyleHooks(STYLE);

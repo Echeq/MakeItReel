@@ -9,6 +9,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { drawFrame } from "./lib/draw";
 import type { Manifest, Word } from "./lib/manifest";
+import { STYLE, type Style } from "./lib/style";
 
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
@@ -18,9 +19,14 @@ const FONT_URL = "fonts/ArchivoBlack-Regular.ttf";
 export interface CanvasStageProps {
   manifest: Manifest;
   words: Word[];
+  style?: Style;
 }
 
-export const CanvasStage: React.FC<CanvasStageProps> = ({ manifest, words }) => {
+export const CanvasStage: React.FC<CanvasStageProps> = ({
+  manifest,
+  words,
+  style = STYLE,
+}) => {
   const frame = useCurrentFrame();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [fontReady, setFontReady] = useState(false);
@@ -62,8 +68,8 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({ manifest, words }) => 
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    drawFrame(ctx, manifest, words, frame);
-  }, [frame, manifest, words, fontReady]);
+    drawFrame(ctx, manifest, words, frame, style);
+  }, [frame, manifest, words, fontReady, style]);
 
   return (
     <canvas

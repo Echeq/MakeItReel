@@ -12,7 +12,7 @@
 import type { Action } from "./manifest";
 import type { Layout } from "./layout";
 import { PALETTE } from "./layout";
-import { STYLE } from "./style";
+import { STYLE, type Style } from "./style";
 
 export type BandId = "sky" | "far" | "mid" | "ground";
 
@@ -21,6 +21,15 @@ export type BandId = "sky" | "far" | "mid" | "ground";
  * the mix toward paper used for that band's fill. The style pack owns both.
  */
 export const BANDS: readonly { id: BandId; mult: number; value: number }[] = STYLE.bands;
+
+/**
+ * The parallax bands for `style`. The trailing parameter defaults to the
+ * canonical `STYLE`, so omitted calls keep today's bands exactly; a pack can
+ * pass its own style through the engine.
+ */
+export function styleBands(style: Style = STYLE): Style["bands"] {
+  return style.bands;
+}
 
 /** Camera travel in px: the rig walks in place, the world moves. */
 export function cameraX(action: Action, t: number): number {

@@ -4,12 +4,21 @@
 // Every constant below is a design value; makeLayout multiplies it by
 // `height / 1920` so stills at --scale and a taller output agree exactly.
 
-import { STYLE } from "./style";
+import { STYLE, type Style } from "./style";
 
 export const DESIGN = { width: 1080, height: 1920 } as const;
 
 /** The style pack's colour table, unchanged in shape for every consumer. */
 export const PALETTE = STYLE.palette;
+
+/**
+ * The palette for `style`. The trailing parameter defaults to the canonical
+ * `STYLE`, so every existing call site keeps today's behaviour byte for byte;
+ * a pack can opt in by passing its own style through the engine.
+ */
+export function stylePalette(style: Style = STYLE): Style["palette"] {
+  return style.palette;
+}
 
 /** Content gates, design pixels: gate bounds in references/LOOK.md. */
 export const SAFE = { top: 220, bottom: 1500 } as const;

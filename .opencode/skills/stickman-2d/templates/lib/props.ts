@@ -13,7 +13,7 @@
 import { PALETTE, type Layout } from "./layout";
 import type { Prop } from "./manifest";
 import { mix } from "./parallax";
-import { STYLE } from "./style";
+import { STYLE, type Style } from "./style";
 import type { Framing } from "../shots/framing";
 
 const TAU = Math.PI * 2;
@@ -391,8 +391,25 @@ export const PROP_IDS: readonly Exclude<Prop, "none">[] = STYLE.props
 
 const VOCABULARY: ReadonlySet<string> = new Set(PROP_IDS);
 
-/** True when the current style pack declares `id` (or it is "none"). */
-export const isStyleProp = (id: string): id is Prop => id === "none" || VOCABULARY.has(id);
+/**
+ * The prop vocabulary declared by `style`, validated against the painter table
+ * the same way the canonical style is at load time.
+ */
+const vocabularyFor = (style: Style): ReadonlySet<string> => {
+  const ids = style.props.filter((id) => id !== "none");
+  for (const id of ids) {
+    if (!(id in PAINTERS)) {
+      throw new Error(`stickman-2d props: style declares prop "${id}", which has no painter`);
+    }
+  }
+  return new Set(ids);
+};
+
+/** True when the style pack declares `id` (or it is "none"). */
+export function isStyleProp(id: string, style: Style = STYLE): id is Prop {
+  const vocabulary = style === STYLE ? VOCABULARY : vocabularyFor(style);
+  return id === "none" || vocabulary.has(id);
+}
 
 /**
  * Paint `prop` at `p`. Design pixels are laid out with the base on (0, 0) and
@@ -405,9 +422,11 @@ export function drawProp(
   p: Placement,
   layout: Layout,
   t: number,
+  style: Style = STYLE,
 ): void {
   if (prop === "none" || p.unit <= 0) return;
-  if (!VOCABULARY.has(prop)) {
+  const vocabulary = style === STYLE ? VOCABULARY : vocabularyFor(style);
+  if (!vocabulary.has(prop)) {
     throw new Error(`stickman-2d props: "${prop}" is not in this style's prop vocabulary`);
   }
   ctx.save();
