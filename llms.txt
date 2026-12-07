@@ -13,7 +13,7 @@ voice, assets, QA and ffmpeg.
 
 ## Style packs (11)
 
-- `.opencode/skills/stickman-2d/SKILL.md` — flat side-scroller stickman story.
+- `.opencode/skills/stickman-2d/SKILL.md` — shot-based stick-figure cartoons: one drawn set per line, whip cuts, 1-2 word captions (ready, polish pending).
 - `.opencode/skills/minimalistic-graphics/SKILL.md` — near-monochrome hairline line art, one accent.
 - `.opencode/skills/graph/SKILL.md` — one statistic plots itself while a number counts up.
 - `.opencode/skills/map-route/SKILL.md` — map plate, self-drawing route, pin drop, ETA countdown.
@@ -35,7 +35,7 @@ voice, assets, QA and ffmpeg.
 
 - Install: `./install.sh` (adds skills to `~/.claude/skills` and/or `~/.config/opencode/skills`)
 - Typecheck: `npx tsc --noEmit`
-- Gate: each pack's `SKILL.md` names its gate, e.g. `.venv/bin/python .opencode/skills/stickman-2d/scripts/qa.py work/<name>/final.mp4 --manifest extra/<name>/shotManifest.json --words extra/<name>/voice/words.json`
+- Gate: each pack's `SKILL.md` names its gate, e.g. `.venv/bin/python .opencode/skills/stickman-2d/scripts/qa.py work/<name>/final.mp4 --manifest extra/<name>/shotManifest.json --words extra/<name>/voice/words.json [--full-bleed]`
 - Render: `npx remotion render src/index.ts <Comp> work/<name>/video.mp4 --gl=angle-egl --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac`
 - Assets audit: `python3 .opencode/skills/stickman-2d3d/scripts/need_assets.py --audit`
 
