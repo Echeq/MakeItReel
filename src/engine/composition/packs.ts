@@ -32,4 +32,9 @@ export const PACKS: Record<string, PackEntry> = {
   "low-poly": { Stage: CanvasStage, style: loadStyle("low-poly") },
   minecraft: { Stage: CanvasStage, style: loadStyle("minecraft") },
   "zach-d-films": { Stage: CanvasStage, style: loadStyle("zach-d-films") },
+  graph: { Stage: CanvasStage, style: loadStyle("graph") },
+  "map-route": { Stage: CanvasStage, style: loadStyle("map-route") },
+  kurzgesagt: { Stage: CanvasStage, style: loadStyle("kurzgesagt") },
+  breakdown: { Stage: CanvasStage, style: loadStyle("breakdown") },
+  "dan-koe": { Stage: CanvasStage, style: loadStyle("dan-koe") },
 };

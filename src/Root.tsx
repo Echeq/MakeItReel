@@ -31,74 +31,17 @@ import mcWords from "./videos/bottle-pe-mc/words.json";
 import { validateManifest as validateZachManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import zachManifestJson from "./videos/bottle-pe-zach/manifest.json";
 import zachWords from "./videos/bottle-pe-zach/words.json";
-import {
-  StickReel as GraphReel,
-  durationInFrames as graphDuration,
-} from "./videos/proof-graph/Video";
-import { validateManifest as validateGraphManifest } from "./videos/proof-graph/lib/manifest";
-import graphManifestJson from "./videos/proof-graph/manifest.json";
-import graphWords from "./videos/proof-graph/words.json";
-import {
-  StickReel as MapReel,
-  durationInFrames as mapDuration,
-} from "./videos/proof-map-route/Video";
-import { validateManifest as validateMapManifest } from "./videos/proof-map-route/lib/manifest";
-import mapManifestJson from "./videos/proof-map-route/manifest.json";
-import mapWords from "./videos/proof-map-route/words.json";
-import {
-  StickReel as KurzReel,
-  durationInFrames as kurzDuration,
-} from "./videos/proof-kurzgesagt/Video";
-import { validateManifest as validateKurzManifest } from "./videos/proof-kurzgesagt/lib/manifest";
-import kurzManifestJson from "./videos/proof-kurzgesagt/manifest.json";
-import kurzWords from "./videos/proof-kurzgesagt/words.json";
-import {
-  StickReel as BreakReel,
-  durationInFrames as breakDuration,
-} from "./videos/proof-breakdown/Video";
-import { validateManifest as validateBreakManifest } from "./videos/proof-breakdown/lib/manifest";
-import breakManifestJson from "./videos/proof-breakdown/manifest.json";
-import breakWords from "./videos/proof-breakdown/words.json";
-import {
-  StickReel as DanReel,
-  durationInFrames as danDuration,
-} from "./videos/proof-dan-koe/Video";
-import { validateManifest as validateDanManifest } from "./videos/proof-dan-koe/lib/manifest";
-import danManifestJson from "./videos/proof-dan-koe/manifest.json";
-import danWords from "./videos/proof-dan-koe/words.json";
-import {
-  StickReel as GraphPlotReel,
-  durationInFrames as graphPlotDuration,
-} from "./videos/proof-graph-plot/Video";
-import { validateManifest as validateGraphPlotManifest } from "./videos/proof-graph-plot/lib/manifest";
+// The five kept proofs. A proof folder is data only — manifest.json, words.json
+// and a video.config.json naming its pack — so Root wires it straight to the
+// shared ShortVideo stage instead of importing a per-video Video.tsx.
 import graphPlotManifestJson from "./videos/proof-graph-plot/manifest.json";
 import graphPlotWords from "./videos/proof-graph-plot/words.json";
-import {
-  StickReel as MapRoute2Reel,
-  durationInFrames as mapRoute2Duration,
-} from "./videos/proof-map-route2/Video";
-import { validateManifest as validateMapRoute2Manifest } from "./videos/proof-map-route2/lib/manifest";
 import mapRoute2ManifestJson from "./videos/proof-map-route2/manifest.json";
 import mapRoute2Words from "./videos/proof-map-route2/words.json";
-import {
-  StickReel as Kurz2Reel,
-  durationInFrames as kurz2Duration,
-} from "./videos/proof-kurzgesagt2/Video";
-import { validateManifest as validateKurz2Manifest } from "./videos/proof-kurzgesagt2/lib/manifest";
 import kurz2ManifestJson from "./videos/proof-kurzgesagt2/manifest.json";
 import kurz2Words from "./videos/proof-kurzgesagt2/words.json";
-import {
-  StickReel as Break2Reel,
-  durationInFrames as break2Duration,
-} from "./videos/proof-breakdown2/Video";
-import { validateManifest as validateBreak2Manifest } from "./videos/proof-breakdown2/lib/manifest";
 import break2ManifestJson from "./videos/proof-breakdown2/manifest.json";
 import break2Words from "./videos/proof-breakdown2/words.json";
-import {
-  StickReel as DanKoe2Reel,
-  durationInFrames as danKoe2Duration,
-} from "./videos/proof-dankoe2/Video";
-import { validateManifest as validateDanKoe2Manifest } from "./videos/proof-dankoe2/lib/manifest";
 import danKoe2ManifestJson from "./videos/proof-dankoe2/manifest.json";
 import danKoe2Words from "./videos/proof-dankoe2/words.json";
 
@@ -121,33 +64,14 @@ const mcManifest = validateMcManifest(mcManifestJson);
 // proves both.
 const zachManifest = validateZachManifest(zachManifestJson);
 
-// The five packs that shipped style.json before they had templates: one proof
-// composition each, on the same recording, so every pack has a render path.
-const graphManifest = validateGraphManifest(graphManifestJson);
-const mapManifest = validateMapManifest(mapManifestJson);
-const kurzManifest = validateKurzManifest(kurzManifestJson);
-const breakManifest = validateBreakManifest(breakManifestJson);
-const danManifest = validateDanManifest(danManifestJson);
-
-// The graph pack's own plot renderer ("renderer": "plot"): a framed chart with
-// a self-drawing accent line and a count-up number, on the same recording.
-const graphPlotManifest = validateGraphPlotManifest(graphPlotManifestJson);
-
-// The map pack's own map renderer ("renderer": "map"): a paper plate with a
-// self-drawing route, dropping pin and ETA card, on the same recording.
-const mapRoute2Manifest = validateMapRoute2Manifest(mapRoute2ManifestJson);
-
-// The kurzgesagt pack's own diagram renderer ("renderer": "diagram"): three
-// flat value bands, a ring diagram and label pills, on the same recording.
-const kurz2Manifest = validateKurz2Manifest(kurz2ManifestJson);
-
-// The breakdown pack's own callout renderer ("renderer": "callout"): a plate,
-// numbered accent callouts and a small figure, on the same recording.
-const break2Manifest = validateBreak2Manifest(break2ManifestJson);
-
-// The dan-koe pack's own ink renderer ("renderer": "ink"): a warm wash page,
-// a wobbly frame and a self-drawing accent underline, on the same recording.
-const danKoe2Manifest = validateDanKoe2Manifest(danKoe2ManifestJson);
+// The five kept proofs, one per pack, on the same recording. Their renderer
+// (plot, map, diagram, callout, ink) comes from each pack's style.json, so the
+// only per-proof data here is the manifest and the words.
+const graphPlotManifest = validateStickManifest(graphPlotManifestJson);
+const mapRoute2Manifest = validateStickManifest(mapRoute2ManifestJson);
+const kurz2Manifest = validateStickManifest(kurz2ManifestJson);
+const break2Manifest = validateStickManifest(break2ManifestJson);
+const danKoe2Manifest = validateStickManifest(danKoe2ManifestJson);
 
 // Minimal placeholder composition kept for smoke tests before the real video dirs exist.
 export const PlaceholderShort: React.FC = () => (
@@ -267,91 +191,46 @@ export const Root: React.FC = () => (
       height={1920}
     />
     <Composition
-      id="ProofGraph"
-      component={GraphReel}
-      defaultProps={{ manifest: graphManifest, words: graphWords }}
-      durationInFrames={graphDuration(graphManifest)}
-      fps={graphManifest.fps}
-      width={1080}
-      height={1920}
-    />
-    <Composition
-      id="ProofMapRoute"
-      component={MapReel}
-      defaultProps={{ manifest: mapManifest, words: mapWords }}
-      durationInFrames={mapDuration(mapManifest)}
-      fps={mapManifest.fps}
-      width={1080}
-      height={1920}
-    />
-    <Composition
-      id="ProofKurzgesagt"
-      component={KurzReel}
-      defaultProps={{ manifest: kurzManifest, words: kurzWords }}
-      durationInFrames={kurzDuration(kurzManifest)}
-      fps={kurzManifest.fps}
-      width={1080}
-      height={1920}
-    />
-    <Composition
-      id="ProofBreakdown"
-      component={BreakReel}
-      defaultProps={{ manifest: breakManifest, words: breakWords }}
-      durationInFrames={breakDuration(breakManifest)}
-      fps={breakManifest.fps}
-      width={1080}
-      height={1920}
-    />
-    <Composition
-      id="ProofDanKoe"
-      component={DanReel}
-      defaultProps={{ manifest: danManifest, words: danWords }}
-      durationInFrames={danDuration(danManifest)}
-      fps={danManifest.fps}
-      width={1080}
-      height={1920}
-    />
-    <Composition
       id="ProofGraphPlot"
-      component={GraphPlotReel}
-      defaultProps={{ manifest: graphPlotManifest, words: graphPlotWords }}
-      durationInFrames={graphPlotDuration(graphPlotManifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "graph", manifest: graphPlotManifest, words: graphPlotWords }}
+      durationInFrames={stickDuration(graphPlotManifest)}
       fps={graphPlotManifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="ProofMapRoute2"
-      component={MapRoute2Reel}
-      defaultProps={{ manifest: mapRoute2Manifest, words: mapRoute2Words }}
-      durationInFrames={mapRoute2Duration(mapRoute2Manifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "map-route", manifest: mapRoute2Manifest, words: mapRoute2Words }}
+      durationInFrames={stickDuration(mapRoute2Manifest)}
       fps={mapRoute2Manifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="ProofKurzgesagt2"
-      component={Kurz2Reel}
-      defaultProps={{ manifest: kurz2Manifest, words: kurz2Words }}
-      durationInFrames={kurz2Duration(kurz2Manifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "kurzgesagt", manifest: kurz2Manifest, words: kurz2Words }}
+      durationInFrames={stickDuration(kurz2Manifest)}
       fps={kurz2Manifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="ProofBreakdown2"
-      component={Break2Reel}
-      defaultProps={{ manifest: break2Manifest, words: break2Words }}
-      durationInFrames={break2Duration(break2Manifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "breakdown", manifest: break2Manifest, words: break2Words }}
+      durationInFrames={stickDuration(break2Manifest)}
       fps={break2Manifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="ProofDanKoe2"
-      component={DanKoe2Reel}
-      defaultProps={{ manifest: danKoe2Manifest, words: danKoe2Words }}
-      durationInFrames={danKoe2Duration(danKoe2Manifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "dan-koe", manifest: danKoe2Manifest, words: danKoe2Words }}
+      durationInFrames={stickDuration(danKoe2Manifest)}
       fps={danKoe2Manifest.fps}
       width={1080}
       height={1920}

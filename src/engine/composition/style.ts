@@ -27,6 +27,11 @@ import minimalisticGraphicsStyle from "../../../.opencode/skills/minimalistic-gr
 import lowPolyStyle from "../../../.opencode/skills/low-poly/style.json";
 import minecraftStyle from "../../../.opencode/skills/minecraft/style.json";
 import zachDFilmsStyle from "../../../.opencode/skills/zach-d-films/style.json";
+import graphStyle from "../../../.opencode/skills/graph/style.json";
+import mapRouteStyle from "../../../.opencode/skills/map-route/style.json";
+import kurzgesagtStyle from "../../../.opencode/skills/kurzgesagt/style.json";
+import breakdownStyle from "../../../.opencode/skills/breakdown/style.json";
+import danKoeStyle from "../../../.opencode/skills/dan-koe/style.json";
 
 /** The pack whose canonical `lib/style.ts` is the default, with no JSON. */
 export const DEFAULT_PACK = "stickman-2d";
@@ -194,6 +199,11 @@ const STYLE_JSON: Record<string, unknown> = {
   "low-poly": lowPolyStyle,
   minecraft: minecraftStyle,
   "zach-d-films": zachDFilmsStyle,
+  graph: graphStyle,
+  "map-route": mapRouteStyle,
+  kurzgesagt: kurzgesagtStyle,
+  breakdown: breakdownStyle,
+  "dan-koe": danKoeStyle,
 };
 
 /** Load and normalize the style a pack owns, by pack id. */
