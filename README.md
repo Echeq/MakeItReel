@@ -15,8 +15,8 @@ gate.
 ## The packs
 
 The canvas-2D style packs and the separate three.js engine share one manifest
-grammar. Each pack ships a `SKILL.md`, a `style.json`, references, a demo and
-generated templates.
+grammar. Each pack ships a `SKILL.md`, a `style.json`, references and a demo;
+the renderer itself lives once in `stickman-2d/templates/`.
 
 ### What works today
 
@@ -179,7 +179,7 @@ executable QA gate on the final file — thirteen checks, no eyeballing:
 
 ```text
 src/                  Remotion source: compositions, six canvas painters, three.js engine
-.opencode/skills/      eleven style packs: SKILL.md, style.json, references, demo, templates
+.opencode/skills/      eleven style packs: SKILL.md, style.json, references, demo
 work/                  per-short workspace: scripts, stills, QA reports, contact sheets
 extra/                 assets: fonts, voice takes, audio mixes, shot manifests, reference (read-only)
 videos/                local staging only — published copies live outside the repo
@@ -188,13 +188,14 @@ videos/                local staging only — published copies live outside the 
 ### Where things go
 
 - `src/` — the Remotion source: compositions, painters, both engines.
-- `.opencode/skills/` — the style packs: `SKILL.md`, `style.json`, references, templates.
+- `.opencode/skills/` — the style packs: `SKILL.md`, `style.json`, references, demo.
 - `work/` — local scratch, git-ignored, safe to delete (see `work/README.md`).
 - `videos/` — delivery: the MP4s are published externally, links in `docs/DEMOS.md`.
 
-One canonical engine; each pack's `style.ts` is generated from its `style.json`
-and checked for drift with `sync_templates.py --check` (it has already caught
-two real drifts). The voice is offline Kokoro (or edge-tts), with sample-accurate
+One canonical engine; the renderer lives in `stickman-2d/templates/`, and
+`src/engine/composition/` loads each pack's `style.json` at build time. There is
+no per-pack copy to generate or drift-check. The voice is offline Kokoro (or
+edge-tts), with sample-accurate
 word timings, so captions are karaoke-timed from real boundaries. Assets follow a
 strict policy: local catalogue first, then browser fetch of CC0 Kenney packs,
 otherwise stop and ask; `need_assets.py --audit` reports orphans, duplicates and

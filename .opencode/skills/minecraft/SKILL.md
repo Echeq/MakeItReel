@@ -5,7 +5,7 @@ description: Isometric voxel-block shorts — cubes with three flat faces, one f
 
 # minecraft
 
-status: implemented — canvas 2D voxel renderer (`templates/lib/voxels.ts`)
+status: implemented — canvas 2D voxel renderer (canonical `stickman-2d/templates/lib/voxels.ts`)
 
 An **isometric voxel plate**. Every solid is a cube showing exactly three faces
 — top, left, right — each a flat tone from one light. A build is a list of
@@ -14,7 +14,8 @@ source project's `minecraft` skill (a cottage assembling itself block by block,
 a chimney that lands last, lit windows, smoke, a pixel word) as a **canvas-2D
 iso plate**: no three.js, no WebGL, no Playwright, no 16×16 textures.
 
-**Honesty.** The voxel layer ships as `templates/lib/voxels.ts`
+**Honesty.** The voxel layer lives in the canonical engine at
+`stickman-2d/templates/lib/voxels.ts`
 (`renderer: "voxel"`); this pack renders and `videos/bottle-pe-mc.mp4` passes
 the 13-check gate. Flat rectangles on a grid are not voxels; do not ship them
 as one.
@@ -43,8 +44,10 @@ orthographic and deliberately coarse.
 **Style contract (`style.json`)** — the only file that changes at render:
 palette (`ground` page, `paper` grass/light, `accent` wood, `far`/`mid` stone
 tones, `ink` edges), bands 0.10 / 0.35 / 0.60 / 1.00, the blocky figure block,
-and props `none|door|bench|light|gate`. `scripts/sync_templates.py` regenerates
-`templates/lib/style.ts`; never hand-edit the generated copy.
+and props `none|door|bench|light|gate`. This pack is `style.json` +
+documentation; the renderer is the canonical engine at
+`stickman-2d/templates/`, loaded by `src/engine/composition/` with this
+`style.json`.
 
 **Manifest contract** — identical to `stickman-2d`
 (`extra/<name>/shotManifest.json`, `beats` with `kind|shot|action|dir|subject|bg|prop`,
@@ -52,9 +55,9 @@ and props `none|door|bench|light|gate`. `scripts/sync_templates.py` regenerates
 redefined here. A build plan is an extra authored file,
 `work/<name>/build.json`: `{cell: 32, blocks: [{x, y, z, kind, drop}]}`.
 
-**Pipeline** — same as `stickman-2d`; the templates step is in place (voxel
-layer `templates/lib/voxels.ts`). Script, voice, manifest, audio and QA work
-today.
+**Pipeline** — same as `stickman-2d`; there is no templates step (the voxel
+layer is the canonical `stickman-2d/templates/lib/voxels.ts`). Script, voice,
+manifest, audio and QA work today.
 
 **Gotchas**
 - **Face-tone order is law.** top > left > right, light never rotates between

@@ -5,7 +5,7 @@ description: Faceted low-poly-looking shorts — flat-filled polygons, one fixed
 
 # low-poly
 
-status: implemented — canvas 2D facet renderer (`templates/lib/facets.ts`)
+status: implemented — canvas 2D facet renderer (canonical `stickman-2d/templates/lib/facets.ts`)
 
 A faceted world drawn flat. Every surface is a polygon filled with one tone, and
 one fixed light direction decides which of three tones it gets. Depth is value,
@@ -14,7 +14,8 @@ face angle and scroll speed — never perspective. Mirrors the source project's
 pixel sign, a yellow caption) as a **canvas-2D polygon plate**: no WebGL, no
 three.js, no Playwright.
 
-**Honesty.** The polygon layer ships as `templates/lib/facets.ts`
+**Honesty.** The polygon layer lives in the canonical engine at
+`stickman-2d/templates/lib/facets.ts`
 (`renderer: "facets"`); this pack renders and `videos/bottle-pe-low.mp4` passes
 the 13-check gate. A line rig on a warm palette is not low-poly; do not ship it
 as one.
@@ -43,8 +44,9 @@ facets. This pack is one orthographic side view of flat polygons.
 palette (`ground` page, `paper` light, `accent` low-sun faces, `far`/`mid` band
 tones, `ink` edge), bands 0.08 / 0.30 / 0.65 / 1.00, the stocky figure block, and
 a trimmed prop list (`none|gate|bench|light|door`) because a faceted world has
-few props. `scripts/sync_templates.py` regenerates `templates/lib/style.ts` from
-this file; never hand-edit the generated copy.
+few props. This pack is `style.json` + documentation; the renderer is the
+canonical engine at `stickman-2d/templates/`, loaded by
+`src/engine/composition/` with this `style.json`.
 
 **Manifest contract** — identical to `stickman-2d`
 (`extra/<name>/shotManifest.json`, `beats` with `kind|shot|action|dir|subject|bg|prop`,

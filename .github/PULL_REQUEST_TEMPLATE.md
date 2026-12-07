@@ -5,7 +5,7 @@
 ## Checklist
 
 - [ ] `npx tsc --noEmit` reports 0 errors
-- [ ] Every touched pack passes `sync_templates.py --pack <pack> --check` with 0 drift
+- [ ] No pack carries a copied renderer; a pack is `style.json` + documentation
 - [ ] The affected pack's QA gate is green (13-check gate or `short_qa.py`)
 - [ ] Proof stills (or a contact sheet) are attached above
 - [ ] No video file is committed

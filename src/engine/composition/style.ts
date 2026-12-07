@@ -1,10 +1,10 @@
 // The style loader: one pack `style.json` in, one canonical `Style` out.
 //
-// A style pack owns exactly one file — its `style.json`. Everything else in its
-// `templates/` tree is a verbatim copy of the canonical engine. This module is
-// the runtime counterpart of `scripts/sync_templates.py`: it normalizes the
-// pack's JSON onto the canonical default style so the shared `CanvasStage` can
-// paint every pack without importing a per-pack `lib/style.ts`.
+// A style pack owns exactly one file — its `style.json`. There is no
+// `templates/` copy to keep in step. This module is the runtime counterpart of
+// the generated `lib/style.ts` this merge replaces: it normalizes the pack's
+// JSON onto the canonical default style so the shared `CanvasStage` can paint
+// every pack without importing a per-pack `lib/style.ts`.
 //
 // Merge rules (they mirror the canonical stickman-2d/templates/lib/style.ts):
 //   * `palette` and `figure` are merged key-by-key onto the defaults, so a pack
@@ -12,7 +12,8 @@
 //   * `bands` is replaced wholesale when present (the generated file always
 //     carries all four, ordered sky → far → mid → ground);
 //   * `props` is replaced when present;
-//   * `renderer` defaults to "flat" when absent, exactly as sync_templates does.
+//   * `renderer` defaults to "flat" when absent, exactly as the generated
+//     style.ts this merge replaces did.
 //
 // `stickman-2d` is the canonical pack and owns no `style.json` — the default
 // style recorded in the canonical `lib/style.ts` is its style. `loadStyle`
@@ -82,7 +83,7 @@ export function normalizeStyle(raw: unknown): Style {
   const data: Dict = isDict(raw) ? raw : {};
 
   // renderer: absent means "flat" (not the canonical "cartoon"); see
-  // sync_templates.py DEFAULT_RENDERER.
+  // DEFAULT_RENDERER in the generated style.ts this merge replaces.
   let renderer: Style["renderer"] = "flat";
   if (data.renderer !== undefined) {
     const value = data.renderer;

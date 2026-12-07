@@ -41,8 +41,9 @@ parallax; `breakdown` is a near-black diagnostic teardown carried by callouts;
 paper, ground always 1.0 / 0.0); `figure` (fractions of figure height, feet at
 y — `neck` is the base of the head, `shoulder`/`pelvis` are joint heights,
 limbs are segment lengths); `props` (shapes the renderer may draw, `none`
-first). `../stickman-2d/templates/lib/style.ts` is generated from it by
-`scripts/sync_templates.py --pack .opencode/skills/kurzgesagt`; never hand-edit.
+first). This pack is `style.json` + documentation; the renderer is the canonical engine
+at `../stickman-2d/templates/`, loaded by `src/engine/composition/` with this
+pack's `style.json`.
 
 **Pipeline** — same as `stickman-2d` (script → voice+manifest → templates →
 typecheck → stills → mix → render → mux → gate → deliver), same flags:

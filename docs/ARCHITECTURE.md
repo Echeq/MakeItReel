@@ -1,12 +1,12 @@
 # Architecture — hexagon inside a modular monolith
 
-Target design for the refactor approved by the owner. Status: **approved, not yet
-implemented** — a map, not a migration log. Every phase is gated by the same
-invariance test so the tree moves without changing a single rendered pixel.
+Target design for the refactor approved by the owner. Status: **approved and
+implemented** — a map plus the measured outcome. Every phase was gated by the
+same invariance test so the tree moved without changing a single rendered pixel.
 
 ## Why
 
-Three duplications, measured today:
+Three duplications, measured before the refactor:
 
 | Symptom | Measurement | Root cause |
 | --- | --- | --- |
@@ -115,8 +115,14 @@ pilot still hash equals the phase-0 baseline, and the gate stays green.
 | 2 | Wrap the canvas engine as one `Renderer` adapter (per painter family, not per style) | Adapter turns into a god object | Pilot hashes identical, gate green |
 | 3 | Replace `templates/lib` with `style.json` painter selection; delete template copies pack by pack | A pack loses a bespoke drawing | Each pack's hash equals its own baseline before its folder is deleted |
 | 4 | Port voice + gate into adapters; retire duplicate scripts | TTS timing drift changes captions | `words.json` word timings identical, gate report fields identical |
-| 5 | Registry, generated `Root.tsx`, single `ShortVideo` component | Registry drifts from folders | A test asserts every `src/videos/*` has exactly one entry; composition count and `durationInFrames` unchanged |
-| 6 | Retire `sync_templates.py`, shrink `SKILL.md` to differences, final full gate | Docs drift from reality | Full render, gate green; every removed doc line is pipeline boilerplate |
+| 5 | **Done** — Registry, generated `Root.tsx`, single `ShortVideo` component (`61b59e5`, `e968fce`) | Registry drifts from folders | A test asserts every `src/videos/*` has exactly one entry; composition count and `durationInFrames` unchanged |
+| 6 | **Done** — Retire `sync_templates.py`, shrink `SKILL.md` to differences, final full gate (`b621f16`, `4518c0b`, `42ae3ac`, `a9244e3`, `efd0bbc`) | Docs drift from reality | Full render, gate green; every removed doc line is pipeline boilerplate |
+
+Phases 5 and 6 changed **244 files, 54,766 deletions, 5 insertions**.
+`stickman-2d/templates/` is now the only renderer: each canvas pack is
+`style.json` + documentation, and `src/engine/composition/` loads that style into
+the canonical stage. `sync_templates.py` is gone because there is nothing left to
+sync.
 
 ## Anti-patterns for this repo
 
@@ -125,14 +131,14 @@ pilot still hash equals the phase-0 baseline, and the gate stays green.
 - **Microservices or pnpm workspaces.** One package, one `tsc`, one lockfile; the boundary is folder discipline, not a build graph.
 - **Adapting the manifest.** It is a data contract. An adapter that understands a style-specific manifest key has moved style knowledge into the wrong layer.
 
-## Current state vs target
+## Before vs target
 
-| Today | Target |
+| Before | Target |
 | --- | --- |
-| `.opencode/skills/<pack>/templates/lib/*` (227 files, 39 unique) | Deleted; `style.json` selects a painter |
-| Each pack ships its own `Video.tsx`, `Bridge.tsx` | One `ShortVideo` component in `core` |
-| `Root.tsx` hand-edited per short (≈40 import lines per short) | Generated from the registry at load time |
+| `.opencode/skills/<pack>/templates/lib/*` (227 files, 39 unique) | Deleted: `stickman-2d/templates/` is the one renderer; `style.json` selects the painter |
+| Each pack ships its own `Video.tsx`, `Bridge.tsx` | Packs ship no code; `src/engine/composition/ShortVideo` is shared |
 | `scripts/sync_templates.py` copies lib into packs | Retired; nothing to sync |
+| `Root.tsx` hand-edited per short (≈40 import lines per short) | Generated from the registry at load time |
 | `src/videos/<short>/` holds code + data | Data only (`story.ts`, `manifest.json`, `words.json`, `config.json`) |
 | Voice/gate scripts duplicated per engine | One adapter per implementation, behind `ports/` |
 | `SKILL.md` re-documents the pipeline (1,496 lines) | Prose covers differences; the facade covers the rest |

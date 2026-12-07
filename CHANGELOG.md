@@ -11,15 +11,15 @@ All notable changes to MakeItReel are documented here. The format follows
 - Eleven style packs: `stickman-2d`, `minimalistic-graphics`, `graph`,
   `map-route`, `kurzgesagt`, `breakdown`, `dan-koe`, `low-poly`, `minecraft`,
   `zach-3d-films` and `zach-d-films`, each with a `SKILL.md`, a `style.json`,
-  references, a demo and generated templates.
+  references and a demo.
 - Two engines: the canvas 2D engine shared by the canvas packs, and the three.js
   engine for flat stickmen inside a real 3D world.
 - A 13-check executable QA gate on the muxed file: container and pixel format,
   `faststart`, loudness, word pacing, silence share, caption line length,
   caption chunking, shot length, manifest sanity, safe-area bounding box,
   captions vs HUD collisions, determinism and static-frame runs.
-- Template sync and drift detection: `sync_templates.py --pack` generates a
-  pack from its `style.json`, `--check` fails on drift.
+- The composition registry: `src/engine/composition/` binds every canvas pack to
+  the one `stickman-2d/templates/` renderer through its `style.json`.
 - Offline voice: Kokoro (`kokoro-onnx`) or edge-tts, with word-level timings
   that drive karaoke captions.
 - Asset policy and audit: CC0 Kenney assets with provenance, and

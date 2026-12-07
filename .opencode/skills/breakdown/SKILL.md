@@ -42,8 +42,9 @@ ink), `bands` (`sky|far|mid|ground`; `mult` = scroll speed × camera, `value` =
 lift toward paper, ground always 1.0 / 0.0), `figure` (fractions of figure
 height, feet at y), and `props` — here a short list because the look is about
 annotation, not scenery: `none`, `label`, `light`, `bench`, `bottle`, `gate`,
-`machine`. `../stickman-2d/templates/lib/style.ts` is generated from it by
-`scripts/sync_templates.py --pack .opencode/skills/breakdown`; never hand-edit.
+`machine`. This pack is `style.json` + documentation; the renderer is the
+canonical engine at `../stickman-2d/templates/`, loaded by
+`src/engine/composition/` with this pack's `style.json`.
 
 **Pipeline** — same as `stickman-2d` (script → voice+manifest → templates →
 typecheck → stills → mix → render → mux → gate → deliver), same flags

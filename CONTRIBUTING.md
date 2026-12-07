@@ -26,14 +26,10 @@ into `~/.claude/skills` and/or `~/.config/opencode/skills`.
 
 ## The gate rule
 
-A change that breaks template sync or the affected pack's QA gate is not
+A change that breaks the shared engine or the affected pack's QA gate is not
 merged. The commands are executable and their exit code decides.
 
 ```bash
-# template drift: 0 files changed, exit 0
-python3 .opencode/skills/stickman-2d/scripts/sync_templates.py \
-  --pack .opencode/skills/<pack> --check
-
 # canvas packs: the 13-check gate on the muxed final.mp4
 .venv/bin/python .opencode/skills/stickman-2d/scripts/qa.py work/<name>/final.mp4 \
   --words extra/<name>/voice/words.json \
@@ -51,8 +47,8 @@ why. It never reaches `videos/` and it is never committed.
 
 1. Create `.opencode/skills/<name>/` with a `SKILL.md` and a `style.json`
    (name, renderer, palette, bands, figure). Do not copy the engine.
-2. Run `sync_templates.py --pack .opencode/skills/<name>` to generate the
-   templates and `lib/style.ts` from `style.json`.
+2. Register the pack in `src/engine/composition/packs.ts`; the canonical engine
+   at `stickman-2d/templates/` reads the `style.json` at render time.
 3. Render proof stills at `--gl=angle-egl`, compare them with the pack's
    `references/LOOK.md`, and attach them to the pull request.
 4. Register the pack in `README.md` and `llms.txt`; add `docs/DEMOS.md` only

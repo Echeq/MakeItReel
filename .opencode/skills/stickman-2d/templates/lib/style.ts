@@ -1,12 +1,11 @@
 // The style layer: every visual constant a pack is allowed to own.
 //
-// This file is the ONE file a pack may differ in. `scripts/sync_templates.py`
-// copies the rest of templates/ verbatim and regenerates this file from the
-// pack's style.json, so the engine is never forked: a pack changes the palette,
-// the parallax band colours, the figure proportions or the prop vocabulary by
-// editing style.json, and every shot follows. In a pack, edit style.json and
-// re-sync — never this file. The canonical copy records the default style,
-// which is now the cheerful cartoon look (see lib/world.ts).
+// The canonical default style. A pack does not copy this file: it owns only
+// its `style.json`, which `src/engine/composition/style.ts` merges onto the
+// defaults recorded here, so the engine is never forked: a pack changes the
+// palette, the parallax band colours, the figure proportions or the prop
+// vocabulary by editing style.json, and every shot follows. This file records
+// the default style, which is now the cheerful cartoon look (see lib/world.ts).
 //
 // Time sources are unaffected: this module is pure data, read once at import.
 // No clock, no Math.random, so frames stay a pure function of the manifest.

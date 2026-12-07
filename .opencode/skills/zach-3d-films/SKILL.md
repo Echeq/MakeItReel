@@ -11,7 +11,7 @@ The source repo ships this name as an alias of `zach-d-films`: same engine, same
 worked example (an arrow hits a plate and the jaw drops). Here it is the same
 pack under that spelling: it declares the look, the camera language and the
 palette, and every build runs on the canvas perspective renderer in
-`templates/lib/perspective.ts` — a pinhole camera projection with a depth-scaled
+`stickman-2d/templates/lib/perspective.ts` — a pinhole camera projection with a depth-scaled
 ground grid, a per-beat dolly and the horizon at 0.44 of the frame. It is not a
 three.js mesh renderer and does not pretend to be one: no meshes, no shadow
 maps, no WebGL.

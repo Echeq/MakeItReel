@@ -11,7 +11,7 @@ The format and its renderer: a question, a misconception, a hard "But" twist,
 two or three examples that build, the mechanism, and a payoff that answers the
 hook. Blue sky, procedural cartoon people, real props, slow-motion impacts and a
 red force ripple. Every build runs on the canvas perspective renderer in
-`templates/lib/perspective.ts` — one honest pinhole camera (`s = f / dz`) with a
+`stickman-2d/templates/lib/perspective.ts` — one honest pinhole camera (`s = f / dz`) with a
 depth-scaled ground grid and lit boxes, a per-beat dolly and the horizon at 0.44
 of the frame. The pack owns the beat sheet, the palette, the camera grammar and
 that painter.

@@ -44,8 +44,9 @@ ink — with ground light and paper dark), `bands` (`sky|far|mid|ground`; `mult`
 scroll speed × camera, `value` = lift toward paper, ground always 1.0), `figure`
 (fractions of figure height, feet at y), and `props` — a short vocabulary:
 `none`, `bottle`, `bench`, `door`, `gate`, `light`.
-`../stickman-2d/templates/lib/style.ts` is generated from it by
-`scripts/sync_templates.py --pack .opencode/skills/dan-koe`; never hand-edit.
+This pack is `style.json` + documentation; the renderer is the canonical engine
+at `../stickman-2d/templates/`, loaded by `src/engine/composition/` with this
+pack's `style.json`.
 
 **Pipeline** — same as `stickman-2d` (script → voice+manifest → templates →
 typecheck → stills → mix → render → mux → gate → deliver), same flags

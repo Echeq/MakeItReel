@@ -30,8 +30,8 @@ read it. The project is MIT-licensed; renders are published outside the repo.
 
 ## The three rules people miss
 
-- A change that breaks `sync_templates.py --check` or the pack gate is not
-  merged, even if the stills look right.
+- A change that breaks the shared engine or the pack gate is not merged, even
+  if the stills look right.
 - Assets are CC0 only, and no video is committed.
 - Every artifact is written in English.
 
