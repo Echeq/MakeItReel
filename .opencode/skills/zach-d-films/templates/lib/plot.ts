@@ -144,7 +144,10 @@ export function drawPlot(
   ctx.fillRect(x0, y0, axisW, ph);
   ctx.fillRect(x0, y1 - axisW, pw, axisW);
 
-  // 4. Tick values along the bottom, one per vertical gridline.
+  // 4. Tick values along the bottom, one per vertical gridline: five labels
+  // spanning the count-up's own range (0, v/4, v/2, 3v/4, v), so the axis
+  // always matches the number above it — a hardcoded 17/34/51/68/85 only ever
+  // agreed with a value of 102.
   const labelSize = 22 * scale;
   ctx.font = `${labelSize}px ${FONT_FAMILY}`;
   ctx.textAlign = "center";
@@ -152,7 +155,7 @@ export function drawPlot(
   ctx.fillStyle = mix(palette.paper, palette.ground, 0.25);
   for (let k = 1; k <= 5; k++) {
     const x = x0 + (pw * k) / 6;
-    const tick = Math.round((spec.value * k) / 6);
+    const tick = Math.round((spec.value * (k - 1)) / 4);
     ctx.fillText(String(tick), x, y1 + 12 * scale);
   }
 

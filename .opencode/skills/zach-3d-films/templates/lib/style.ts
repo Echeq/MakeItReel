@@ -82,10 +82,14 @@ export const STYLE: Style = {
   },
   props: [
     "none",
-    "light",
-    "machine",
-    "bench",
-    "gate",
     "door",
+    "fountain",
+    "machine",
+    "bus",
+    "gate",
+    "bench",
+    "bottle",
+    "label",
+    "light",
   ],
 };

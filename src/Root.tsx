@@ -19,32 +19,16 @@ import {
 import { validateManifest as validateStickManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import stickManifestJson from "./videos/bottle-pe/manifest.json";
 import stickWords from "./videos/bottle-pe/words.json";
-import {
-  StickReel as MinReel,
-  durationInFrames as minDuration,
-} from "./videos/bottle-pe-min/Video";
-import { validateManifest as validateMinManifest } from "./videos/bottle-pe-min/lib/manifest";
+import { validateManifest as validateMinManifest } from "../.opencode/skills/minimalistic-graphics/templates/lib/manifest";
 import minManifestJson from "./videos/bottle-pe-min/manifest.json";
 import minWords from "./videos/bottle-pe-min/words.json";
-import {
-  StickReel as LowReel,
-  durationInFrames as lowDuration,
-} from "./videos/bottle-pe-low/Video";
-import { validateManifest as validateLowManifest } from "./videos/bottle-pe-low/lib/manifest";
+import { validateManifest as validateLowManifest } from "../.opencode/skills/low-poly/templates/lib/manifest";
 import lowManifestJson from "./videos/bottle-pe-low/manifest.json";
 import lowWords from "./videos/bottle-pe-low/words.json";
-import {
-  StickReel as McReel,
-  durationInFrames as mcDuration,
-} from "./videos/bottle-pe-mc/Video";
-import { validateManifest as validateMcManifest } from "./videos/bottle-pe-mc/lib/manifest";
+import { validateManifest as validateMcManifest } from "../.opencode/skills/minecraft/templates/lib/manifest";
 import mcManifestJson from "./videos/bottle-pe-mc/manifest.json";
 import mcWords from "./videos/bottle-pe-mc/words.json";
-import {
-  StickReel as ZachReel,
-  durationInFrames as zachDuration,
-} from "./videos/bottle-pe-zach/Video";
-import { validateManifest as validateZachManifest } from "./videos/bottle-pe-zach/lib/manifest";
+import { validateManifest as validateZachManifest } from "../.opencode/skills/zach-d-films/templates/lib/manifest";
 import zachManifestJson from "./videos/bottle-pe-zach/manifest.json";
 import zachWords from "./videos/bottle-pe-zach/words.json";
 import {
@@ -240,36 +224,44 @@ export const Root: React.FC = () => (
     />
     <Composition
       id="BottlePEMin"
-      component={MinReel}
-      defaultProps={{ manifest: minManifest, words: minWords }}
-      durationInFrames={minDuration(minManifest)}
+      component={ShortVideo}
+      defaultProps={{
+        pack: "minimalistic-graphics",
+        manifest: minManifest,
+        words: minWords,
+      }}
+      durationInFrames={stickDuration(minManifest)}
       fps={minManifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="BottlePELow"
-      component={LowReel}
-      defaultProps={{ manifest: lowManifest, words: lowWords }}
-      durationInFrames={lowDuration(lowManifest)}
+      component={ShortVideo}
+      defaultProps={{
+        pack: "low-poly",
+        manifest: lowManifest,
+        words: lowWords,
+      }}
+      durationInFrames={stickDuration(lowManifest)}
       fps={lowManifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="BottlePEMc"
-      component={McReel}
-      defaultProps={{ manifest: mcManifest, words: mcWords }}
-      durationInFrames={mcDuration(mcManifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "minecraft", manifest: mcManifest, words: mcWords }}
+      durationInFrames={stickDuration(mcManifest)}
       fps={mcManifest.fps}
       width={1080}
       height={1920}
     />
     <Composition
       id="BottlePEZach"
-      component={ZachReel}
-      defaultProps={{ manifest: zachManifest, words: zachWords }}
-      durationInFrames={zachDuration(zachManifest)}
+      component={ShortVideo}
+      defaultProps={{ pack: "zach-d-films", manifest: zachManifest, words: zachWords }}
+      durationInFrames={stickDuration(zachManifest)}
       fps={zachManifest.fps}
       width={1080}
       height={1920}

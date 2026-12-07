@@ -44,10 +44,14 @@
   },
   "props": [
     "none",
-    "light",
+    "door",
+    "fountain",
     "machine",
-    "bench",
+    "bus",
     "gate",
-    "door"
+    "bench",
+    "bottle",
+    "label",
+    "light"
   ]
 }

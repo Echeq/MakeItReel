@@ -45,9 +45,13 @@
   "props": [
     "none",
     "door",
-    "bench",
-    "light",
+    "fountain",
+    "machine",
+    "bus",
     "gate",
-    "bus"
+    "bench",
+    "bottle",
+    "label",
+    "light"
   ]
 }
