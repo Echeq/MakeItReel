@@ -41,14 +41,12 @@ extra/static/**
 !extra/static/fonts/
 !extra/static/fonts/**
 
-# --- Work directories — keep the documents, drop the weight ------------------
-# Ignore the whole tree, re-include the directories (so git can descend) and
-# then the documents only: scripts, QA reports, beat sheets and script.json.
-# Renders, stills, contact sheets, logs, npz and qa/ crops stay local.
+# --- work/ — generated state, never committed -------------------------
+# per-short scratch: stills, QA frames, contact sheets, logs, pre-mux
+# video.mp4 / final.mp4, seg/. Safe to delete at any time (see work/README.md).
 work/**
-!work/**/
-!work/**/*.md
-!work/**/script.json
+# the folder survives a clone with its own explainer
+!work/README.md
 
 # --- Delivery shelf — renders are published externally; the repo stays small -
 # videos/ is runtime output only: gate-passed finals are copied in with a

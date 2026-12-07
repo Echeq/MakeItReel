@@ -1,10 +1,10 @@
 # PUBLISHING — what MakeItReel tracks and what a clone rebuilds
 
-> MakeItReel publishes the skills, the render sources and the documents: 856
-> files, **7.3 MB**. The 12 GB working tree stays local because every ignored
+> MakeItReel publishes the skills, the render sources and the documents: 875
+> files, **7.6 MB**. The 12 GB working tree stays local because every ignored
 > byte is either third-party reference material, a re-downloadable model, a
-> render published elsewhere (`docs/DEMOS.md`), or an intermediate the pipeline
-> reproduces.
+> render published elsewhere (`docs/DEMOS.md`), or generated state the pipeline
+> reproduces (`work/`).
 
 The ignore policy lives in the root `.gitignore`; every section below maps to a
 section there. Nothing here changes the pipeline.
@@ -18,7 +18,7 @@ section there. Nothing here changes the pipeline.
 | `README.md`, `AGENTS.md`, `llms.txt`, `install.sh`, `LICENSE` | Public surface: what it is, how an agent works here, machine entry points, installer, MIT licence. |
 | `docs/**` | Delivery index (`VIDEOS.md`), published links (`DEMOS.md`), phase records, this file. |
 | `package.json`, `package-lock.json`, `tsconfig.json`, `remotion.config.ts` | `npm ci` must be able to rebuild `node_modules/` reproducibly. |
-| `work/**/*.md`, `work/**/script.json` | The documents are the reasoning: `script.md`/`SCRIPT.md`, `QA.md`, `BEATS.md`, `pacing.md`, QA reports. `work/**/qa/report.md` is tracked on purpose — the ignore on `qa/` is aimed at its PNGs and `.npz`, not its verdict. |
+| `work/README.md` | The one tracked file under `work/`: it explains that the folder is local scratch, how to clean it and why deleting it is safe. |
 | `videos/README.md` | The one tracked file on the delivery shelf: it explains the folder, so the directory survives a clone even though no render is committed. |
 | `extra/static/fonts/`, `extra/fonts-staging/` | 91 KB and 62 KB of fonts. Cannot render captions without them. |
 | `extra/<name>/shotManifest.json` | Small data manifests written by the voice step and consumed by the gate. |
@@ -37,7 +37,7 @@ the rest of the publicDir; regenerating the voice rewrites it.
 | `extra/kokoro/` | 338 MB | Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the `model-files-v1.0` release of [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases) into `extra/kokoro/`, then run `sha256sum -c extra/kokoro/SHA256SUMS`. Expected: `beb0d184…f0df3a` (model, 325 MB) and `bca610b8…f1fbf7d` (voices, 27 MB). |
 | `extra/*/{voice,voice2,voice_alt}/`, `extra/*/audio/`, `extra/**/*.wav` | ~120 MB | The pack's `scripts/voice.py` writes `voice.wav`, `words.json`, `shotManifest.json`; `src/tools/<name>/audio/mix.py` writes `mix.wav` (`-14 LUFS`, `-1.5 dBTP`). |
 | `extra/static/**` minus `fonts/` | 124 KB | Kenney packs: browser MCP per `.opencode/skills/stickman-2d3d/SKILL.md` § Assets — `https://kenney.nl/assets/<pack>` → CC0 zip → unzip into `extra/static/<pack>/` → write `PROVENANCE.md`. No MCP: download manually. |
-| `work/**` minus `.md` and `script.json` | 672 MB | Re-render. Stills and `video.mp4`/`final.mp4` are frame-deterministic, so the gate reproduces the same frames. `work/remotion-tmp/` is a cache and never needs restoring. |
+| `work/**` | 672 MB | Nothing — generated state, safe to delete, see `work/README.md`. Re-render to rebuild it: stills and `video.mp4`/`final.mp4` are frame-deterministic. `work/remotion-tmp/` is a cache and never needs restoring. |
 | `videos/*.mp4`, `videos/*.{webm,mov,gif}` | 90 MB (94.2 MB of tracked weight) | Nothing — published externally, see `docs/DEMOS.md`. Re-render from `work/<name>/` and `src/videos/<name>/` if you need the bytes locally; the links belong in `docs/DEMOS.md`. |
 | `.env*`, `*.pem`, `*.key`, `*.bak`, OS noise | — | Secrets never belong in the repo; `.bak` files are local hand-edit copies. |
 
@@ -61,10 +61,14 @@ the rest of the publicDir; regenerating the voice rewrites it.
 | `extra/static/` | 124 KB |
 | `extra/fonts-staging/` | 64 KB |
 
-**Tracked estimate: 7.3 MB across 856 files** — 3.6 MB `src/`, 3.1 MB
-`.opencode/`, 0.6 MB everything else. The 94.2 MB of renders no longer counts:
-they are ignored and linked from `docs/DEMOS.md`. A fresh
-`git init && git add . && git commit` therefore lands under 10 MB.
+**Tracked: 875 files, 7,564,683 bytes (7.6 MB)** — 3.6 MB `src/`,
+3.1 MB `.opencode/`, 0.8 MB everything else (including `work/README.md`).
+Before `work/` was fully ignored the same tree tracked 909 files and
+7,688,918 bytes; untracking its 35 documents (125,887 bytes), adding
+`work/README.md` (1,020 bytes) and the doc edits in this commit give the 875
+files above. The 94.2 MB of renders no longer counts: they are ignored and
+linked from `docs/DEMOS.md`. A fresh `git init && git add . && git commit`
+therefore lands under 10 MB.
 
 ## Verify the rules
 
@@ -77,21 +81,22 @@ results:
 .gitignore:16:src/inspiration/   src/inspiration/Animacion/README.md
 .gitignore:17:extra/reference/   extra/reference/Animation2D+3D/package.json
 .gitignore:20:node_modules/      node_modules/react/index.js
-.gitignore:30:extra/kokoro/      extra/kokoro/kokoro-v1.0.onnx
-.gitignore:34:extra/*/voice*/    extra/rome/voice/words.json
-.gitignore:40:extra/static/**    extra/static/rome/words.json
-.gitignore:48:work/**            work/rome/qa/perframe.npz
-.gitignore:48:work/**            work/rome/final.mp4
-.gitignore:59:videos/*.mp4       videos/rome.mp4
-.gitignore:60:videos/*.webm      videos/x.webm
-.gitignore:64:videos/*.tmp*      videos/rome.tmp.mp4
+.gitignore:28:extra/kokoro/     extra/kokoro/kokoro-v1.0.onnx
+.gitignore:32:extra/*/voice*/   extra/rome/voice/words.json
+.gitignore:38:extra/static/**   extra/static/rome/words.json
+.gitignore:47:work/**           work/rome/qa/perframe.npz
+.gitignore:47:work/**           work/rome/QA.md
+.gitignore:47:work/**           work/rome/final.mp4
+.gitignore:57:videos/*.mp4      videos/rome.mp4
+.gitignore:58:videos/*.webm     videos/x.webm
+.gitignore:62:videos/*.tmp*     videos/rome.tmp.mp4
 ```
 
-`work/rome/QA.md`, `work/bottle-pe/script.json`, `videos/README.md`,
-`docs/DEMOS.md`, `extra/static/fonts/ArchivoBlack-Regular.ttf` and `src/Root.tsx`
-all come back unignored, as intended. `git ls-files -o --exclude-standard` lists
-exactly the 856 files above — no PNG, MP4, WEBM, MOV, GIF, WAV, NPZ or `.pyc`
-survives.
+`work/README.md`, `videos/README.md`, `docs/DEMOS.md`,
+`extra/static/fonts/ArchivoBlack-Regular.ttf` and `src/Root.tsx` all come back
+unignored, as intended — every other `work/` path is ignored, including the
+Markdown documents that used to be tracked. `git ls-files` lists 875 files and
+7,564,683 bytes; no PNG, MP4, WEBM, MOV, GIF, WAV, NPZ or `.pyc` survives.
 
 ## Before you publish
 

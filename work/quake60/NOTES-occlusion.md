@@ -1,3 +1,0 @@
-ROOT CAUSE: billboard character cards depth-test correctly (alphaTest + depthWrite); the clip-through came from PLACEMENT — hero SPOTs sat inside furniture volumes (table box x 1.65..3.15 / z -3.05..-2.15; bed x -3.9..-1.4 / z 1.0..4.4), so the card plane crossed solid boxes and the character read as passing through furniture.
-FIX PATTERN: treat every character spot as a ~0.97 m wide billboard whose corners reach ~0.5 m in xz (rotated toward the lens); keep the whole card volume clear of every solid box. Durable rule: characters are never placed by "looks about right" — check the card's rotated footprint against furniture bounds, then re-aim camera looks/DOF at the new spot.
-(Reference: src/videos/quake60/cast.ts SPOT comment, story.ts looks/DOF re-aims.)

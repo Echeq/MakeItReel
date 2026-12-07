@@ -185,6 +185,13 @@ extra/                 assets: fonts, voice takes, audio mixes, shot manifests, 
 videos/                local staging only — published copies live outside the repo
 ```
 
+### Where things go
+
+- `src/` — the Remotion source: compositions, painters, both engines.
+- `.opencode/skills/` — the style packs: `SKILL.md`, `style.json`, references, templates.
+- `work/` — local scratch, git-ignored, safe to delete (see `work/README.md`).
+- `videos/` — delivery: the MP4s are published externally, links in `docs/DEMOS.md`.
+
 One canonical engine; each pack's `style.ts` is generated from its `style.json`
 and checked for drift with `sync_templates.py --check` (it has already caught
 two real drifts). The voice is offline Kokoro (or edge-tts), with sample-accurate

@@ -15,7 +15,7 @@ shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 `door-test`, `bottle-pe`, `bottle-pe-min`, `bottle-pe-low`, `bottle-pe-mc`,
 `bottle-pe-zach`, `rome`, `arroz`).
 
-| Video | Human file (`videos/`) | Source project | Script | Duration | Notes |
+| Video | Human file (`videos/`) | Sources (local) | Script | Duration | Notes |
 | --- | --- | --- | --- | --- | --- |
 | quake60 | `terremoto-60-segundos.mp4` | `src/videos/quake60/`, `work/quake60/` | `work/quake60/SCRIPT.md` | 40 s | test short; drove the occlusion + subject-first-camera policies |
 | no-elevator | `apartamento-sin-ascensor.mp4` | `src/videos/no-elevator/`, `work/no-elevator/` | `work/no-elevator/SCRIPT.md` | 44 s | first architecture-compliant short; fixes: 2-arm pose, shared-prop depth order, sign auto-fit; continuity fixes: stretcher walk-in through the portal + staged ATTEMPT→COLLISION gag at the flight ("escalera" clank + recoil + kick), sofa-carry pair climbs ~3 steps with tracking camera, crutched gray-haired father present on both sides of the snap flash cut |
@@ -28,6 +28,8 @@ shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 | bottle-pe-zach | `bottle-pe-zach.mp4` | `src/videos/bottle-pe-zach/`, `work/bottle-pe-zach/` | `work/bottle-pe/script.md` | 32.6 s | zach-d-films style, perspective renderer; same bottle-pe story through the perspective renderer, gate 13/13 |
 | rome | `rome.mp4` | `src/videos/rome/`, `work/rome/` | `work/rome/SCRIPT.md` | 40.9 s | stickman-2d3d; The Roman Empire, 12 shots, three.js, gate PASS (`work/rome/qa_v2.log`, notes in `work/rome/QA.md`) |
 | arroz | `arroz.mp4` | `work/arroz/` (engine-built) | `work/arroz/SCRIPT.md` | 37.9 s | stick-figure; "¿Qué pasaría si dejamos de comer arroz?" — 11 shots, Spanish narration with exact word timings |
+
+`work/<name>/` paths are local-only and not in the repository (see `work/README.md`).
 
 ## How to add an entry
 
