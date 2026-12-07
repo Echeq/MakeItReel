@@ -6,7 +6,7 @@
 // pack's JSON onto the canonical default style so the shared `CanvasStage` can
 // paint every pack without importing a per-pack `lib/style.ts`.
 //
-// Merge rules (they mirror the generated `templates/lib/style.ts`):
+// Merge rules (they mirror the canonical stickman-2d/templates/lib/style.ts):
 //   * `palette` and `figure` are merged key-by-key onto the defaults, so a pack
 //     may override one tone or one limb without restating the rest;
 //   * `bands` is replaced wholesale when present (the generated file always

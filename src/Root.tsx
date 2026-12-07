@@ -19,16 +19,16 @@ import {
 import { validateManifest as validateStickManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import stickManifestJson from "./videos/bottle-pe/manifest.json";
 import stickWords from "./videos/bottle-pe/words.json";
-import { validateManifest as validateMinManifest } from "../.opencode/skills/minimalistic-graphics/templates/lib/manifest";
+import { validateManifest as validateMinManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import minManifestJson from "./videos/bottle-pe-min/manifest.json";
 import minWords from "./videos/bottle-pe-min/words.json";
-import { validateManifest as validateLowManifest } from "../.opencode/skills/low-poly/templates/lib/manifest";
+import { validateManifest as validateLowManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import lowManifestJson from "./videos/bottle-pe-low/manifest.json";
 import lowWords from "./videos/bottle-pe-low/words.json";
-import { validateManifest as validateMcManifest } from "../.opencode/skills/minecraft/templates/lib/manifest";
+import { validateManifest as validateMcManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import mcManifestJson from "./videos/bottle-pe-mc/manifest.json";
 import mcWords from "./videos/bottle-pe-mc/words.json";
-import { validateManifest as validateZachManifest } from "../.opencode/skills/zach-d-films/templates/lib/manifest";
+import { validateManifest as validateZachManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import zachManifestJson from "./videos/bottle-pe-zach/manifest.json";
 import zachWords from "./videos/bottle-pe-zach/words.json";
 import {
