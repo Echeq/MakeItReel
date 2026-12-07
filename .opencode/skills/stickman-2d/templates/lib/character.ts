@@ -1,7 +1,7 @@
 // Cute flat-cartoon character: same pose contract as the stickman rig, but a
 // dressed, friendly figure instead of a bare stick.
 //
-// Reference: src/inspiration/Animacion/reels/doors/stills/s_4.60.jpg — a big
+// Reference: the "doors" style still (third-party research, not shipped with this repo) — a big
 // white head with a 7 px black outline, a blue polka-dot bandana with two knot
 // tails, oversized white eyes with black pupils, a small open mouth, a
 // saturated mustard shirt with a darker hem and pocket, black stick limbs and

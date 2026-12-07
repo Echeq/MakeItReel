@@ -60,7 +60,7 @@ driven generically. Keep it small; ~10 fields, all required unless noted.
 Registered styles (update this table when a new style pack is created or a
 status changes):
 
-Replicated from the `stick-figure` family in `src/inspiration/Animacion/.opencode/skills/` (symlinks to an external clone); these are native, versioned copies.
+Replicated from an external, MIT-licensed stick-figure skill family (not included in this repository); these are native, versioned copies.
 
 `status` repeats the owning pack's own declaration (a pack that declares no
 `status:` line is registered `experimental` until it does, mirroring the

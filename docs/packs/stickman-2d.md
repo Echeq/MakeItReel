@@ -1,6 +1,6 @@
 # /stickman2D — flat side-scroller stickman
 
-Our own canvas implementation. The `/stickman2D` command currently loads the external stick-figure engine instead; this pack has no slash command.
+Our own canvas implementation. The `/stickman2D` command loads this in-repo pack; the external stick-figure engine (third-party research under `src/inspiration/`, not shipped with this repo) is only an optional local alternative, never required.
 
 <p align="center">
   <img alt="status: in development" src="https://img.shields.io/badge/status-in_development-yellow">

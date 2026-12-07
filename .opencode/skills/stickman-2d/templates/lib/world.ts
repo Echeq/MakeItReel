@@ -1,6 +1,6 @@
 // The cartoon world: a cheerful daytime street, painted behind the figure.
 //
-// Reference: src/inspiration/Animacion/reels/doors/stills/s_4.60.jpg — a pale
+// Reference: the "doors" style still (third-party research, not shipped with this repo) — a pale
 // blue sky with a soft sun, a drifting cloud, a row of saturated houses in
 // front of green hills, and a grey road with yellow dashes.
 //
