@@ -13,10 +13,10 @@ import { validateManifest } from "./videos/door-test/lib/manifest";
 import manifestJson from "./videos/door-test/manifest.json";
 import words from "./videos/door-test/words.json";
 import {
-  StickReel,
+  ShortVideo,
   durationInFrames as stickDuration,
-} from "./videos/bottle-pe/Video";
-import { validateManifest as validateStickManifest } from "./videos/bottle-pe/lib/manifest";
+} from "./engine/composition/ShortVideo";
+import { validateManifest as validateStickManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import stickManifestJson from "./videos/bottle-pe/manifest.json";
 import stickWords from "./videos/bottle-pe/words.json";
 import {
@@ -231,8 +231,8 @@ export const Root: React.FC = () => (
     />
     <Composition
       id="BottlePE"
-      component={StickReel}
-      defaultProps={{ manifest: stickManifest, words: stickWords }}
+      component={ShortVideo}
+      defaultProps={{ pack: "stickman-2d", manifest: stickManifest, words: stickWords }}
       durationInFrames={stickDuration(stickManifest)}
       fps={stickManifest.fps}
       width={1080}
