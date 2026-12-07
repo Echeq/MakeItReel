@@ -1424,6 +1424,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         default=STATIC_MAX_DEFAULT,
                         help="longest allowed zero-change run in seconds "
                              f"(default: {STATIC_MAX_DEFAULT:g})")
+    parser.add_argument("--full-bleed", action="store_true",
+                        help="The frame is a full-bleed illustration (the shot "
+                             "renderer): skip the content-bbox and caption-vs-HUD "
+                             "checks. Their ink mask is defined against a flat "
+                             "ground colour and cannot separate art from content "
+                             "when the art covers the whole frame.")
     parser.add_argument("--ground", default=GROUND_HEX_DEFAULT,
                         metavar="HEX",
                         help="ground colour used by the ink mask, #RRGGBB "
@@ -1523,8 +1529,16 @@ def main(argv: list[str] | None = None) -> int:
     results.append(check_manifest_sanity(manifest, words))
 
     frame_set = build_frame_set(args.video, stills_dir, chunks, total_frames)
-    results.append(check_content_bbox(frame_set, ground=ground))
-    results.append(check_caption_hud(frame_set, chunks, ground=ground))
+    if args.full_bleed:
+        results.append(CheckResult(
+            9, "Content bbox", "SKIP", "full-bleed frame (--full-bleed)",
+            "not applicable: the shot renderer paints edge to edge"))
+        results.append(CheckResult(
+            10, "Caption band vs HUD", "SKIP", "full-bleed frame (--full-bleed)",
+            "not applicable: the caption compositor owns y 1345"))
+    else:
+        results.append(check_content_bbox(frame_set, ground=ground))
+        results.append(check_caption_hud(frame_set, chunks, ground=ground))
     results.append(check_determinism(manifest, args.comp, args.determinism))
     results.append(check_static_stretch(args.video, total_frames,
                                         args.static_max))

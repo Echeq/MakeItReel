@@ -9,8 +9,15 @@ Run it on the MUXED `final.mp4`:
 .venv/bin/python .opencode/skills/stickman-2d/scripts/qa.py work/<name>/final.mp4 \
   --manifest extra/<name>/shotManifest.json \
   --words extra/<name>/voice/words.json \
-  [--comp <composition-id>] [--determinism] [--stills-dir work/<name>/qa]
+  [--comp <composition-id>] [--determinism] [--stills-dir work/<name>/qa] \
+  [--full-bleed]
 ```
+
+`--full-bleed` is for the shot renderer (the shipped look): every frame is an
+edge-to-edge illustration, so checks 9 (content bbox) and 10 (caption band vs
+HUD) are SKIPped — their ink mask is defined against a flat ground colour and
+cannot separate art from content. The captions are still guaranteed by the
+compositor (fixed band, fixed style); the other twelve checks run unchanged.
 
 One `PASS`/`FAIL`/`SKIP` row per check with measured value and threshold, then
 a summary. Exit codes: `0` all pass, `1` gate fail, `2` bad input.

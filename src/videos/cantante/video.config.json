@@ -1,4 +1,5 @@
 {
   "pack": "stickman-2d",
-  "comp": "Cantante"
+  "comp": "Cantante",
+  "renderer": "shot"
 }

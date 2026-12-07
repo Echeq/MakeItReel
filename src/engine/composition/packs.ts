@@ -23,8 +23,14 @@ export interface PackEntry {
   style: Style;
 }
 
+// "cartoon" is the old four-band parallax renderer (the look bottle-pe shipped
+// with). The stickman-2d pack no longer routes through this registry: it is a
+// shot engine (templates/ShotStage + templates/shotkit/), and a short on it is a
+// per-reel shot list, not a manifest of actions.
+const CARTOON_STYLE = loadStyle("stickman-2d");
+
 export const PACKS: Record<string, PackEntry> = {
-  "stickman-2d": { Stage: CanvasStage, style: loadStyle("stickman-2d") },
+  cartoon: { Stage: CanvasStage, style: CARTOON_STYLE },
   "minimalistic-graphics": {
     Stage: CanvasStage,
     style: loadStyle("minimalistic-graphics"),

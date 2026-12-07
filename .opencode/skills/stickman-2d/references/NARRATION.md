@@ -28,20 +28,17 @@ safe area. A named-but-absent prop is a ledger bug, not a look call.
 - Endcard returns to an image the hook established. No new entity on the last
   frame.
 
-## 2. Action verb set (the `action` field)
+## 2. The `action` field is a label, not the picture
 
-| `action` | Meaning | Scroll | Typical shot |
-|---|---|---|---|
-| `idle` | stands, breath bob + blink | stopped | medium, close |
-| `walk` | gait cycle, world scrolls | running | wide, medium |
-| `run` | faster gait, wider stride | running | wide |
-| `jump` | launched arc, lands on contact frame | running or stopped | wide, medium |
-| `fall` | drops out of frame space, no ground contact | stopped | wide |
-| `point` | one arm extended at the named object | stopped | medium, insert |
-| `swing` | one arm arcs, object/hit at the arc end | stopped | medium |
+The voice stage still requires an `action` per line (`idle|walk|run|jump|fall|
+point|swing`) because the manifest is the timing contract. The shot renderer
+does not read it: the staging is `shots.ts`, where the line's shot draws its own
+set, camera and pose. Keep the label honest (it documents the intent in the
+manifest and the gate reports it) but never expect it to animate anything.
 
-Dialogue beats use `idle` or `point` only; movement verbs belong to `scene`
-beats. `jump` and `fall` are single-beat events — never span a cut.
+The one rule that still binds: **a line whose only possible staging is "the
+figure walks" is a bad line.** Rewrite it so it names something that can be
+drawn — a door, a bottle, a gate, a face doing something.
 
 ## 3. Line → beat → shot
 
@@ -50,9 +47,9 @@ Each line produces exactly one manifest beat:
 - `text` is the spoken line, `words` its per-word spans from `words.json`.
 - `kind`: `hook` for the opener, `scene` while the world scrolls, `beat` when
   the scroll stops and the rig acts front-on, `endcard` for the close.
-- `shot`: `wide` = full band stack, rig ~1/4 frame height; `medium` = rig
-  ~1/2; `close` = head + shoulders, bands compressed to B0/B1; `insert` = the
-  named object, rig absent or edge.
+- `shot`: a hint for the staging, recorded in the manifest. In the shot
+  renderer `wide|medium|close|insert` maps to how big the figure is and how much
+  set is in frame, but the shot file decides. Keep the label truthful.
 - `dir` is the facing/scroll direction (`l` or `r`); it may flip only on a cut,
   never mid-beat.
 - `bg` picks the B1/B2 prop kit: `street`, `room`, `void`, `rooftop`.

@@ -21,8 +21,7 @@ import {
 import { validateManifest as validateStickManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import stickManifestJson from "./videos/bottle-pe/manifest.json";
 import stickWords from "./videos/bottle-pe/words.json";
-import cantanteManifestJson from "./videos/cantante/manifest.json";
-import cantanteWords from "./videos/cantante/words.json";
+import { Cantante, CANTANTE_TOTAL } from "./videos/cantante/Bridge";
 import { validateManifest as validateMinManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import minManifestJson from "./videos/bottle-pe-min/manifest.json";
 import minWords from "./videos/bottle-pe-min/words.json";
@@ -55,7 +54,6 @@ const manifest = validateManifest(manifestJson);
 
 // Written by hand for the stickman-2d demo; validated the same way at load.
 const stickManifest = validateStickManifest(stickManifestJson);
-const cantanteManifest = validateStickManifest(cantanteManifestJson);
 
 // Same recording, re-rendered with the minimalistic-graphics pack's style layer.
 const minManifest = validateMinManifest(minManifestJson);
@@ -153,7 +151,7 @@ export const Root: React.FC = () => (
     <Composition
       id="BottlePE"
       component={ShortVideo}
-      defaultProps={{ pack: "stickman-2d", manifest: stickManifest, words: stickWords }}
+      defaultProps={{ pack: "cartoon", manifest: stickManifest, words: stickWords }}
       durationInFrames={stickDuration(stickManifest)}
       fps={stickManifest.fps}
       width={1080}
@@ -161,10 +159,9 @@ export const Root: React.FC = () => (
     />
     <Composition
       id="Cantante"
-      component={ShortVideo}
-      defaultProps={{ pack: "stickman-2d", manifest: cantanteManifest, words: cantanteWords }}
-      durationInFrames={stickDuration(cantanteManifest)}
-      fps={cantanteManifest.fps}
+      component={Cantante}
+      durationInFrames={CANTANTE_TOTAL}
+      fps={30}
       width={1080}
       height={1920}
     />
