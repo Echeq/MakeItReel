@@ -199,7 +199,7 @@ export function drawFrame(
     } else if (step === "prop") {
       paintProp(ctx, layout, scene, prop, place);
     } else if (step === "underline") {
-      drawInkStroke(ctx, layout, scene);
+      drawInkStroke(ctx, layout, scene, palette);
     } else {
       // Figure slot: the plan says whether this frame has a figure at all
       // (insert shots do not), whether it is the dressed chibi or the bare rig.
