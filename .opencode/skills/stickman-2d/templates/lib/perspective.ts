@@ -23,7 +23,8 @@
 // matter where the camera looks.
 
 import { PALETTE, type Layout } from "./layout";
-import { mix } from "./parallax";
+import { BANDS, mix } from "./parallax";
+import type { Style } from "./style";
 
 /** Field-of-view scale: f = FOV_SCALE * layout.width (default crop). */
 const FOV_SCALE = 1.25;
@@ -93,6 +94,7 @@ export function drawSkyPersp(
   ctx: CanvasRenderingContext2D,
   layout: Layout,
   cam: Camera,
+  palette: Style["palette"] = PALETTE,
 ): void {
   const width = cam.f / FOV_SCALE;
   const top = layout.safe.top + 2;
@@ -104,9 +106,9 @@ export function drawSkyPersp(
   ctx.clip();
 
   const grad = ctx.createLinearGradient(0, top, 0, skyBottom);
-  grad.addColorStop(0, mix(PALETTE.ground, PALETTE.paper, 0.04));
-  grad.addColorStop(0.62, mix(PALETTE.ground, PALETTE.paper, 0.34));
-  grad.addColorStop(1, mix(PALETTE.paper, PALETTE.accent, 0.06));
+  grad.addColorStop(0, mix(palette.ground, palette.paper, 0.04));
+  grad.addColorStop(0.62, mix(palette.ground, palette.paper, 0.34));
+  grad.addColorStop(1, mix(palette.paper, palette.accent, 0.06));
   ctx.fillStyle = grad;
   ctx.fillRect(0, top, layout.width, skyBottom - top);
 
@@ -123,11 +125,11 @@ export function drawSkyPersp(
   const sunX = width * 0.72;
   const sunY = skyBottom - 0.28 * layout.height;
   const sunR = 0.055 * layout.width;
-  ctx.fillStyle = mix(PALETTE.paper, PALETTE.accent, 0.16);
+  ctx.fillStyle = mix(palette.paper, palette.accent, 0.16);
   ctx.beginPath();
   ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = mix(PALETTE.paper, PALETTE.accent, 0.02);
+  ctx.fillStyle = mix(palette.paper, palette.accent, 0.02);
   ctx.beginPath();
   ctx.arc(sunX, sunY, sunR * 0.8, 0, Math.PI * 2);
   ctx.fill();
@@ -143,6 +145,10 @@ export function drawFloor(
   ctx: CanvasRenderingContext2D,
   layout: Layout,
   cam: Camera,
+  palette: Style["palette"] = PALETTE,
+  // The band table is part of the style hook's signature; the perspective floor
+  // takes every value from `palette`, so it does not read `bands` today.
+  bands: Style["bands"] = BANDS,
 ): void {
   const width = cam.f / FOV_SCALE;
   const bottom = layout.safe.bottom;
@@ -162,7 +168,7 @@ export function drawFloor(
   // the grid and the horizon all vanish. Mixing toward paper depends only on
   // ground vs paper, so the floor stays readable in any palette; the cartoon
   // pack (sky-blue ground, white paper) keeps the same look it had.
-  ctx.fillStyle = mix(PALETTE.ground, PALETTE.paper, 0.1);
+  ctx.fillStyle = mix(palette.ground, palette.paper, 0.1);
   ctx.fillRect(0, horizon, layout.width, bottom - horizon);
 
   // Road strip: the pavement recedes to the vanishing point at (width/2,
@@ -174,7 +180,7 @@ export function drawFloor(
   const nearR = project(cam, 1.9, 0, zNear);
   const farR = project(cam, 1.9, 0, zFar);
   const farL = project(cam, -1.9, 0, zFar);
-  ctx.fillStyle = mix(PALETTE.ground, PALETTE.paper, 0.2);
+  ctx.fillStyle = mix(palette.ground, palette.paper, 0.2);
   ctx.beginPath();
   ctx.moveTo(nearL.x, nearL.y);
   ctx.lineTo(nearR.x, nearR.y);
@@ -184,7 +190,7 @@ export function drawFloor(
   ctx.fill();
   // A slightly brighter rim on the same quad: the road reads as a paved strip
   // with a kerb instead of a soft band, again independent of ink.
-  ctx.strokeStyle = mix(PALETTE.ground, PALETTE.paper, 0.34);
+  ctx.strokeStyle = mix(palette.ground, palette.paper, 0.34);
   ctx.lineWidth = Math.max(1, 2 * layout.scale);
   ctx.lineJoin = "round";
   ctx.stroke();
@@ -193,7 +199,7 @@ export function drawFloor(
   // (-6..6). Both are straight in screen space because sx and sy are affine in
   // s, so each line is one projected segment from z 0.5 to z 14. Same
   // paper-mix rule as the base: ink is not a dependable contrast source.
-  ctx.strokeStyle = mix(PALETTE.ground, PALETTE.paper, 0.28);
+  ctx.strokeStyle = mix(palette.ground, palette.paper, 0.28);
   ctx.lineWidth = Math.max(1, 2 * layout.scale);
   ctx.lineCap = "round";
 

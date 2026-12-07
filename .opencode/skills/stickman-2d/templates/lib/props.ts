@@ -10,7 +10,7 @@
 // every footprint is fitted to [safe.top, safe.bottom] before it is drawn.
 // Fills only: no gradients, no blur (references/LOOK.md).
 
-import { PALETTE, type Layout } from "./layout";
+import { stylePalette, type Layout } from "./layout";
 import type { Prop } from "./manifest";
 import { mix } from "./parallax";
 import { STYLE, type Style } from "./style";
@@ -20,8 +20,9 @@ const TAU = Math.PI * 2;
 
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-/** Flat tone: a paper/ground mix, so every prop sits in the same palette. */
-const tone = (v: number): string => mix(PALETTE.ground, PALETTE.paper, v);
+/** Flat tone: a paper/ground mix, so every prop sits in its pack's palette. */
+const tone = (palette: Style["palette"], v: number): string =>
+  mix(palette.ground, palette.paper, v);
 
 /**
  * Design-pixel footprint of each prop (1 unit = layout.scale). Footprints are
@@ -127,109 +128,124 @@ const roundedBody = (
 };
 
 /** Dark, body and rim tones for one silhouette. */
-const INK = (): string => tone(0.09);
-const BODY = (): string => tone(0.17);
-const RIM = (): string => tone(0.26);
+const INK = (palette: Style["palette"]): string => tone(palette, 0.09);
+const BODY = (palette: Style["palette"]): string => tone(palette, 0.17);
+const RIM = (palette: Style["palette"]): string => tone(palette, 0.26);
 
 // ---------------------------------------------------------------------------
 // Prop painters
 // ---------------------------------------------------------------------------
 
 /** Door: two posts, a lintel, and one leaf that swings shut over 1.4 s. */
-const drawDoor = (ctx: CanvasRenderingContext2D, t: number): void => {
+const drawDoor = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
   // Closing leaf: the free edge travels toward the hinge, then stays shut.
   const open = 1.05 * (1 - clamp01(t / 1.4));
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -95, -430, 22, 430);
   box(ctx, 73, -430, 22, 430);
   box(ctx, -95, -430, 190, 18);
 
-  ctx.fillStyle = PALETTE.ground; // the dark hall behind the leaf
+  ctx.fillStyle = palette.ground; // the dark hall behind the leaf
   box(ctx, -73, -412, 146, 412);
 
   const leafW = 146 * Math.cos(open);
-  ctx.fillStyle = BODY();
+  ctx.fillStyle = BODY(palette);
   box(ctx, -73, -404, leafW, 404);
-  ctx.fillStyle = RIM();
+  ctx.fillStyle = RIM(palette);
   box(ctx, -73, -404, leafW, 14);
   box(ctx, -73 + leafW - 14, -404, 14, 404);
-  ctx.fillStyle = PALETTE.accent;
+  ctx.fillStyle = palette.accent;
   ctx.beginPath();
   ctx.arc(-73 + leafW - 24, -206, 7, 0, TAU);
   ctx.fill();
   // Shut line: the leaf edge, always visible.
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -73 + leafW - 6, -404, 6, 404);
 };
 
 /** Fountain: a dry basin; one drip falls every 0.9 s and never arrives. */
-const drawFountain = (ctx: CanvasRenderingContext2D, t: number): void => {
+const drawFountain = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
   const ph = ((t > 0 ? t : 0) % 0.9) / 0.9;
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -16, -170, 32, 170); // pedestal
-  ctx.fillStyle = BODY();
+  ctx.fillStyle = BODY(palette);
   poly(ctx, [
     [-95, -170],
     [95, -170],
     [68, -128],
     [-68, -128],
   ]); // bowl
-  ctx.fillStyle = RIM();
+  ctx.fillStyle = RIM(palette);
   box(ctx, -104, -188, 208, 18); // rim
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -9, -250, 18, 66); // spout
-  ctx.fillStyle = RIM();
+  ctx.fillStyle = RIM(palette);
   box(ctx, -18, -250, 36, 12); // spout mouth
   // The drip: one accent bead, on a 0.9 s cycle, gone for the last quarter.
   if (ph < 0.74) {
     const k = ph / 0.74;
-    ctx.fillStyle = PALETTE.accent;
+    ctx.fillStyle = palette.accent;
     box(ctx, -4, -238 + k * 48, 8, 8);
   }
   // Dry crack in the bowl, so the basin reads as broken, not just empty.
-  ctx.fillStyle = tone(0.32);
+  ctx.fillStyle = tone(palette, 0.32);
   box(ctx, -46, -152, 92, 3);
 };
 
 /** Machine: a vending box whose coin slot blinks on a 1.4 s cycle. */
-const drawMachine = (ctx: CanvasRenderingContext2D, t: number): void => {
+const drawMachine = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
   const blink = (t > 0 ? t : 0) % 1.4 < 0.18;
-  ctx.fillStyle = BODY();
+  ctx.fillStyle = BODY(palette);
   box(ctx, -95, -390, 190, 390);
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -92, -12, 26, 12);
   box(ctx, 66, -12, 26, 12);
   box(ctx, -66, -352, 132, 120); // display
-  ctx.fillStyle = tone(0.3);
+  ctx.fillStyle = tone(palette, 0.3);
   box(ctx, -52, -334, 76, 10);
   box(ctx, -52, -310, 104, 8);
-  ctx.fillStyle = blink ? PALETTE.accent : RIM();
+  ctx.fillStyle = blink ? palette.accent : RIM(palette);
   box(ctx, 22, -232, 62, 10); // coin slot
-  ctx.fillStyle = RIM();
+  ctx.fillStyle = RIM(palette);
   for (let i = 0; i < 3; i++) box(ctx, -62 + i * 42, -196, 26, 18);
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -70, -120, 140, 6); // dispenser flap
 };
 
 /** Bus: body, windows, two wheels; placement drifts it away over the beat. */
-const drawBus = (_ctx: CanvasRenderingContext2D, _t: number): void => {
-  const ctx = _ctx;
-  ctx.fillStyle = BODY();
+const drawBus = (
+  ctx: CanvasRenderingContext2D,
+  _t: number,
+  palette: Style["palette"],
+): void => {
+  ctx.fillStyle = BODY(palette);
   box(ctx, -260, -200, 520, 160);
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -250, -40, 500, 20);
-  ctx.fillStyle = tone(0.3);
+  ctx.fillStyle = tone(palette, 0.3);
   for (let i = 0; i < 5; i++) box(ctx, -226 + i * 92, -184, 66, 54);
-  ctx.fillStyle = PALETTE.accent;
+  ctx.fillStyle = palette.accent;
   box(ctx, -120, -196, 130, 12); // destination strip
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, 74, -140, 12, 120); // door seam
   for (const wx of [-150, 150]) {
-    ctx.fillStyle = INK();
+    ctx.fillStyle = INK(palette);
     ctx.beginPath();
     ctx.arc(wx, -36, 34, 0, TAU);
     ctx.fill();
-    ctx.fillStyle = tone(0.3);
+    ctx.fillStyle = tone(palette, 0.3);
     ctx.beginPath();
     ctx.arc(wx, -36, 12, 0, TAU);
     ctx.fill();
@@ -237,20 +253,24 @@ const drawBus = (_ctx: CanvasRenderingContext2D, _t: number): void => {
 };
 
 /** Gate: rails, two posts, and a chain that sways 2 degrees. */
-const drawGate = (ctx: CanvasRenderingContext2D, t: number): void => {
-  ctx.fillStyle = INK();
+const drawGate = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
+  ctx.fillStyle = INK(palette);
   box(ctx, -180, -330, 20, 330);
   box(ctx, 160, -330, 20, 330);
   box(ctx, -180, -300, 360, 14);
   box(ctx, -180, -178, 360, 12);
-  ctx.fillStyle = BODY();
+  ctx.fillStyle = BODY(palette);
   for (let i = 0; i < 7; i++) box(ctx, -146 + i * 46, -292, 9, 292);
 
   const sway = 0.035 * Math.sin((TAU * (t > 0 ? t : 0)) / 3); // ~2 degrees
   ctx.save();
   ctx.translate(0, -246);
   ctx.rotate(sway);
-  ctx.strokeStyle = PALETTE.accent;
+  ctx.strokeStyle = palette.accent;
   ctx.lineWidth = 4;
   for (let k = 0; k < 9; k++) {
     const x = -56 + k * 14;
@@ -263,21 +283,25 @@ const drawGate = (ctx: CanvasRenderingContext2D, t: number): void => {
 };
 
 /** Bench: two planks and legs with a 1 px dust sway. */
-const drawBench = (ctx: CanvasRenderingContext2D, t: number): void => {
+const drawBench = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
   const sway = Math.sin((TAU * (t > 0 ? t : 0)) / 2.6);
   ctx.save();
   ctx.translate(sway, 0);
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -150, -54, 16, 54);
   box(ctx, 134, -54, 16, 54);
-  ctx.fillStyle = BODY();
+  ctx.fillStyle = BODY(palette);
   box(ctx, -170, -70, 340, 16); // seat
   box(ctx, -166, -150, 332, 12); // backrest
   box(ctx, -166, -126, 332, 8);
-  ctx.fillStyle = RIM();
+  ctx.fillStyle = RIM(palette);
   box(ctx, -170, -70, 340, 4);
   // Dust puff: three 1 px squares riding the same sway.
-  ctx.fillStyle = tone(0.3);
+  ctx.fillStyle = tone(palette, 0.3);
   box(ctx, -120, -190, 4, 4);
   box(ctx, -104, -198, 3, 3);
   box(ctx, -136, -196, 3, 3);
@@ -285,8 +309,13 @@ const drawBench = (ctx: CanvasRenderingContext2D, t: number): void => {
 };
 
 /** Bottle body + neck + cap; the water line breathes on a 2.4 s sine. */
-const bottleBody = (ctx: CanvasRenderingContext2D, t: number, water: boolean): void => {
-  ctx.fillStyle = BODY();
+const bottleBody = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  water: boolean,
+  palette: Style["palette"],
+): void => {
+  ctx.fillStyle = BODY(palette);
   roundedBody(ctx, -75, -380, 150, 380, 28);
   ctx.fill();
   if (water) {
@@ -295,40 +324,52 @@ const bottleBody = (ctx: CanvasRenderingContext2D, t: number, water: boolean): v
     ctx.save();
     roundedBody(ctx, -75, -380, 150, 380, 28);
     ctx.clip();
-    ctx.fillStyle = mix(PALETTE.accent, PALETTE.ground, 0.45);
+    ctx.fillStyle = mix(palette.accent, palette.ground, 0.45);
     ctx.fillRect(-75, level, 150, -level);
     ctx.restore();
-    ctx.fillStyle = PALETTE.accent;
+    ctx.fillStyle = palette.accent;
     ctx.fillRect(-75, level, 150, 4);
   }
-  ctx.fillStyle = BODY();
+  ctx.fillStyle = BODY(palette);
   ctx.fillRect(-22, -452, 44, 74);
-  ctx.fillStyle = PALETTE.accent;
+  ctx.fillStyle = palette.accent;
   ctx.fillRect(-30, -470, 60, 22);
-  ctx.fillStyle = RIM();
+  ctx.fillStyle = RIM(palette);
   ctx.fillRect(-75, -380, 6, 380);
 };
 
-const drawBottle = (ctx: CanvasRenderingContext2D, t: number): void => bottleBody(ctx, t, true);
+const drawBottle = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => bottleBody(ctx, t, true, palette);
 
 /** Label: the bottle with its label turned toward camera, slow yaw. */
-const drawLabel = (ctx: CanvasRenderingContext2D, t: number): void => {
+const drawLabel = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
   const yaw = 0.85 * Math.sin((TAU * (t > 0 ? t : 0)) / 6);
-  bottleBody(ctx, t, false);
+  bottleBody(ctx, t, false, palette);
   const w = Math.max(18, 112 * Math.abs(Math.cos(yaw)));
-  ctx.fillStyle = PALETTE.paper;
+  ctx.fillStyle = palette.paper;
   ctx.fillRect(-w / 2, -300, w, 150);
-  ctx.fillStyle = PALETTE.accent;
+  ctx.fillStyle = palette.accent;
   ctx.fillRect(-w / 2 + 6, -286, Math.max(6, w - 12), 10);
-  ctx.fillStyle = tone(0.35);
+  ctx.fillStyle = tone(palette, 0.35);
   ctx.fillRect(-w / 2 + 6, -258, Math.max(6, w - 12), 6);
   ctx.fillRect(-w / 2 + 6, -240, Math.max(6, w * 0.6 - 6), 6);
 };
 
 /** Light: a lamp head and a cone with a 3 % flicker. */
-const drawLight = (ctx: CanvasRenderingContext2D, t: number): void => {
+const drawLight = (
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  palette: Style["palette"],
+): void => {
   const flicker = 1 + 0.03 * Math.sin((TAU * 6.5 * (t > 0 ? t : 0)));
-  ctx.fillStyle = tone(0.12);
+  ctx.fillStyle = tone(palette, 0.12);
   poly(ctx, [
     [-54, -392],
     [54, -392],
@@ -336,7 +377,7 @@ const drawLight = (ctx: CanvasRenderingContext2D, t: number): void => {
     [-110, 0],
   ]);
   ctx.globalAlpha = 0.9;
-  ctx.fillStyle = tone(0.26);
+  ctx.fillStyle = tone(palette, 0.26);
   poly(ctx, [
     [-36, -392],
     [36, -392],
@@ -344,13 +385,13 @@ const drawLight = (ctx: CanvasRenderingContext2D, t: number): void => {
     [-72, 0],
   ]);
   ctx.globalAlpha = 1;
-  ctx.fillStyle = INK();
+  ctx.fillStyle = INK(palette);
   box(ctx, -6, -392, 12, 392); // pole
   box(ctx, -62, -430, 124, 20); // shade
-  ctx.fillStyle = PALETTE.paper;
+  ctx.fillStyle = palette.paper;
   box(ctx, -42, -398, 84, 10); // lamp mouth, brightened by the flicker
   ctx.globalAlpha = 0.08 * flicker;
-  ctx.fillStyle = PALETTE.paper;
+  ctx.fillStyle = palette.paper;
   poly(ctx, [
     [-42, -392],
     [42, -392],
@@ -361,7 +402,10 @@ const drawLight = (ctx: CanvasRenderingContext2D, t: number): void => {
 };
 
 const PAINTERS: Readonly<
-  Record<Exclude<Prop, "none">, (ctx: CanvasRenderingContext2D, t: number) => void>
+  Record<
+    Exclude<Prop, "none">,
+    (ctx: CanvasRenderingContext2D, t: number, palette: Style["palette"]) => void
+  >
 > = {
   door: drawDoor,
   fountain: drawFountain,
@@ -415,6 +459,11 @@ export function isStyleProp(id: string, style: Style = STYLE): id is Prop {
  * Paint `prop` at `p`. Design pixels are laid out with the base on (0, 0) and
  * the footprint centred on x = 0, then scaled by `p.unit`; a clip to the safe
  * band keeps every prop inside [safe.top, safe.bottom] by construction.
+ *
+ * The caller resolves the style's vocabulary (`isStyleProp`) and passes the
+ * palette explicitly; no painter reads the module defaults, so a pack's tones
+ * reach every prop. The trailing palette default exists only for a direct
+ * caller that has no style (a still harness) and reproduces the canonical look.
  */
 export function drawProp(
   ctx: CanvasRenderingContext2D,
@@ -422,12 +471,11 @@ export function drawProp(
   p: Placement,
   layout: Layout,
   t: number,
-  style: Style = STYLE,
+  palette: Style["palette"] = stylePalette(),
 ): void {
   if (prop === "none" || p.unit <= 0) return;
-  const vocabulary = style === STYLE ? VOCABULARY : vocabularyFor(style);
-  if (!vocabulary.has(prop)) {
-    throw new Error(`stickman-2d props: "${prop}" is not in this style's prop vocabulary`);
+  if (!(prop in PAINTERS)) {
+    throw new Error(`stickman-2d props: "${prop}" has no painter`);
   }
   ctx.save();
   ctx.beginPath();
@@ -437,6 +485,6 @@ export function drawProp(
   ctx.scale(p.unit, p.unit);
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
-  PAINTERS[prop](ctx, t);
+  PAINTERS[prop](ctx, t, palette);
   ctx.restore();
 }

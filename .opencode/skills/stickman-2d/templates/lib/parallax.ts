@@ -20,7 +20,7 @@ export type BandId = "sky" | "far" | "mid" | "ground";
  * Back to front. `mult` scales the camera offset (depth illusion), `value` is
  * the mix toward paper used for that band's fill. The style pack owns both.
  */
-export const BANDS: readonly { id: BandId; mult: number; value: number }[] = STYLE.bands;
+export const BANDS: Style["bands"] = STYLE.bands;
 
 /**
  * The parallax bands for `style`. The trailing parameter defaults to the
@@ -133,10 +133,12 @@ interface BandFrame {
   scroll: number;
   /** mix(ground, paper, value) for this band's flat fill */
   value: number;
+  /** the style's colour table, passed in by the caller */
+  palette: Style["palette"];
 }
 
 const drawSky = (f: BandFrame): void => {
-  f.ctx.fillStyle = PALETTE.ground;
+  f.ctx.fillStyle = f.palette.ground;
   f.ctx.fillRect(0, f.top, f.width, f.bottom - f.top);
 };
 
@@ -144,7 +146,7 @@ const drawSky = (f: BandFrame): void => {
 const silhouetteMax = (f: BandFrame): number => (f.base - f.top) * 0.55;
 
 const drawFar = (f: BandFrame): void => {
-  const fill = mix(PALETTE.ground, PALETTE.paper, f.value);
+  const fill = mix(f.palette.ground, f.palette.paper, f.value);
   const maxH = silhouetteMax(f);
   const cells = 6;
   const cell = f.width / cells;
@@ -163,7 +165,7 @@ const drawFar = (f: BandFrame): void => {
 };
 
 const drawMid = (f: BandFrame): void => {
-  const fill = mix(PALETTE.ground, PALETTE.paper, f.value);
+  const fill = mix(f.palette.ground, f.palette.paper, f.value);
   const maxH = silhouetteMax(f);
   const cells = 4; // a different internal rhythm than `far`, same tile period
   const cell = f.width / cells;
@@ -185,11 +187,11 @@ const drawGround = (f: BandFrame): void => {
   // Baseline band: from the contact line down, never past the safe bottom.
   const bandH = Math.max(0, Math.min(f.height * 0.055, f.bottom - f.base));
   if (bandH <= 0) return;
-  f.ctx.fillStyle = mix(PALETTE.ground, PALETTE.paper, f.value);
+  f.ctx.fillStyle = mix(f.palette.ground, f.palette.paper, f.value);
   f.ctx.fillRect(0, f.base, f.width, bandH);
 
   // Contact line: the one place the rig touches the world.
-  f.ctx.fillStyle = mix(PALETTE.ground, PALETTE.paper, 0.2);
+  f.ctx.fillStyle = mix(f.palette.ground, f.palette.paper, 0.2);
   f.ctx.fillRect(0, f.base, f.width, f.height * 0.006);
 
   // Dashes: 12 per period, so the pattern meets itself at the tile edge.
@@ -197,7 +199,7 @@ const drawGround = (f: BandFrame): void => {
   const dw = unit * 0.5;
   const dh = f.height * 0.012;
   const dy = f.base + bandH * 0.55;
-  f.ctx.fillStyle = mix(PALETTE.ground, PALETTE.paper, 0.12);
+  f.ctx.fillStyle = mix(f.palette.ground, f.palette.paper, 0.12);
   forTiles(f.width, f.scroll, (x0) => {
     for (let i = 0; i < 12; i++) {
       f.ctx.fillRect(x0 + i * unit, dy, dw, dh);
@@ -219,8 +221,10 @@ export function drawBand(
   offsetX: number,
   layout: Layout,
   seed: number,
+  palette: Style["palette"] = PALETTE,
+  bands: Style["bands"] = BANDS,
 ): void {
-  const meta = BANDS.find((b) => b.id === band);
+  const meta = bands.find((b) => b.id === band);
   if (!meta) throw new Error(`stickman-2d parallax: unknown band ${band}`);
   const width = layout.width;
   const top = layout.safe.top;
@@ -239,6 +243,7 @@ export function drawBand(
     seed,
     scroll: offsetX * meta.mult,
     value: meta.value,
+    palette,
   };
 
   ctx.save();

@@ -14,6 +14,7 @@
 import type { Layout } from "./layout";
 import { PALETTE } from "./layout";
 import { BANDS, mix, type BandId } from "./parallax";
+import type { Style } from "./style";
 
 /** mulberry32: identical stream to parallax.ts, so every module agrees. */
 const mulberry32 = (seed: number): (() => number) => {
@@ -45,8 +46,9 @@ export function drawFacetBand(
   layout: Layout,
   seed: number,
   palette: typeof PALETTE,
+  bands: Style["bands"] = BANDS,
 ): void {
-  const meta = BANDS.find((b) => b.id === band);
+  const meta = bands.find((b) => b.id === band);
   if (!meta) throw new Error(`stickman-2d facets: unknown band ${band}`);
   const width = layout.width;
   const top = layout.safe.top;

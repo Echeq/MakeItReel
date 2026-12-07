@@ -90,9 +90,11 @@ const drawContactShadow = (
 };
 
 /** The default prop slot: the flat silhouette, placed by the shot's framing. */
-const paintFlatProp: PropPainter = (ctx, layout, scene, prop, place) => {
-  drawProp(ctx, prop, place, layout, scene.t);
-};
+const flatPropPainter =
+  (palette: Style["palette"]): PropPainter =>
+  (ctx, layout, scene, prop, place) => {
+    drawProp(ctx, prop, place, layout, scene.t, palette);
+  };
 
 export function drawFrame(
   ctx: CanvasRenderingContext2D,
@@ -187,7 +189,7 @@ export function drawFrame(
   // — the exact order its old inline branch used — and the runner executes it
   // verbatim, so no renderer id is consulted for z-order.
   const plan = hooks.figure(layout, scene, framing);
-  const paintProp = hooks.prop ?? paintFlatProp;
+  const paintProp = hooks.prop ?? flatPropPainter(palette);
 
   for (const step of hooks.steps) {
     if (step === "shadow") {
