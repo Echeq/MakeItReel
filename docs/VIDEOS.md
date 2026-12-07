@@ -10,10 +10,10 @@ composition folder and its `work/` folder; **Script** — the authored script th
 render was built from; **Duration** — muxed length in seconds; **Notes** — pack
 or engine used, gate result and any look/continuity decisions worth knowing.
 
-Every file in `videos/` has one row and every row has one file: 10 delivered
+Every file in `videos/` has one row and every row has one file: 11 delivered
 shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 `door-test`, `bottle-pe`, `bottle-pe-min`, `bottle-pe-low`, `bottle-pe-mc`,
-`bottle-pe-zach`, `rome`).
+`bottle-pe-zach`, `rome`, `arroz`).
 
 | Video | Human file (`videos/`) | Source project | Script | Duration | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 | bottle-pe-mc | `bottle-pe-mc.mp4` | `src/videos/bottle-pe-mc/`, `work/bottle-pe-mc/` | `work/bottle-pe/script.md` | 32.6 s | minecraft style; same bottle-pe story rendered through the style system, gate 13/13 |
 | bottle-pe-zach | `bottle-pe-zach.mp4` | `src/videos/bottle-pe-zach/`, `work/bottle-pe-zach/` | `work/bottle-pe/script.md` | 32.6 s | zach-d-films style, perspective renderer; same bottle-pe story through the perspective renderer, gate 13/13 |
 | rome | `rome.mp4` | `src/videos/rome/`, `work/rome/` | `work/rome/SCRIPT.md` | 40.9 s | stickman-2d3d; The Roman Empire, 12 shots, three.js, gate PASS (`work/rome/qa_v2.log`, notes in `work/rome/QA.md`) |
+| arroz | `arroz.mp4` | `work/arroz/` (engine-built) | `work/arroz/SCRIPT.md` | 37.9 s | stick-figure; "¿Qué pasaría si dejamos de comer arroz?" — 11 shots, Spanish narration with exact word timings |
 
 ## How to add an entry
 
