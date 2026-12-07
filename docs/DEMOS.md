@@ -18,6 +18,7 @@ live outside git — a single render is 2–20 MB and the repo stays small.
 | `bottle-pe-zach` | zach-d-films (perspective) | 32.6 s | 13/13 | _add URL_ |
 | `rome` | stickman-2d3d (three.js) | 40.9 s | PASS | _add URL_ |
 | `door-test` | choice-cut | 40.3 s | 15/15 | _add URL_ |
+| `billionaire` | stickman-2d3d (three.js) | 39.7 s | PASS | _add URL_ |
 
 ## How to add a render
 

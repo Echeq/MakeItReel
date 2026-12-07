@@ -8,6 +8,8 @@ import { DimSum } from "./videos/dim-sum/Bridge";
 import { TOTAL as DS_TOTAL, FPS as DS_FPS } from "./videos/dim-sum/story";
 import { Rome } from "./videos/rome/Bridge";
 import { TOTAL as ROME_TOTAL, FPS as ROME_FPS } from "./videos/rome/story";
+import { Billionaire } from "./videos/billionaire/Bridge";
+import { TOTAL as BILLIONAIRE_TOTAL, FPS as BILLIONAIRE_FPS } from "./videos/billionaire/story";
 import { ChoiceReel, durationInFrames } from "./videos/door-test/Video";
 import { validateManifest } from "./videos/door-test/lib/manifest";
 import manifestJson from "./videos/door-test/manifest.json";
@@ -125,6 +127,14 @@ export const Root: React.FC = () => (
       component={Rome}
       durationInFrames={ROME_TOTAL}
       fps={ROME_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Billionaire"
+      component={Billionaire}
+      durationInFrames={BILLIONAIRE_TOTAL}
+      fps={BILLIONAIRE_FPS}
       width={1080}
       height={1920}
     />
