@@ -8,7 +8,7 @@ Recipe for the `cantante` short (1080x1920 @ 30 fps).  Inputs live under
 Signal chain
 ------------
 1. ``voice.wav`` (48 kHz mono s16) is peak-normalised to -3 dBFS.  The take is
-   Spanish (Kokoro ``em_alex`` at speed 0.95, see ``src/tools/cantante/voice_es.py``).
+   Spanish (Kokoro ``em_alex`` at speed 0.95, see ``src/tools/voice_es.py``).
 2. The six deterministic cues built by
    ``.opencode/skills/stickman-2d/scripts/sfx.py`` are each scaled to
    -20 dBFS peak *before* summing and placed from

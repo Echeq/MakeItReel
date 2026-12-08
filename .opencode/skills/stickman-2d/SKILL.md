@@ -103,7 +103,7 @@ dark outline and a 0.1 s pop. Nothing to author; keep the face out of that band.
 2. **Voice + manifest** — `.venv-kokoro/bin/python
    .opencode/skills/stickman-2d/scripts/voice.py --script work/<name>/script.json`
    → `extra/<name>/voice/{voice.wav,words.json}` + `extra/<name>/shotManifest.json`.
-   Spanish needs the `LANG` override: see `src/tools/cantante/voice_es.py`
+   Spanish needs the `LANG` override: see `src/tools/voice_es.py`
    (imports the pack module, sets `LANG="es"`, same artifacts).
 3. **Composition** — `src/videos/<name>/` with `manifest.json` + `words.json`
    copied from `extra/`, a `Bridge.tsx` that zips `SHOT_DRAWS[i]` with

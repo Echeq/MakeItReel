@@ -1,0 +1,575 @@
+{
+  "name": "pez-espada",
+  "fps": 30,
+  "duration": 32.434,
+  "totalFrames": 973,
+  "cast": [
+    {
+      "id": "you",
+      "color": "#F4F1EA"
+    }
+  ],
+  "beats": [
+    {
+      "i": 0,
+      "id": "b0",
+      "kind": "hook",
+      "prop": "none",
+      "s": 0.079,
+      "e": 1.707,
+      "text": "Hablemos del pez espada.",
+      "words": [
+        [
+          0.079,
+          0.554
+        ],
+        [
+          0.604,
+          0.754
+        ],
+        [
+          0.829,
+          1.079
+        ],
+        [
+          1.129,
+          1.707
+        ]
+      ],
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "dawn-sea"
+    },
+    {
+      "i": 1,
+      "id": "b1",
+      "kind": "beat",
+      "prop": "none",
+      "s": 1.926,
+      "e": 4.364,
+      "text": "Su espada es un hocico largo, sin filo.",
+      "words": [
+        [
+          1.926,
+          2.001
+        ],
+        [
+          2.026,
+          2.451
+        ],
+        [
+          2.476,
+          2.601
+        ],
+        [
+          2.626,
+          2.726
+        ],
+        [
+          2.776,
+          3.176
+        ],
+        [
+          3.226,
+          3.676
+        ],
+        [
+          3.726,
+          3.901
+        ],
+        [
+          3.976,
+          4.364
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "underwater"
+    },
+    {
+      "i": 2,
+      "id": "b2",
+      "kind": "beat",
+      "prop": "none",
+      "s": 4.593,
+      "e": 7.138,
+      "text": "No pincha: golpea el agua a su alrededor.",
+      "words": [
+        [
+          4.593,
+          4.743
+        ],
+        [
+          4.793,
+          5.343
+        ],
+        [
+          5.393,
+          5.843
+        ],
+        [
+          5.893,
+          5.993
+        ],
+        [
+          6.043,
+          6.293
+        ],
+        [
+          6.318,
+          6.343
+        ],
+        [
+          6.393,
+          6.468
+        ],
+        [
+          6.493,
+          7.138
+        ]
+      ],
+      "shot": "close",
+      "action": "swing",
+      "dir": "l",
+      "subject": "you",
+      "bg": "underwater"
+    },
+    {
+      "i": 3,
+      "id": "b3",
+      "kind": "beat",
+      "prop": "none",
+      "s": 7.347,
+      "e": 9.465,
+      "text": "Con ella aturde bancos de peces.",
+      "words": [
+        [
+          7.347,
+          7.497
+        ],
+        [
+          7.547,
+          7.872
+        ],
+        [
+          7.922,
+          8.372
+        ],
+        [
+          8.422,
+          8.797
+        ],
+        [
+          8.847,
+          8.947
+        ],
+        [
+          8.997,
+          9.465
+        ]
+      ],
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "underwater"
+    },
+    {
+      "i": 4,
+      "id": "b4",
+      "kind": "beat",
+      "prop": "none",
+      "s": 9.695,
+      "e": 11.877,
+      "text": "Calienta sus ojos en agua helada.",
+      "words": [
+        [
+          9.695,
+          10.17
+        ],
+        [
+          10.22,
+          10.395
+        ],
+        [
+          10.445,
+          10.945
+        ],
+        [
+          11.02,
+          11.12
+        ],
+        [
+          11.17,
+          11.395
+        ],
+        [
+          11.445,
+          11.877
+        ]
+      ],
+      "shot": "close",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "deep"
+    },
+    {
+      "i": 5,
+      "id": "b5",
+      "kind": "beat",
+      "prop": "none",
+      "s": 12.106,
+      "e": 14.523,
+      "text": "Por eso caza donde otros no ven.",
+      "words": [
+        [
+          12.106,
+          12.231
+        ],
+        [
+          12.256,
+          12.556
+        ],
+        [
+          12.631,
+          13.106
+        ],
+        [
+          13.156,
+          13.456
+        ],
+        [
+          13.506,
+          13.906
+        ],
+        [
+          13.981,
+          14.131
+        ],
+        [
+          14.181,
+          14.523
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "deep"
+    },
+    {
+      "i": 6,
+      "id": "b6",
+      "kind": "beat",
+      "prop": "none",
+      "s": 14.742,
+      "e": 16.817,
+      "text": "A veces flota con la aleta fuera.",
+      "words": [
+        [
+          14.742,
+          14.792
+        ],
+        [
+          14.842,
+          15.242
+        ],
+        [
+          15.317,
+          15.717
+        ],
+        [
+          15.767,
+          15.892
+        ],
+        [
+          15.917,
+          15.992
+        ],
+        [
+          16.017,
+          16.342
+        ],
+        [
+          16.417,
+          16.817
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "surface"
+    },
+    {
+      "i": 7,
+      "id": "b7",
+      "kind": "beat",
+      "prop": "none",
+      "s": 17.037,
+      "e": 19.325,
+      "text": "Toma el sol tumbado en la superficie.",
+      "words": [
+        [
+          17.037,
+          17.237
+        ],
+        [
+          17.262,
+          17.362
+        ],
+        [
+          17.462,
+          17.737
+        ],
+        [
+          17.812,
+          18.312
+        ],
+        [
+          18.362,
+          18.412
+        ],
+        [
+          18.437,
+          18.537
+        ],
+        [
+          18.587,
+          19.325
+        ]
+      ],
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "surface"
+    },
+    {
+      "i": 8,
+      "id": "b8",
+      "kind": "beat",
+      "prop": "none",
+      "s": 19.555,
+      "e": 21.886,
+      "text": "Puede ser m\u00e1s largo que una persona.",
+      "words": [
+        [
+          19.555,
+          19.805
+        ],
+        [
+          19.88,
+          20.079
+        ],
+        [
+          20.154,
+          20.43
+        ],
+        [
+          20.505,
+          20.93
+        ],
+        [
+          20.98,
+          21.055
+        ],
+        [
+          21.079,
+          21.23
+        ],
+        [
+          21.279,
+          21.886
+        ]
+      ],
+      "shot": "wide",
+      "action": "point",
+      "dir": "r",
+      "subject": "you",
+      "bg": "dock"
+    },
+    {
+      "i": 9,
+      "id": "b9",
+      "kind": "scene",
+      "prop": "light",
+      "s": 22.115,
+      "e": 24.766,
+      "text": "De noche, los barcos lo buscan con luces.",
+      "words": [
+        [
+          22.115,
+          22.215
+        ],
+        [
+          22.265,
+          22.79
+        ],
+        [
+          22.84,
+          22.99
+        ],
+        [
+          23.04,
+          23.44
+        ],
+        [
+          23.49,
+          23.59
+        ],
+        [
+          23.64,
+          24.04
+        ],
+        [
+          24.09,
+          24.24
+        ],
+        [
+          24.29,
+          24.766
+        ]
+      ],
+      "shot": "wide",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "night-sea"
+    },
+    {
+      "i": 10,
+      "id": "b10",
+      "kind": "beat",
+      "prop": "bench",
+      "s": 24.976,
+      "e": 27.008,
+      "text": "En la lonja le quitan la espada.",
+      "words": [
+        [
+          24.976,
+          25.051
+        ],
+        [
+          25.101,
+          25.201
+        ],
+        [
+          25.251,
+          25.701
+        ],
+        [
+          25.751,
+          25.851
+        ],
+        [
+          25.901,
+          26.301
+        ],
+        [
+          26.351,
+          26.426
+        ],
+        [
+          26.451,
+          27.008
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "market"
+    },
+    {
+      "i": 11,
+      "id": "b11",
+      "kind": "scene",
+      "prop": "none",
+      "s": 27.238,
+      "e": 29.356,
+      "text": "En la plancha, ya solo es pescado.",
+      "words": [
+        [
+          27.238,
+          27.313
+        ],
+        [
+          27.338,
+          27.438
+        ],
+        [
+          27.488,
+          28.038
+        ],
+        [
+          28.113,
+          28.263
+        ],
+        [
+          28.338,
+          28.563
+        ],
+        [
+          28.588,
+          28.713
+        ],
+        [
+          28.763,
+          29.356
+        ]
+      ],
+      "shot": "medium",
+      "action": "idle",
+      "dir": "r",
+      "subject": "you",
+      "bg": "kitchen"
+    },
+    {
+      "i": 12,
+      "id": "b12",
+      "kind": "endcard",
+      "prop": "none",
+      "s": 29.845,
+      "e": 32.134,
+      "text": "El pez espada no necesita espada.",
+      "words": [
+        [
+          29.845,
+          29.945
+        ],
+        [
+          29.995,
+          30.22
+        ],
+        [
+          30.27,
+          30.845
+        ],
+        [
+          30.945,
+          31.07
+        ],
+        [
+          31.095,
+          31.595
+        ],
+        [
+          31.62,
+          32.134
+        ]
+      ],
+      "shot": "wide",
+      "action": "idle",
+      "dir": "l",
+      "subject": "you",
+      "bg": "dawn-sea"
+    }
+  ],
+  "decisions": []
+}
