@@ -23,6 +23,7 @@ import stickManifestJson from "./videos/bottle-pe/manifest.json";
 import stickWords from "./videos/bottle-pe/words.json";
 import { Cantante, CANTANTE_TOTAL } from "./videos/cantante/Bridge";
 import { PezEspada, PEZ_ESPADA_TOTAL } from "./videos/pez-espada/Bridge";
+import { BreakdownPhone, BREAKDOWN_TOTAL } from "./videos/breakdown-phone/Bridge";
 import { validateManifest as validateMinManifest } from "../.opencode/skills/stickman-2d/templates/lib/manifest";
 import minManifestJson from "./videos/bottle-pe-min/manifest.json";
 import minWords from "./videos/bottle-pe-min/words.json";
@@ -170,6 +171,14 @@ export const Root: React.FC = () => (
       id="PezEspada"
       component={PezEspada}
       durationInFrames={PEZ_ESPADA_TOTAL}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BreakdownPhone"
+      component={BreakdownPhone}
+      durationInFrames={BREAKDOWN_TOTAL}
       fps={30}
       width={1080}
       height={1920}

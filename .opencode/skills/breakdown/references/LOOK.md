@@ -1,81 +1,61 @@
-# LOOK — breakdown
+# LOOK — the exploded-view studio
 
-A dark diagnostic plate: near-black field, paper-white annotations, one red
-accent used the way an engineer circles a failure. The **frame carries callout
-boxes**, so the figure stays lean and the bands stay quiet — the annotation is
-the subject. Same engine as `stickman-2d`; only `style.json` changes. Depth is
-value and scroll speed, never perspective.
+One dark room, one object, one column of labels. Nothing else is on screen.
 
-## Palette
+## Frame
 
-| Token | Hex | Role |
+| Area | Pixels | What lives there |
 |---|---|---|
-| ground | `#0A0A0A` | page and caption slab; near-black |
-| paper | `#EDEDED` | type, rig fill, callout box edge, keyline on dark |
-| accent | `#E63946` | ONE annotation per beat: leader line, bracket, number |
-| far | `#151515` | B1 silhouettes — barely off the page |
-| mid | `#1F1F1F` | B2 props — the darkest readable step |
-| ink | `#0A0A0A` | type inside paper callout boxes |
+| app safe top | y 0–220 | nothing |
+| header | 110, 290 | `TITLE / SUBTITLE` in mono, letter-spaced |
+| object | x 80–660, y 220–1500 | the lit object, exploded along its axis |
+| label column | x 690–1000 | number, name, note; leader lines come in from the left |
+| below | y 1500–1920 | background only |
 
-Red is a **marker**, never a fill: no red field, no red figure, no red band.
-Cast `color` (`#EDEDED`) fills head and torso; the outline stays paper.
+## Studio
 
-## Band treatment
+- Background: a radial gradient, `#2a2d33` at 42 %/48 % → `#16181b` at 55 % →
+  `#0a0b0d` at the corners. Never a flat fill, never a visible floor line.
+- Lighting: one white key from up-left (−6, 12, 8), a warm rim from behind
+  (8, 4, −6), a cool hemisphere fill; `RoomEnvironment` at 0.75 intensity for
+  the metal reflections. ACES tone mapping, exposure 1.05.
+- The object is the only bright thing: it should read as a product shot, not a
+  diagram. No grid, no axes, no arrows other than the leader lines.
 
-`value` = lift toward paper (0 = page, 0.07 = barely lit); `mult` = scroll
-speed × camera; `bandOffset = -(cameraX * mult) % tileWidth`.
+## Materials
 
-| Band | mult | value | Content |
-|---|---|---|---|
-| sky | 0.08 | 0.07 | flat plate; one 1 px horizontal rule, nothing else |
-| far | 0.30 | 0.04 | one horizon line, 2–4 flat masses per tile |
-| mid | 0.55 | 0.02 | 3 px outlined bench, frame, post |
-| ground | 1.00 | 0.0 | 4 px contact line, ticks every 120 px |
-
-Tight bands: 0.08 / 0.30 / 0.55 / 1.00. The world barely moves — this look is a
-still plate with an inspector in it. A scroll above 0.12 on the sky band turns
-a post-mortem into a street shot; keep the read calm.
-
-## Type and line weight
-
-Bebas Neue for the uppercase header rule (`PHONE / POST-MORTEM`), Archivo Black
-for callout numbers and caption type. A callout box is **either** paper-filled
-with ink type **or** ink-filled with a paper edge — never both in one frame. All
-weights × `height / 1920`:
-
-| Stroke | At 1080x1920 |
+| Part | Material |
 |---|---|
-| rig limbs, spine, contact line | 5 px |
-| B2 prop outline | 3 px |
-| callout leader line | 2 px, accent |
-| callout box edge | 2 px paper |
-| joint dots | r = 7 px |
+| back glass | `#3b4250`, clearcoat 0.6, roughness 0.42 |
+| frame / buttons | `#a9adb3`, metalness 1, roughness 0.3 |
+| display | `#050506` bezel + a lock-screen canvas texture (gradient, time, date) |
+| cover glass | `#dfe9f5`, transparent 0.15, clearcoat 1, depthWrite off |
+| internals | a battery card (canvas texture, `Li-ion` + capacity + accent stripe), a PCB (green with gold traces), metal shields, dark chips, lens rings |
+| magnets | a chrome torus + a copper coil on the back panel |
 
-The figure is **lean on purpose**: head radius 0.06 of figure height, 0.09 h
-shoulders, 0.23 h arm and leg segments. It must never compete with a callout
-box for weight.
+## Type
 
-## Callout grammar
+- Header: JetBrains Mono 500, 26 px, tracking +0.16em, `#7d828a` for the
+  subtitle, `#e9e6e1` for the title.
+- Label number: JetBrains Mono 500, 24 px, the accent hue.
+- Label name: Inter 600, 31 px, `#f3f1ed`.
+- Label note: JetBrains Mono 500, 20 px, `#8b9098`.
+- Names ≤ 16 characters, notes ≤ 22; no slogans, facts or one dry joke.
 
-- Numbered `01…04`, top to bottom, in screen order; never reused, never skipped.
-- One box per beat, <= 18 characters of name and <= 22 of note.
-- A leader line is a single 2 px accent stroke from box edge to the exact part,
-  no elbow, no arrowhead, no dot at the end.
-- Boxes live in the right third; the rig lives in the left half. They may
-  overlap the mid band, never the face.
+## Motion
 
-## Composition
+| Beat | Time | What moves |
+|---|---|---|
+| settle | 0.00–0.45 s | the object is assembled, the camera starts its orbit |
+| explode | 0.45–1.70 s | layers lift in order, top first, 0.07 s apart, ease-in-out cubic |
+| label | 1.05–2.30 s | leaders draw out one by one (dot → elbow → column), labels fade up |
+| drift | to `duration` | the object turns 10°, the camera eases back 9 units, a slow float |
 
-- **One claim per beat**, and the callout states it. Two boxes is a diagram
-  slide, not a shot.
-- **Contrast is annotation, not light.** Between the page and the far band the
-  step is intentionally tiny; do not "fix" it with a gradient or a glow.
-- **Silhouette test:** the paper rig reads at 5 px on every band; underlay a
-  2 px page keyline where it crosses a callout box.
-- **Red never sits still for a full beat.** It draws, then it stays.
+Leader lines: 2 px, `#c9ccd1` at 0.85, a polyline dot → elbow → column. The dot
+is a 6 px accent circle on the part. Labels are numbered in screen order, top to
+bottom, not in layer order.
 
-## Safe area (1080x1920)
+## Forbidden
 
-Excluded: y 0–220 and y 1500–1920. HUD 260–340, stage 340–1120, ground
-1120–1500, captions 1180–1420. Callout boxes stay inside y 340–1120 and clear
-of the caption band by 20 px. Every pixel value scales with `height / 1920`.
+Flat fills, visible floors, second accent hues, text over the object, labels on
+the left, numbers out of screen order, motion blur, grain, glare sprites.

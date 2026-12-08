@@ -30,7 +30,6 @@ import zachDFilmsStyle from "../../../.opencode/skills/zach-d-films/style.json";
 import graphStyle from "../../../.opencode/skills/graph/style.json";
 import mapRouteStyle from "../../../.opencode/skills/map-route/style.json";
 import kurzgesagtStyle from "../../../.opencode/skills/kurzgesagt/style.json";
-import breakdownStyle from "../../../.opencode/skills/breakdown/style.json";
 import danKoeStyle from "../../../.opencode/skills/dan-koe/style.json";
 
 /** The pack whose canonical `lib/style.ts` is the default, with no JSON. */
@@ -202,7 +201,6 @@ const STYLE_JSON: Record<string, unknown> = {
   graph: graphStyle,
   "map-route": mapRouteStyle,
   kurzgesagt: kurzgesagtStyle,
-  breakdown: breakdownStyle,
   "dan-koe": danKoeStyle,
 };
 

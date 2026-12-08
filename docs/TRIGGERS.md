@@ -28,7 +28,7 @@ that table. Every pack's phrases are also mirrored in the hub description.
 | `graph` | — | "graph", "chart reel", "count-up number", "animated stat", "0 to 100K" | Make a chart reel where a count-up number lands on 100,000 steps walked this year. | in development |
 | `map-route` | — | "map route", "animated map", "from A to B", "commute", "ETA reel" | Make an animated map route of my commute from home to the night shift. | in development |
 | `kurzgesagt` | — | "kurzgesagt", "science explainer", "why is the sky blue", "how does X work" | Make a kurzgesagt-style science explainer on why the sky is blue. | in development |
-| `breakdown` | — | "breakdown", "post-mortem", "teardown", "what went wrong", "annotated breakdown" | Make an annotated breakdown of what went wrong when the van hit the underpass. | in development |
+| `breakdown` | — | "breakdown", "exploded view", "teardown", "what's inside", "annotated breakdown" | Break down a pair of wireless earbuds, six layers, and label the battery. | in development |
 | `dan-koe` | — | "dan-koe", "ink wash", "hand drawn", "soft line art", "quiet story" | Make a dan-koe ink wash short, a quiet story about a father's old bicycle. | in development |
 | `low-poly` | — | "low-poly", "low poly shorts", "faceted", "flat-shaded polygons" | Make a low-poly short about a lighthouse keeper in a storm. | in development |
 | `minecraft` | — | "Minecraft-style", "voxel", "blocky animation", "build it block by block" | Make a Minecraft-style voxel short where a shelter builds itself block by block. | in development |

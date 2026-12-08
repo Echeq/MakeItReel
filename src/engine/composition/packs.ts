@@ -41,6 +41,5 @@ export const PACKS: Record<string, PackEntry> = {
   graph: { Stage: CanvasStage, style: loadStyle("graph") },
   "map-route": { Stage: CanvasStage, style: loadStyle("map-route") },
   kurzgesagt: { Stage: CanvasStage, style: loadStyle("kurzgesagt") },
-  breakdown: { Stage: CanvasStage, style: loadStyle("breakdown") },
   "dan-koe": { Stage: CanvasStage, style: loadStyle("dan-koe") },
 };

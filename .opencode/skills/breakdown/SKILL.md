@@ -1,69 +1,117 @@
 ---
 name: breakdown
-description: Dark diagnostic shorts — a near-black plate, a lean paper figure and numbered red callouts that annotate one failure per beat, at 1080x1920 @ 30 fps. Use when the user says "breakdown", "post-mortem", "teardown", "what went wrong", "annotated breakdown", or asks for a forensic look at one event with callout boxes.
+description: 3D exploded-view teardowns for a vertical reel — a layered object on a dark studio backdrop comes apart layer by layer, every part gets a leader line and a label, at 1080x1920 @ 30 fps. Use when the user says "breakdown", "exploded view", "teardown", "what's inside" or asks for a labelled 3D breakdown of a device.
 ---
 
 # breakdown
 
-A post-mortem, drawn. The frame is a near-black plate with a thin horizon, a
-lean paper figure, and numbered accent callouts that point at the precise part
-that failed. Same side-scroller engine and manifest as `stickman-2d`; only
-`style.json` changes.
+A device opened up, labelled. One dark studio, one object, five layers lifting
+apart along its axis while the camera orbits a few degrees; thin leader lines
+draw out to a right-hand label column, numbered in screen order.
 
-**Look contract**
-- **Near-black plate.** Ground `#0A0A0A`, paper `#EDEDED`, one red accent
-  `#E63946` used only as a marker. No red fill, no red band, no second hue.
-- **Tight bands.** Multipliers 0.08 / 0.30 / 0.55 / 1.00 with deliberately
-  small value steps, so the world barely drifts: the picture is a still plate
-  with an inspector in it.
-- **Lean figure.** Head radius 0.06 of figure height, 5 px paper limbs, narrow
-  shoulders (0.09 h). The **callout boxes carry the frame**; the figure must
-  never out-weigh them.
+```
+┌──────────────────────┐
+│ PHONE / EXPLODED VIEW│  mono header
+│   ▱▱▱▱▱▱ ──── 01 Cover glass
+│   ▱ 9:41 ▱ ── 02 OLED display
+│   ▱▱▱▱▱▱ ──── 03 Titanium frame
+│   ▱▱▱▱▱▱ ──── 04 Logic board
+│   ▱▱▱▱▱▱ ──── 05 Battery
+│   ▱▱▱▱▱▱ ──── 06 Back glass
+└──────────────────────┘
+```
 
-**Not this pack.** `stickman-2d` is warm ink-on-paper with a 6 px rig and full
-parallax; `kurzgesagt` is a warm dark field with thick bands and pill labels;
-`dan-koe` is dark ink on off-white with no annotation at all. Choose this pack
-when the beat is **a diagnosis** — what broke, where, and in what order.
+> **Look contract (one line):** near-black studio, one lit object, warm rim,
+> mono labels with a single accent hue, leader dots on the parts, nothing else
+> on screen. Full look: `references/LOOK.md`.
 
-**Routing**
-- "breakdown", "post-mortem", "teardown", "what went wrong", annotated parts →
-  here.
-- "science explainer", pill labels, big colour field → `../kurzgesagt/SKILL.md`.
-- "stickman 2D puro", side-scroller story → `../stickman-2d/SKILL.md`.
-- hand-drawn, ink-wash, quiet story → `../dan-koe/SKILL.md`.
+**Not this pack:** `stickman-2d` is the 2D stick-figure shot renderer;
+`stickman-2d3d` is the narrated 3D story engine. This pack has no narration and
+no cast: it explains an object with labels.
 
-**Manifest contract** — identical to `stickman-2d`
-(`extra/<name>/shotManifest.json`, `beats` with `kind|shot|action|dir|subject|bg|prop`,
-`decisions: []`), plus this pack's `style.json`. Read
-`../stickman-2d/SKILL.md` § Manifest contract; nothing is redefined here.
+## The engine (`.opencode/skills/breakdown/templates/`)
 
-**Style contract (`style.json`)** — palette (ground, paper, accent, far, mid,
-ink), `bands` (`sky|far|mid|ground`; `mult` = scroll speed × camera, `value` =
-lift toward paper, ground always 1.0 / 0.0), `figure` (fractions of figure
-height, feet at y), and `props` — here a short list because the look is about
-annotation, not scenery: `none`, `label`, `light`, `bench`, `bottle`, `gate`,
-`machine`. This pack is `style.json` + documentation; the renderer is the
-canonical engine at `../stickman-2d/templates/`, loaded by
-`src/engine/composition/` with this pack's `style.json`.
+```
+BreakdownStage.tsx   Remotion host: WebGL canvas + 2D overlay canvas, fonts behind delayRender
+scene.ts             the scene: geometry, materials, lights, explosion, camera, labels
+spec.example.json    the default phone spec
+```
 
-**Pipeline** — same as `stickman-2d` (script → voice+manifest → templates →
-typecheck → stills → mix → render → mux → gate → deliver), same flags
-(`--gl=angle-egl`, `TEMP`/`TMP`/`REMOTION_TMP` at `work/remotion-tmp`). Line
-grammar: `../stickman-2d/references/NARRATION.md`.
+The scene is deterministic: `render(t)` is a pure function of the time in
+seconds, with no clock, no random and no DOM layout. The labels are painted on
+the 2D overlay from the projected 3D anchors, so a still and a frame of the video
+are the same pixels.
 
-**Gotchas**
-- **One callout per beat, numbered in top-to-bottom order.** Renumbering across
-  a cut turns the annotation into decoration.
-- **Red is a stroke, not a fill.** Leader line, bracket, number — nothing else.
-  A red object in the frame is a palette failure.
-- **The plates are dark; do not brighten them to "show detail".** If a part
-  disappears, move it into a callout box; never lift the band value.
-- **Leader lines land once.** They draw inside the beat and then hold; a leader
-  that keeps travelling reads as a glitch.
-- **Every label is a fact or one dry joke**, never a slogan.
-- Everything else (deterministic per-frame draw, `useLayoutEffect`, font gate,
-  caption chunks authored not split) is inherited: `../stickman-2d/SKILL.md`.
+## The spec
 
-**Shared references:** `../shared/VOICE.md`, `../shared/QA.md`,
-`../shared/FFMPEG.md`, `../shared/STYLE_MANIFEST.md`. Look: `references/LOOK.md`.
-Demo skeleton: `demo/script.json`.
+A short owns one file: `src/videos/<name>/spec.json`.
+
+```json
+{
+  "title": "Phone", "subtitle": "Exploded view", "object": "phone",
+  "labels": [["Cover glass", "toughened · 0.6 mm"], ["OLED display", "6.3 in · 120 Hz"],
+             ["Titanium frame", "grade 5 · 7.8 mm"], ["Logic board", "3 nm chip · 8 GB"],
+             ["Battery", "3,582 mAh"], ["Back glass", "matte · magnet ring"]],
+  "time": "9:41", "date": "Saturday 1 November", "accent": "#F08A5D",
+  "duration": 6.0
+}
+```
+
+- **`labels`** — exactly 6, top layer first, each `["Name", "short note"]`;
+  `["", ""]` hides one and the numbering closes up. Names ≤ 16 characters, notes
+  ≤ 22; the gate measures them.
+- **`object`** — `phone` (default), `tablet` or `watch`: same builder, different
+  outline, thickness and camera distance. Tablet and watch drop the camera
+  module; the watch adds a crown and no side buttons.
+- **`title` / `subtitle`** — the header, shown in capitals after the slash.
+- **`time` / `date`** — what the lock screen shows.
+- **`accent`** — label numbers, leader dots and the battery stripe. One hue.
+- **`duration`** — seconds; 4.2 is the reference cut, 6.0 gives the labels room
+  to be read. The explosion always starts at 0.45 s and the labels from 1.05 s.
+
+## Pipeline
+
+1. **Spec** — `src/videos/<name>/spec.json` (copy `templates/spec.example.json`).
+2. **Composition** — `src/videos/<name>/Bridge.tsx`:
+
+   ```tsx
+   import spec from "./spec.json";
+   export const X: React.FC = () => <BreakdownStage spec={spec as BreakdownSpec} fps={30} />;
+   ```
+   Register it in `src/Root.tsx` with `durationInFrames = round(duration * 30)`.
+3. **Typecheck** — `npx tsc --noEmit`.
+4. **Stills** — `npx remotion still src/index.ts <Comp> <out.png> --frame=114
+   --gl=angle-egl` (t = 3.8: exploded and fully labelled). Check that every dot
+   lands on its part, every label sits right of the object, and the numbers run
+   01..06 top to bottom.
+5. **Sound** — `src/tools/<name>/audio/mix.py` (see `src/tools/breakdown-phone/`):
+   a room tone bed, a low hit as the object parts, one tick per label, loudnorm
+   -14 LUFS / -1.5 dBTP.
+6. **Render** — 1080x1920 @ 30 fps h264 `yuv420p`, `--gl=angle-egl`,
+   `TEMP`/`TMP`/`REMOTION_TMP` in `work/remotion-tmp`.
+7. **Mux** — by stream index (`-map 0:v:0 -map 1:a:0`), never `-shortest`.
+8. **Gate** — `python3 .opencode/skills/breakdown/scripts/qa.py
+   work/<name>/final.mp4 --spec src/videos/<name>/spec.json --stills-dir work/<name>/qa`
+   (specs, loudness, spec validation, label column, safe area, determinism).
+9. **Deliver** — `videos/<readable-name>.mp4` + a row in `docs/VIDEOS.md`.
+
+## Gotchas
+
+- **Fonts gate the render.** Inter 500/600/700 and JetBrains Mono 500 load from
+  `extra/static/fonts/` behind `delayRender`; the label overlay and the lock-screen
+  texture both measure text, so a missing font changes the frame.
+- **Anchors are per part and per size.** A case-sized anchor is a fraction of
+  the preset width/length; an internals anchor is in phone units scaled by the
+  preset's `k`. An anchor that lands on the wrong part is a one-line fix in
+  `ANCHORS`.
+- **Label collision is resolved at build time**, not per frame: the column is
+  measured at the exploded pose and spaced top to bottom, so it never jitters.
+- **`--gl=angle-egl`** on every still and render; software WebGL fails here.
+- **No DOM text**: everything is canvas (WebGL + 2D), so the frame is identical
+  in Remotion and in a headless sweep.
+
+## References (read on demand, by path — never inline)
+
+- `references/LOOK.md` — studio, materials, type, label anatomy.
+- `references/SPEC.md` — the spec fields and the object presets.
+- `../shared/QA.md` — the delivery gate and the shelf rules.

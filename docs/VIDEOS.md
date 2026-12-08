@@ -10,11 +10,11 @@ composition folder and its `work/` folder; **Script** — the authored script th
 render was built from; **Duration** — muxed length in seconds; **Notes** — pack
 or engine used, gate result and any look/continuity decisions worth knowing.
 
-Every file in `videos/` has one row and every row has one file: 14 delivered
+Every file in `videos/` has one row and every row has one file: 15 delivered
 shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 `door-test`, `bottle-pe`, `bottle-pe-min`, `bottle-pe-low`, `bottle-pe-mc`,
 `bottle-pe-zach`, `rome`, `arroz`, `billionaire`, `vida-de-un-cantante`,
-`hablemos-del-pez-espada`).
+`hablemos-del-pez-espada`, `breakdown-phone`).
 
 | Video | Human file (`videos/`) | Sources (local) | Script | Duration | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 | billionaire | `billionaire.mp4` | `src/videos/billionaire/`, `work/billionaire/` | `work/billionaire/VOICE.txt` | 39.7 s | stickman-2d3d; "Un día de un multimillonario en Estados Unidos" — 12 shots across six procedural sets on one X axis (bedroom, helipad, jet cabin, office, garage, pool terrace), Spanish edge-tts narration (101 words, exact word timings), custom cast plus a drawn dog, gate PASS (`work/billionaire/qa/report.md`, build notes in `work/billionaire/QA.md`) |
 | cantante | `vida-de-un-cantante.mp4` | `src/videos/cantante/`, `work/cantante/` | `work/cantante/script.json` | 31.0 s | stickman-2d (shot renderer); "La vida de un cantante" — 13 shots, one set per line, Spanish Kokoro narration (`em_alex`, 84 words, exact word timings), whip cuts and 1–2 word captions; gate PASS, 11 checks + 2 documented skips for the full-bleed frame (`work/cantante/qa/GATE.log`, notes in `work/cantante/QA.md`) |
 | pez-espada | `hablemos-del-pez-espada.mp4` | `src/videos/pez-espada/`, `work/pez-espada/` | `work/pez-espada/script.json` | 32.4 s | stickman-2d (shot renderer); "Hablemos del pez espada" — 13 shots, one sea/market/kitchen set per line, Spanish Kokoro narration (`em_alex`, 88 words, exact word timings), a hand-drawn swordfish and a word-keyed sea mix; gate PASS, 11 checks + 2 documented full-bleed skips (`work/pez-espada/qa/GATE.log`, notes in `work/pez-espada/QA.md`) |
+| breakdown-phone | `breakdown-phone.mp4` | `src/videos/breakdown-phone/`, `work/breakdown-phone/` | `src/videos/breakdown-phone/spec.json` | 6.0 s | breakdown; 3D exploded view of a phone — five layers, six mono labels with leader lines, three.js in Remotion, deterministic `render(t)`; gate 8/8 PASS (`work/breakdown-phone/qa/`, notes in `work/breakdown-phone/QA.md`) |
 
 `work/<name>/` paths are local-only and not in the repository (see `work/README.md`).
 
