@@ -60,9 +60,9 @@ A short owns one file: `src/videos/<name>/spec.json`.
 - **`labels`** — exactly 6, top layer first, each `["Name", "short note"]`;
   `["", ""]` hides one and the numbering closes up. Names ≤ 16 characters, notes
   ≤ 22; the gate measures them.
-- **`object`** — `phone` (default), `tablet`, `watch` or `xbox`. The first three
+- **`object`** — `phone` (default), `tablet`, `watch` or `console`. The first three
   share one builder and differ in outline, thickness and camera distance (the
-  tablet and watch drop the camera module; the watch adds a crown). `xbox` is a
+  tablet and watch drop the camera module; the watch adds a crown). `console` is a
   console tower: the same five-slot stack, but the layers are the vented top
   shell, the fan shroud, the mid frame, the board + heatsink + fan + PSU and the
   bottom chassis.
@@ -71,6 +71,21 @@ A short owns one file: `src/videos/<name>/spec.json`.
 - **`accent`** — label numbers, leader dots and the battery stripe. One hue.
 - **`duration`** — seconds; 4.2 is the reference cut, 6.0 gives the labels room
   to be read. The explosion always starts at 0.45 s and the labels from 1.05 s.
+
+## Conditions (generic model only)
+
+The pack draws **generic** objects. It is for category-level teardowns, not for
+brand products:
+
+- the `title` names the **category** ("Phone", "Console"), never a trademark;
+- no logos, no trade dress, no exact replicas: the shapes are generic layered
+  slabs built from primitives, not a traced manufacturer design;
+- labels describe **generic components** (top shell, fan, heatsink, board, power
+  supply, chassis), not proprietary part numbers or marketing names;
+- the pack ships no built-in device model, so a spec that pastes a brand is the
+  author's choice, not something this pack provides.
+
+Same rule for the audio and the header: no signature sounds, no brand wordmarks.
 
 ## Pipeline
 

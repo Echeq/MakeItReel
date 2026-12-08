@@ -14,7 +14,7 @@ Every file in `videos/` has one row and every row has one file: 16 delivered
 shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 `door-test`, `bottle-pe`, `bottle-pe-min`, `bottle-pe-low`, `bottle-pe-mc`,
 `bottle-pe-zach`, `rome`, `arroz`, `billionaire`, `vida-de-un-cantante`,
-`hablemos-del-pez-espada`, `breakdown-phone`, `breakdown-xbox`).
+`hablemos-del-pez-espada`, `breakdown-phone`, `breakdown-console`).
 
 | Video | Human file (`videos/`) | Sources (local) | Script | Duration | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ shorts (`terremoto-60-segundos`, `apartamento-sin-ascensor`, `primer-dim-sum`,
 | cantante | `vida-de-un-cantante.mp4` | `src/videos/cantante/`, `work/cantante/` | `work/cantante/script.json` | 31.0 s | stickman-2d (shot renderer); "La vida de un cantante" — 13 shots, one set per line, Spanish Kokoro narration (`em_alex`, 84 words, exact word timings), whip cuts and 1–2 word captions; gate PASS, 11 checks + 2 documented skips for the full-bleed frame (`work/cantante/qa/GATE.log`, notes in `work/cantante/QA.md`) |
 | pez-espada | `hablemos-del-pez-espada.mp4` | `src/videos/pez-espada/`, `work/pez-espada/` | `work/pez-espada/script.json` | 32.4 s | stickman-2d (shot renderer); "Hablemos del pez espada" — 13 shots, one sea/market/kitchen set per line, Spanish Kokoro narration (`em_alex`, 88 words, exact word timings), a hand-drawn swordfish and a word-keyed sea mix; gate PASS, 11 checks + 2 documented full-bleed skips (`work/pez-espada/qa/GATE.log`, notes in `work/pez-espada/QA.md`) |
 | breakdown-phone | `breakdown-phone.mp4` | `src/videos/breakdown-phone/`, `work/breakdown-phone/` | `src/videos/breakdown-phone/spec.json` | 6.0 s | breakdown; 3D exploded view of a phone — five layers, six mono labels with leader lines, three.js in Remotion, deterministic `render(t)`; gate 8/8 PASS (`work/breakdown-phone/qa/`, notes in `work/breakdown-phone/QA.md`) |
-| breakdown-xbox | `breakdown-xbox.mp4` | `src/videos/breakdown-xbox/`, `work/breakdown-xbox/` | `src/videos/breakdown-xbox/spec.json` | 6.0 s | breakdown; 3D exploded view of an Xbox tower — vented top shell, fan, heatsink, board, PSU, chassis, six labels; gate 8/8 PASS (`work/breakdown-xbox/qa/`, notes in `work/breakdown-xbox/QA.md`) |
+| breakdown-console | `breakdown-console.mp4` | `src/videos/breakdown-console/`, `work/breakdown-console/` | `src/videos/breakdown-console/spec.json` | 6.0 s | breakdown; 3D exploded view of a **generic** console tower — vented top shell, fan, heatsink, mainboard, power supply, chassis, six labels; gate 8/8 PASS (`work/breakdown-console/qa/`, notes in `work/breakdown-console/QA.md`) |
 
 `work/<name>/` paths are local-only and not in the repository (see `work/README.md`).
 

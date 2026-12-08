@@ -1,14 +1,30 @@
 # breakdown
 
 <p align="center">
-<img src="https://img.shields.io/badge/status-in_development-yellow" alt="status: in development">
+<img src="https://img.shields.io/badge/status-usable_%C2%B7_conditions-yellow" alt="status: usable, with conditions">
 <img src="https://img.shields.io/badge/1080x1920-30_fps-blue" alt="1080x1920 @ 30 fps">
 <img src="https://img.shields.io/badge/renderer-three.js-black" alt="renderer: three.js">
 </p>
 
 <p align="center"><img src="../images/breakdown/exploded.jpg" width="62%" alt="A phone exploded into five layers on a dark studio, six mono labels with leader lines: cover glass, OLED display, titanium frame, logic board, battery, back glass"></p>
 
-<p align="center"><sub><i><code>breakdown-phone</code>: a phone comes apart into five layers on a near-black studio; every part gets a leader dot and a numbered label in one accent hue.</i></sub></p>
+<p align="center"><sub><i><code>breakdown-phone</code>: a phone comes apart into five layers on a near-black studio; every part gets a leader dot and a numbered label in one accent hue. <a href="../images/breakdown/console.jpg">Console demo</a>.</i></sub></p>
+
+## Conditions
+
+The pack draws **generic objects**. It is built for category-level teardowns
+(phone, tablet, watch, console), not for brand products:
+
+- the title names the category — "Console", never a trademark;
+- no logos, no trade dress, no exact replicas: the shapes are generic layered
+  slabs built from primitives, not a traced manufacturer design;
+- labels describe generic components (top shell, fan, heatsink, board, power
+  supply, chassis), not proprietary part numbers or marketing names;
+- the pack ships no built-in device model, so a spec that pastes a brand is the
+  author's choice, not something this pack provides.
+
+That is why the shipped demos are a generic phone and a generic console: same
+look, no brand to infringe.
 
 ## What it makes
 
@@ -39,12 +55,14 @@ object preset, duration).
 
 ## Status
 
-**In development.** The pipeline runs end to end (spec → stills → mix → render →
-gate → delivery) and has two gate-passed demos (`breakdown-phone`,
-`breakdown-xbox`), but the object library is four presets: a laptop, a camera or
-a card wallet would need new part builders, and the label layout assumes the
-object sits on the left. The console preset's internals are a single crowded
-slice, so its heatsink and board dots sit close together.
+**Usable, with conditions.** The pipeline runs end to end (spec → stills → mix →
+render → gate → delivery) and has two gate-passed demos (`breakdown-phone`,
+`breakdown-console`, both generic). Conditions: generic objects only — category
+titles, no brands, logos or trade dress (see above). Still in development: the
+object library is four presets, so a laptop, a camera or a card wallet would need
+new part builders; the console internals are one crowded slice, so its heatsink
+and mainboard dots sit close together; the label layout assumes the object sits
+on the left.
 
 ## Trigger
 

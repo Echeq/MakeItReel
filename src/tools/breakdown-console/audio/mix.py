@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""breakdown-xbox audio: a quiet studio bed, the object parting, one tick per label.
+"""breakdown-console audio: a quiet studio bed, the object parting, one tick per label.
 
 Times come from the scene's fixed schedule (SKILL.md): the explosion starts at
 0.45 s and label i lands at 1.05 + i * 0.13 + 0.18 s. Duration is read from the
 spec. Two-pass loudnorm to -14 LUFS / -1.5 dBTP.
 
-Usage:  python src/tools/breakdown-xbox/audio/mix.py
+Usage:  python src/tools/breakdown-console/audio/mix.py
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[4]
 SR = 48000
-SPEC = REPO / "src" / "videos" / "breakdown-xbox" / "spec.json"
-OUT_DIR = REPO / "extra" / "breakdown-xbox" / "audio"
+SPEC = REPO / "src" / "videos" / "breakdown-console" / "spec.json"
+OUT_DIR = REPO / "extra" / "breakdown-console" / "audio"
 OUT = OUT_DIR / "mix.wav"
 PRE = OUT_DIR / "_premix.wav"
 

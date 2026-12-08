@@ -1,0 +1,15 @@
+{
+  "title": "Console",
+  "subtitle": "How it is built",
+  "object": "console",
+  "labels": [
+    ["Top shell", "circular vent"],
+    ["Fan", "axial flow"],
+    ["Heatsink", "copper fins"],
+    ["Mainboard", "APU + memory"],
+    ["Power supply", "internal"],
+    ["Bottom chassis", "base and feet"]
+  ],
+  "accent": "#4FA3D1",
+  "duration": 6.0
+}

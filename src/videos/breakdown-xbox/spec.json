@@ -1,5 +1,0 @@
-{
-  "title": "Xbox", "subtitle": "Como se construye", "object": "xbox",
-  "labels": [["Carcasa superior", "ventilacion circular"], ["Ventilador", "flujo axial"], ["Disipador", "aletas de cobre"], ["Placa base", "APU + memoria"], ["Fuente", "interna"], ["Chasis inferior", "base y patas"]],
-  "accent": "#107C10", "duration": 6.0
-}

@@ -21,7 +21,7 @@ live outside git — a single render is 2–20 MB and the repo stays small.
 | `billionaire` | stickman-2d3d (three.js) | 39.7 s | PASS | _add URL_ |
 | `hablemos-del-pez-espada` | stickman-2d (shot renderer) | 32.4 s | 11/13 + 2 skip | _add URL_ |
 | `breakdown-phone` | breakdown (three.js) | 6.0 s | 8/8 | _add URL_ |
-| `breakdown-xbox` | breakdown (three.js) | 6.0 s | 8/8 | _add URL_ |
+| `breakdown-console` | breakdown (three.js) | 6.0 s | 8/8 | _add URL_ |
 
 ## How to add a render
 

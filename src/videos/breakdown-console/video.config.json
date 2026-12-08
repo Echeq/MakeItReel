@@ -1,5 +1,5 @@
 {
   "pack": "breakdown",
-  "comp": "BreakdownXbox",
+  "comp": "BreakdownConsole",
   "renderer": "three"
 }

@@ -30,7 +30,7 @@ const PRESETS: Record<string, Preset> = {
   phone: { w: 3.6, l: 7.5, r: 0.62, k: 1, cameras: true, crown: false },
   tablet: { w: 5.0, l: 7.0, r: 0.45, k: 0.94, cameras: false, crown: false },
   watch: { w: 3.2, l: 3.8, r: 0.9, k: 0.55, cameras: false, crown: false },
-  xbox: { w: 4.0, l: 4.0, r: 0.26, k: 1.0, cameras: false, crown: false, console: true, distK: 1.42, elev: 47 },
+  console: { w: 4.0, l: 4.0, r: 0.26, k: 1.0, cameras: false, crown: false, console: true, distK: 1.42, elev: 47 },
 };
 
 const W = 1080, H = 1920;

@@ -103,8 +103,8 @@ def check_spec(spec: dict) -> list[str]:
         errs.append("title is required")
     if not spec.get("subtitle"):
         errs.append("subtitle is required")
-    if spec.get("object", "phone") not in ("phone", "tablet", "watch", "xbox"):
-        errs.append('object must be "phone", "tablet", "watch" or "xbox"')
+    if spec.get("object", "phone") not in ("phone", "tablet", "watch", "console"):
+        errs.append('object must be "phone", "tablet", "watch" or "console"')
     return errs
 
 

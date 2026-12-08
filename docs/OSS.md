@@ -7,7 +7,8 @@ read it. The project is MIT-licensed; renders are published outside the repo.
 
 1. [README.md](../README.md) — what MakeItReel is, the packs and their honest
    status, install and the 13-check gate. `/stickman2D3D` and `/stickman2D`
-   are complete; every other pack is in development.
+   are complete; `/breakdown` is usable with conditions (generic objects only,
+   no brands or logos); every other pack is in development.
 2. [CONTRIBUTING.md](../CONTRIBUTING.md) — setup, the gate rule, how to add a
    pack, the asset policy and the commit style.
 3. [THIRD-PARTY.md](../THIRD-PARTY.md) — runtime licences (including Remotion's
