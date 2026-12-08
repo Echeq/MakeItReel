@@ -24,12 +24,13 @@ export type BreakdownSpec = {
   hold?: number;
 };
 
-type Preset = { w: number; l: number; r: number; k: number; cameras: boolean; crown: boolean };
+type Preset = { w: number; l: number; r: number; k: number; cameras: boolean; crown: boolean; console?: boolean; distK?: number; elev?: number };
 
 const PRESETS: Record<string, Preset> = {
   phone: { w: 3.6, l: 7.5, r: 0.62, k: 1, cameras: true, crown: false },
   tablet: { w: 5.0, l: 7.0, r: 0.45, k: 0.94, cameras: false, crown: false },
-  watch: { w: 3.2, l: 3.8, r: 0.9, k: 0.55, cameras: false, crown: true },
+  watch: { w: 3.2, l: 3.8, r: 0.9, k: 0.55, cameras: false, crown: false },
+  xbox: { w: 4.0, l: 4.0, r: 0.26, k: 1.0, cameras: false, crown: false, console: true, distK: 1.42, elev: 47 },
 };
 
 const W = 1080, H = 1920;
@@ -76,6 +77,7 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
   scene.add(rim);
   scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x1a1b1e, 0.45));
 
+  const DIST = 46 * (PL / 7.5) * (P.distK ?? 1);
   const camera = new THREE.PerspectiveCamera(26, W / H, 0.5, 200);
   camera.setViewOffset(W, H, 150, 0, W, H);
 
@@ -126,11 +128,149 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
   // ---------------------------------------------------------------- parts
   const parts: THREE.Group[] = [];
   const part = (y1: number) => { const g = new THREE.Group(); g.userData.y1 = y1; scene.add(g); parts.push(g); return g; };
+  /** an invisible marker on a part: the leader dots ARE these objects, so a dot
+   *  cannot drift from the geometry it labels. Pushed in label order. */
+  const anchorObjs: THREE.Object3D[] = [];
+  const mark = (parent: THREE.Object3D, x: number, y: number, z: number) => {
+    const o = new THREE.Object3D();
+    o.position.set(x, y, z);
+    parent.add(o);
+    anchorObjs.push(o);
+    return o;
+  };
 
   const metal = new THREE.MeshStandardMaterial({ color: 0xa9adb3, metalness: 1, roughness: 0.3 });
   const shieldMat = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, metalness: 1, roughness: 0.32 });
   const chipMat = new THREE.MeshStandardMaterial({ color: 0x16181b, metalness: 0.4, roughness: 0.35 });
 
+  // ---------------------------------------------------------------- console
+  // A tower sliced horizontally: bottom chassis, board + heatsink + fan + PSU,
+  // mid frame, fan shroud and the top shell with its vent ring.
+  const buildConsole = () => {
+    const black = new THREE.MeshStandardMaterial({ color: 0x1c1e21, roughness: 0.55, metalness: 0.25 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x121316, roughness: 0.6, metalness: 0.2 });
+    const accentM = new THREE.MeshStandardMaterial({ color: spec.accent, emissive: spec.accent, emissiveIntensity: 0.35, roughness: 0.5 });
+    const addBox = (g: THREE.Group, w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w * K, h * K, d * K), m);
+      b.position.set(x * K, y * K, z * K);
+      g.add(b);
+      return b;
+    };
+
+    let shellMesh: THREE.Mesh | null = null;
+    let fanGroup: THREE.Group | null = null;
+    let hsMesh: THREE.Mesh | null = null;
+    let apuMesh: THREE.Mesh | null = null;
+    let psuMesh: THREE.Mesh | null = null;
+
+    // 0 · bottom chassis with four feet
+    const base = part(0);
+    {
+      base.add(slab(PW, PL, PR, 0.32 * K, black, 0.03));
+      for (const [x, z] of [[-1.45, -1.45], [1.45, -1.45], [-1.45, 1.45], [1.45, 1.45]]) {
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * K, 0.22 * K, 0.08 * K, 20), dark);
+        foot.position.set(x * K, -0.04 * K, z * K);
+        base.add(foot);
+      }
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(1.2 * K, 0.02 * K, 0.4 * K), accentM);
+      plate.position.set(0, 0.33 * K, 1.45 * K);
+      base.add(plate);
+    }
+
+    // 1 · internals: board + APU + RAM, heatsink fins, axial fan, PSU
+    const inner = part(1.6 * K);
+    {
+      const pcbT = tex(560, 500, (x, w, h) => {
+        x.fillStyle = "#14301f"; x.fillRect(0, 0, w, h);
+        x.strokeStyle = "rgba(214,174,92,.5)"; x.lineWidth = 2;
+        for (let i = 0; i < 22; i++) {
+          const y = 18 + i * 21;
+          x.beginPath(); x.moveTo(12, y); x.lineTo(140 + ((i * 47) % 220), y); x.lineTo(170 + ((i * 47) % 220), y + 12); x.lineTo(w - 12, y + 12); x.stroke();
+        }
+        x.fillStyle = "rgba(214,174,92,.75)";
+        for (let i = 0; i < 30; i++) x.fillRect(24 + ((i * 61) % 500), 24 + ((i * 89) % 440), 7, 7);
+      });
+      const board = slab(3.5 * K, 3.1 * K, 0.22 * K, 0.06 * K, new THREE.MeshStandardMaterial({ color: 0xffffff, map: pcbT, roughness: 0.6, metalness: 0.3 }), 0.015 * K);
+      faceUV(board, 3.5 * K, 3.1 * K);
+      board.position.set(0, 0, -0.15 * K);
+      inner.add(board);
+      // APU + RAM
+      const apu = addBox(inner, 1.05, 0.07, 1.05, shieldMat, 1.05, 0.07, -0.95);
+      apuMesh = apu;
+      addBox(inner, 0.6, 0.05, 0.6, chipMat, 1.05, 0.12, -0.95);
+      for (let i = 0; i < 4; i++) {
+        addBox(inner, 0.38, 0.05, 0.9, chipMat, 1.45, 0.06, -0.1 + i * 0.5);
+        addBox(inner, 0.38, 0.05, 0.9, chipMat, 1.45, 0.06, 1.6);
+      }
+      // heatsink: base + fins
+      const hs = slab(2.2 * K, 1.9 * K, 0.12 * K, 0.06 * K, shieldMat, 0.01 * K);
+      hs.position.set(-1.0 * K, 0.07 * K, -0.55 * K);
+      inner.add(hs);
+      hsMesh = hs;
+      for (let i = 0; i < 12; i++) addBox(inner, 0.045, 0.34, 1.7, shieldMat, -1.95 + i * 0.16, 0.26, -0.55);
+      // axial fan, sitting above the heatsink like the tower does
+      const fan = new THREE.Group();
+      fan.position.set(0 * K, 0.62 * K, 0 * K);
+      const bladeMat = new THREE.MeshStandardMaterial({ color: 0x565c66, roughness: 0.55, metalness: 0.25 });
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.26 * K, 0.26 * K, 0.2 * K, 24), bladeMat);
+      fan.add(hub);
+      for (let i = 0; i < 9; i++) {
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.95 * K, 0.02 * K, 0.26 * K), bladeMat);
+        blade.rotation.y = (i / 9) * Math.PI * 2;
+        blade.position.set(Math.cos((i / 9) * Math.PI * 2) * 0.5 * K, 0, Math.sin((i / 9) * Math.PI * 2) * 0.5 * K);
+        fan.add(blade);
+      }
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.52 * K, 0.028 * K, 10, 64), dark);
+      ring.rotation.x = Math.PI / 2;
+      fan.add(ring);
+      inner.add(fan);
+      fanGroup = fan;
+      // PSU
+      const psu = addBox(inner, 1.5, 0.42, 0.9, dark, -0.6, 0.23, 1.25);
+      psuMesh = psu;
+    }
+
+    // 2 · mid frame (a band with an opening)
+    const frame = part(3.05 * K);
+    frame.add(slab(PW + 0.04, PL + 0.04, PR + 0.02, 0.44 * K, black, 0.03, rrPath(PW - 0.4, PL - 0.4, Math.max(0.05, PR - 0.1))));
+
+    // 3 · fan shroud with the opening above the fan
+    const shroud = part(4.4 * K);
+    shroud.add(slab(PW - 0.12, PL - 0.12, PR - 0.06, 0.05 * K, dark, 0.01, rrPath(2.0 * K, 2.0 * K, 0.22 * K)));
+
+    // 4 · top shell with the circular vent
+    const top = part(5.65 * K);
+    const ventT = tex(512, 512, (c, w, h) => {
+      c.fillStyle = "#1c1e21"; c.fillRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2;
+      for (let ring = 0; ring < 5; ring++) {
+        const rr = 40 + ring * 42, n = 8 + ring * 6;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2;
+          c.beginPath(); c.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 5.5, 0, Math.PI * 2);
+          c.fillStyle = "rgba(8,9,10,.95)"; c.fill();
+        }
+      }
+      c.beginPath(); c.arc(cx, cy, 118, 0, Math.PI * 2); c.strokeStyle = "rgba(120,126,132,.5)"; c.lineWidth = 3; c.stroke();
+      c.beginPath(); c.arc(cx, cy, 14, 0, Math.PI * 2); c.fillStyle = "rgba(120,126,132,.6)"; c.fill();
+    });
+    const shell = slab(PW, PL, PR, 0.16 * K, new THREE.MeshStandardMaterial({ color: 0xffffff, map: ventT, roughness: 0.62, metalness: 0.2 }), 0.02);
+    faceUV(shell, PW, PL);
+    top.add(shell);
+    shellMesh = shell;
+
+    // dots, in label order, on the meshes themselves
+    mark(shellMesh!, 0.06 * PW, 0.14 * K, 0.12 * PL);
+    mark(fanGroup!, 0, 0.09 * K, 0);
+    mark(hsMesh!, -0.55 * K, 0.09 * K, 0.45 * K);
+    mark(apuMesh!, 0, 0.06 * K, 0);
+    mark(psuMesh!, 0, 0.24 * K, 0);
+    mark(base, 0.45 * PW, 0.33 * K, 0.1 * PL);
+  };
+
+  if (P.console) {
+    buildConsole();
+  } else {
   // 0 · back glass (+ magnet ring)
   const back = part(0);
   {
@@ -260,42 +400,34 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
     glass.add(edge);
   }
 
-  const Y0 = [0, 0.07, 0, 0.38, 0.44].map((v) => v * K);
+    mark(glass, 0.42 * PW, 0.05 * K, -0.16 * PL);
+    mark(disp, 0.42 * PW, 0.06 * K, -0.09 * PL);
+    mark(frame, 0.5 * PW, 0.3 * K, -0.01 * PL);
+    mark(inner, 1.35 * K, 0.1 * K, -2.9 * K);
+    mark(inner, 1.5 * K, 0.18 * K, 0.4 * K);
+    mark(back, 0.42 * PW, 0.08 * K, 0.12 * PL);
+  }
+
+  const Y0 = (P.console ? [0, 0.34, 0.72, 1.16, 1.24] : [0, 0.07, 0, 0.38, 0.44]).map((v) => v * K);
   const ORDER = [4, 3, 2, 1, 0];
   const phone = new THREE.Group();
   parts.forEach((p) => { scene.remove(p); phone.add(p); });
   scene.add(phone);
 
   // ---------------------------------------------------------------- labels
-  // anchors are fractions of the part's own size: the case-sized parts use the
-  // preset width/length, the internals are built in phone units and scaled by K.
-  const casePt = (fx: number, fy: number, fz: number): [number, number, number] => [fx * PW, fy * K, fz * PL];
-  const innerPt = (x: number, y: number, z: number): [number, number, number] => [x * K, y * K, z * K];
-  const ANCHORS: [number, [number, number, number]][] = [
-    [4, casePt(0.5, 0.05, -0.16)],  // glass
-    [3, casePt(0.48, 0.06, -0.09)], // display
-    [2, casePt(0.505, 0.3, -0.01)], // frame
-    [1, innerPt(1.35, 0.1, -2.9)],  // board
-    [1, innerPt(1.5, 0.18, 0.4)],   // battery
-    [0, casePt(0.5, 0.08, 0.12)],   // back
-  ];
   const rows: LabelRow[] = spec.labels
-    .map((lb, i) => ({ name: lb[0], note: lb[1] ?? "", part: ANCHORS[i][0] }))
+    .map((lb) => ({ name: lb[0], note: lb[1] ?? "", part: 0 }))
     .filter((r) => r.name);
-  const anchors = spec.labels
-    .map((lb, i) => ({ keep: !!lb[0], p: ANCHORS[i][1] }))
-    .filter((a) => a.keep)
-    .map((a) => a.p);
 
   const v = new THREE.Vector3();
-  const proj = (partIndex: number, p: [number, number, number]): [number, number] => {
-    v.set(p[0], p[1], p[2]);
-    parts[partIndex].localToWorld(v);
+  const proj = (i: number): [number, number] => {
+    anchorObjs[i].getWorldPosition(v);
     v.project(camera);
     return [((v.x + 1) / 2) * W, ((1 - v.y) / 2) * H];
   };
 
   // label column: projected at the exploded pose, then de-overlapped top to bottom
+  const RANK: number[] = [];
   const LY: number[] = (() => {
     const pose = () => { phone.updateMatrixWorld(true); camera.updateMatrixWorld(); };
     // freeze the scene at t = 3.4 to measure
@@ -304,16 +436,17 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
     phone.rotation.y = THREE.MathUtils.degToRad(-23);
     phone.rotation.x = 0;
     phone.position.y = 0;
-    const dist = 55 * (PL / 7.5), el = THREE.MathUtils.degToRad(26);
+    const dist = DIST * 1.2, el = THREE.MathUtils.degToRad(26);
     camera.position.set(dist * Math.cos(el) * 0.22, 1.2 + dist * Math.sin(el), dist * Math.cos(el));
     camera.lookAt(0, 1.2, 0);
     pose();
-    const ys = anchors.map((a, i) => proj(rows[i].part, a)[1]);
+    const ys = rows.map((_, i) => proj(i)[1]);
     parts.forEach((p, i) => { p.position.y = saved[i]; });
     const order = ys.map((y, i) => [y, i] as const).sort((a, b) => a[0] - b[0]);
     const GAP = 150;
     let prev = -1e9;
     const out: number[] = [];
+    order.forEach(([, i], k) => { RANK[i] = k; });
     order.forEach(([y, i]) => { const yy = Math.max(y, prev + GAP); out[i] = yy; prev = yy; });
     const over = Math.max(0, prev - 1440);
     return out.map((y) => Math.max(400, y - over));
@@ -332,7 +465,7 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
 
     const ex = smooth(T_EX, T_EX + T_EXD + 0.3, t);
     const look = new THREE.Vector3(0, 0.4 + 2.5 * ex * (PL / 7.5), 0);
-    const dist = (46 * (PL / 7.5)) + 9 * ex, el = THREE.MathUtils.degToRad(34 - 8 * ex);
+    const dist = DIST + 9 * ex, el = THREE.MathUtils.degToRad((P.elev ?? 34) - 8 * ex);
     camera.position.set(look.x + dist * Math.cos(el) * 0.22, look.y + dist * Math.sin(el), look.z + dist * Math.cos(el));
     camera.lookAt(look.x, look.y, look.z);
     camera.updateMatrixWorld();
@@ -362,7 +495,7 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
     rows.forEach((r, i) => {
       const a = smooth(T_LB + i * 0.13, T_LB + i * 0.13 + 0.3, t);
       if (a <= 0) return;
-      const [ax, ay] = proj(r.part, anchors[i]);
+      const [ax, ay] = proj(i);
       const ex = LX, ey = LY[i] as number;
       const mx = Math.max(ax + 40, ex - 90);
       const seg0 = Math.hypot(mx - ax, ey - ay);
@@ -387,7 +520,7 @@ export function createScene(canvas: HTMLCanvasElement, overlayCanvas: HTMLCanvas
         c.globalAlpha = la;
         const x = LX + 22 + 18 * (1 - la), y = ey - 34;
         c.font = "500 24px 'JetBrains Mono'"; c.fillStyle = spec.accent;
-        c.fillText(String(i + 1).padStart(2, "0"), x, y);
+        c.fillText(String((RANK[i] ?? i) + 1).padStart(2, "0"), x, y);
         c.font = "600 31px Inter"; c.fillStyle = "#f3f1ed";
         c.fillText(r.name, x, y + 40);
         c.font = "500 20px 'JetBrains Mono'"; c.fillStyle = "#8b9098";

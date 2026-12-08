@@ -13,7 +13,7 @@ changes only the words, the accent and the preset.
 | `labels[].name` | string | — | ≤ 16 characters |
 | `labels[].note` | string | — | ≤ 22 characters |
 | `accent` | `#rrggbb` | yes | one hue: numbers, dots, battery stripe |
-| `object` | `phone\|tablet\|watch` | no | default `phone` |
+| `object` | `phone\|tablet\|watch\|xbox` | no | default `phone` |
 | `time` | string | no | lock-screen time, e.g. `9:41` |
 | `date` | string | no | lock-screen date, e.g. `Saturday 1 November` |
 | `duration` | number | no | seconds, default 4.2; 6.0 for a readable cut |
@@ -31,9 +31,12 @@ from the top of the frame.
 | `phone` | 3.6 × 7.5 | 0.62 | 46 | camera module, three side buttons |
 | `tablet` | 5.0 × 7.0 | 0.45 | 43 | none |
 | `watch` | 3.2 × 3.8 | 0.90 | 23 | crown on the right, no buttons |
+| `xbox` | 4.0 × 4.0 | 0.26 | 35 | a console tower: top vent, fan + heatsink, board, PSU, feet |
 
 A preset only changes the outline, the thickness scale and the camera distance;
-the layer stack and the labels are the same.
+the layer stack and the labels are the same — except `xbox`, the one console
+preset, which swaps the layer contents for a tower slice (vented top shell, fan
+shroud, mid frame, board + heatsink + fan + PSU, bottom chassis).
 
 ## Examples
 

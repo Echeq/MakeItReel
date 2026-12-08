@@ -12,7 +12,7 @@
 
 ## What it makes
 
-A 3D exploded view: a layered object (phone, tablet or watch) floats on a dark
+A 3D exploded view: a layered object (phone, tablet, watch or console) floats on a dark
 studio and comes apart along its axis, top layer first, while the camera orbits a
 few degrees. Thin leader lines draw out to a right-hand column of labels, numbered
 in screen order — cover glass, display, frame, logic board, battery, back.
@@ -40,10 +40,11 @@ object preset, duration).
 ## Status
 
 **In development.** The pipeline runs end to end (spec → stills → mix → render →
-gate → delivery) and has a gate-passed demo (`breakdown-phone`), but the object
-library is three presets of one layer stack: a laptop, a camera or a card wallet
-would need new part builders, and the label layout assumes the object sits on the
-left.
+gate → delivery) and has two gate-passed demos (`breakdown-phone`,
+`breakdown-xbox`), but the object library is four presets: a laptop, a camera or
+a card wallet would need new part builders, and the label layout assumes the
+object sits on the left. The console preset's internals are a single crowded
+slice, so its heatsink and board dots sit close together.
 
 ## Trigger
 

@@ -60,9 +60,12 @@ A short owns one file: `src/videos/<name>/spec.json`.
 - **`labels`** — exactly 6, top layer first, each `["Name", "short note"]`;
   `["", ""]` hides one and the numbering closes up. Names ≤ 16 characters, notes
   ≤ 22; the gate measures them.
-- **`object`** — `phone` (default), `tablet` or `watch`: same builder, different
-  outline, thickness and camera distance. Tablet and watch drop the camera
-  module; the watch adds a crown and no side buttons.
+- **`object`** — `phone` (default), `tablet`, `watch` or `xbox`. The first three
+  share one builder and differ in outline, thickness and camera distance (the
+  tablet and watch drop the camera module; the watch adds a crown). `xbox` is a
+  console tower: the same five-slot stack, but the layers are the vented top
+  shell, the fan shroud, the mid frame, the board + heatsink + fan + PSU and the
+  bottom chassis.
 - **`title` / `subtitle`** — the header, shown in capitals after the slash.
 - **`time` / `date`** — what the lock screen shows.
 - **`accent`** — label numbers, leader dots and the battery stripe. One hue.
