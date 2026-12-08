@@ -5,7 +5,7 @@ external engine (third-party research under `src/inspiration/`, not shipped with
 alternative, never required.
 
 <p align="center">
-  <img alt="status: ready, polish pending" src="https://img.shields.io/badge/status-ready_%C2%B7_polish_pending-brightgreen">
+  <img alt="status: complete" src="https://img.shields.io/badge/status-complete-brightgreen">
   <img alt="1080x1920 at 30 fps" src="https://img.shields.io/badge/1080x1920-@30-blue">
   <img alt="canvas 2D renderer" src="https://img.shields.io/badge/renderer-canvas_2D-black">
 </p>
@@ -53,11 +53,12 @@ over 2 s. The shot renderer is full-bleed, so the two ink-mask checks (content b
 
 ## Status
 
-**Ready to use, polish pending.** The pipeline runs end to end (script → voice →
-shots → stills → mix → render → gate → delivery) and has a gate-passed short
-(`vida-de-un-cantante`), but the authoring helpers are still thin: the rig has no
-seated pose, the prop set is small, and the camera/set helpers are per-short
-rather than a shared library. Expect rough edges, not dead ends.
+**Complete.** The pack is a settled shape: the engine lives once in
+`templates/` (the shot kit + the compositor + the Remotion host) and every short
+owns one `shots.ts` — the narration decides what is drawn, never a walk cycle.
+The pipeline runs end to end (script → voice → shots → stills → mix → render →
+gate → delivery) with two delivered shorts: `vida-de-un-cantante` and
+`hablemos-del-pez-espada`, both gate-passed.
 
 ## Limits
 

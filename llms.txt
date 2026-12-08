@@ -13,7 +13,7 @@ voice, assets, QA and ffmpeg.
 
 ## Style packs (11)
 
-- `.opencode/skills/stickman-2d/SKILL.md` — shot-based stick-figure cartoons: one drawn set per line, whip cuts, 1-2 word captions (ready, polish pending).
+- `.opencode/skills/stickman-2d/SKILL.md` — shot-based stick-figure cartoons: one drawn set per line, whip cuts, 1-2 word captions (complete).
 - `.opencode/skills/minimalistic-graphics/SKILL.md` — near-monochrome hairline line art, one accent.
 - `.opencode/skills/graph/SKILL.md` — one statistic plots itself while a number counts up.
 - `.opencode/skills/map-route/SKILL.md` — map plate, self-drawing route, pin drop, ETA countdown.

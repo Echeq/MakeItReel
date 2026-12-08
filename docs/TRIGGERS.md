@@ -22,7 +22,7 @@ that table. Every pack's phrases are also mirrored in the hub description.
 | Pack | Slash command (or —) | Trigger words | Say this | Status |
 | --- | --- | --- | --- | --- |
 | `stickman-2d3d` | `/stickman2D3D` | "stickman short", "2D+3D animation", "in the stickman style" | Make a 3D stickman short about a courier crossing a flooded street. | ready |
-| `stickman-2d` | `/stickman2D` | "stickman 2D", "stick figure reel", "cartoon what-if", "flat stickman shots" | Make a stickman 2D short where a night-shift baker keeps missing the last bus. | ready · polish pending |
+| `stickman-2d` | `/stickman2D` | "stickman 2D", "stick figure reel", "cartoon what-if", "flat stickman shots" | Make a stickman 2D short where a night-shift baker keeps missing the last bus. | complete |
 | `choice-cut` | `/choice-cut` | "this or that", "choose", "decision reel", "canvas choice short" | Make a this-or-that short: coffee or tea, and show what each choice costs. | in development |
 | `minimalistic-graphics` | — | "minimalistic graphics", "minimal line art", "black and white motion graphics", "quiet progress reel" | Make a minimal line art short about someone learning to swim, one accent colour only. | in development |
 | `graph` | — | "graph", "chart reel", "count-up number", "animated stat", "0 to 100K" | Make a chart reel where a count-up number lands on 100,000 steps walked this year. | in development |
@@ -40,7 +40,7 @@ the top: `stickman-2d3d` (the three.js engine) and `choice-cut` (the canvas
 prediction loop). Both siblings have their own commands, `/stickman2D3D` and
 `/choice-cut`.
 
-**Status.** `stickman-2d3d` is supported and `stickman-2d` is ready to use with polish pending. Every other row is *in
+**Status.** `stickman-2d3d` and `stickman-2d` are complete. Every other row is *in
 development*: it may render — some have gate-passed examples, see
 [docs/DEMOS.md](DEMOS.md) — but it is not supported, and its look, pipeline and
 gate may change without notice. When you need one working example to copy,
