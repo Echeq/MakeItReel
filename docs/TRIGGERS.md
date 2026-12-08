@@ -15,6 +15,7 @@ that table. Every pack's phrases are also mirrored in the hub description.
 | `/choice-cut` | `choice-cut/SKILL.md` | Choice-cut short — flat canvas 2D scripted prediction loop with 6.4 s cycles |
 | `/stickman2D3D` | `stickman-2d3d/SKILL.md` | Stickman 2D+3D short — flat 2D stickmen inside a cinematic 3D world |
 | `/stickman2D` | `.opencode/skills/stickman-2d/SKILL.md` (in-repo; the external stick-figure engine is an optional local alternative) | Pure flat 2D stickman short — no 3D world, no 3D assets |
+| `/breakdown` | `.opencode/skills/breakdown/SKILL.md` | 3D exploded view — a layered object comes apart, every part labelled with a leader line |
 | `/canvas2D` | `choice-cut/SKILL.md` (the `canvas-2d-reel` stub is deprecated) | Deprecated canvas 2D entry — routes to choice-cut, the canvas 2D style |
 
 ## Table 2 — the style packs
@@ -28,7 +29,7 @@ that table. Every pack's phrases are also mirrored in the hub description.
 | `graph` | — | "graph", "chart reel", "count-up number", "animated stat", "0 to 100K" | Make a chart reel where a count-up number lands on 100,000 steps walked this year. | in development |
 | `map-route` | — | "map route", "animated map", "from A to B", "commute", "ETA reel" | Make an animated map route of my commute from home to the night shift. | in development |
 | `kurzgesagt` | — | "kurzgesagt", "science explainer", "why is the sky blue", "how does X work" | Make a kurzgesagt-style science explainer on why the sky is blue. | in development |
-| `breakdown` | — | "breakdown", "exploded view", "teardown", "what's inside", "annotated breakdown" | Break down a pair of wireless earbuds, six layers, and label the battery. | in development |
+| `breakdown` | `/breakdown` | "breakdown", "exploded view", "teardown", "what's inside", "annotated breakdown" | Break down a pair of wireless earbuds, six layers, and label the battery. | in development |
 | `dan-koe` | — | "dan-koe", "ink wash", "hand drawn", "soft line art", "quiet story" | Make a dan-koe ink wash short, a quiet story about a father's old bicycle. | in development |
 | `low-poly` | — | "low-poly", "low poly shorts", "faceted", "flat-shaded polygons" | Make a low-poly short about a lighthouse keeper in a storm. | in development |
 | `minecraft` | — | "Minecraft-style", "voxel", "blocky animation", "build it block by block" | Make a Minecraft-style voxel short where a shelter builds itself block by block. | in development |

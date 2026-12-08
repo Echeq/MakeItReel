@@ -47,7 +47,7 @@ left.
 
 ## Trigger
 
-Fires on `"breakdown"`, `"exploded view"`, `"teardown"`, `"what's inside"`. Say:
+The `/breakdown` command loads this pack. Without a command it fires on `"breakdown"`, `"exploded view"`, `"teardown"`, `"what's inside"`. Say:
 
 > Break down a pair of wireless earbuds, six layers, and label the battery.
 
