@@ -28,13 +28,17 @@ scene, no manifest.
 - **Complete: [`/stickman2D`](docs/packs/stickman-2d.md)** — the canvas shot
   renderer: full pipeline, gate, two delivered shorts, and a settled shape (the
   engine in the pack + one `shots.ts` per short).
+- **Usable, with conditions: [`/breakdown`](docs/packs/breakdown.md)** — the 3D
+  exploded-view pack: full pipeline, gate and two demos, but it only draws
+  **generic** objects (category titles, no brands, logos or trade dress).
 - **In development: everything else** — every other canvas-2D pack (including
   `zach-d-films`) and the engines' shared tooling. They render and are tested
   with stills or examples, but their look, their pipeline and their gate are
   still moving; expect changes and no support.
 
 Do not read a row below as a finished feature: [`/stickman2D3D`](docs/packs/stickman-2d3d.md) and
-[`/stickman2D`](docs/packs/stickman-2d.md) are finished; the rest is still in development.
+[`/stickman2D`](docs/packs/stickman-2d.md) are finished, [`/breakdown`](docs/packs/breakdown.md) is usable with
+conditions (generic objects only), and the rest is still in development.
 
 Slash commands are shortcuts; without one, say the trigger words and the agent loads that pack. Full list: [docs/TRIGGERS.md](docs/TRIGGERS.md).
 
@@ -47,7 +51,7 @@ Slash commands are shortcuts; without one, say the trigger words and the agent l
 | [`graph`](docs/packs/graph.md) | in development | One line draws itself; one number counts to its tip | "graph", "chart reel", "count-up number", "animated stat" | `make a graph short about my savings going from 0 to 100K` |
 | [`map-route`](docs/packs/map-route.md) | in development | A route draws from A to B, a pin drops, an ETA counts down | "map route", "animated map", "from A to B", "ETA reel" | `make a map-route short from my flat to the office in 22 minutes` |
 | [`kurzgesagt`](docs/packs/kurzgesagt.md) | in development | Warm flat-vector science explainer with pill labels | "kurzgesagt", "science explainer", "why is the sky blue" | `make a kurzgesagt-style short explaining why the sky is blue` |
-| [`/breakdown`](docs/packs/breakdown.md) | in development | 3D exploded view: a layered object comes apart, every part labelled with a leader line | "breakdown", "exploded view", "teardown", "what's inside" | `break down a pair of wireless earbuds, six layers, and label the battery` |
+| [`/breakdown`](docs/packs/breakdown.md) | usable · conditions | 3D exploded view of a **generic** object (category titles only, no brands or logos): a layered device comes apart, every part labelled with a leader line | "breakdown", "exploded view", "teardown", "what's inside" | `break down a pair of wireless earbuds, six layers, and label the battery` |
 | [`dan-koe`](docs/packs/dan-koe.md) | in development | Ink-wash page, hand-drawn strokes, one earthy accent | "dan-koe", "ink wash", "hand drawn", "soft line art" | `make a dan-koe short about a fisherman who waits for the tide` |
 | [`low-poly`](docs/packs/low-poly.md) | in development | Faceted flat polygons, one fixed light, three tones | "low-poly", "low poly shorts", "faceted", "flat-shaded polygons" | `make a low-poly short about a dog waiting for a train` |
 | [`minecraft`](docs/packs/minecraft.md) | in development | Isometric voxel blocks, scrolls in whole-block steps | "Minecraft-style", "voxel", "blocky animation", "build it block by block" | `make a Minecraft-style short about building a shelter before night` |
